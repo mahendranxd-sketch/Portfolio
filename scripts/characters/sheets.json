@@ -1,0 +1,151 @@
+[
+ {
+  "character": "mahi",
+  "src": "docs/reference/mahi-model-sheet-v2.png",
+  "figures": [
+   {
+    "name": "front",
+    "box": [
+     46,
+     20,
+     307,
+     515
+    ],
+    "pockets": [
+     [
+      0,
+      0.13
+     ],
+     [
+      0.6,
+      0.9
+     ]
+    ]
+   },
+   {
+    "name": "three-quarter-front",
+    "box": [
+     317,
+     20,
+     575,
+     515
+    ],
+    "pockets": [
+     [
+      0,
+      0.13
+     ],
+     [
+      0.6,
+      0.9
+     ]
+    ]
+   },
+   {
+    "name": "side",
+    "box": [
+     582,
+     20,
+     815,
+     515
+    ],
+    "pockets": [
+     [
+      0,
+      0.13
+     ],
+     [
+      0.6,
+      0.9
+     ]
+    ]
+   },
+   {
+    "name": "three-quarter-back",
+    "box": [
+     822,
+     20,
+     1077,
+     515
+    ],
+    "pockets": [
+     [
+      0,
+      0.13
+     ],
+     [
+      0.6,
+      0.9
+     ]
+    ]
+   },
+   {
+    "name": "back",
+    "box": [
+     1089,
+     20,
+     1339,
+     515
+    ],
+    "pockets": [
+     [
+      0,
+      0.13
+     ],
+     [
+      0.6,
+      0.9
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "character": "cat",
+  "src": "docs/reference/cat-model-sheet-v2.png",
+  "figures": [
+   {
+    "name": "sleep",
+    "box": [
+     70,
+     132,
+     362,
+     362
+    ],
+    "drop": [
+     0.55,
+     0.0,
+     1.0,
+     0.45
+    ]
+   },
+   {
+    "name": "sit",
+    "box": [
+     425,
+     132,
+     640,
+     362
+    ]
+   },
+   {
+    "name": "walk",
+    "box": [
+     690,
+     132,
+     962,
+     362
+    ]
+   },
+   {
+    "name": "stretch",
+    "box": [
+     1015,
+     120,
+     1292,
+     362
+    ]
+   }
+  ]
+ }
+]

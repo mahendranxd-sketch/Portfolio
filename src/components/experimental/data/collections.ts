@@ -1,0 +1,172 @@
+/**
+ * Experimental Work content — the six collections and their projects. Every word, link and
+ * preview path on the page comes from here (and featured.ts).
+ *
+ * Nothing here is invented: projects are clearly labelled placeholders (`placeholder: true`)
+ * until real work is supplied. Replace one by giving it a real title/description, `cover`
+ * (path under public/, e.g. '/work/experimental/<file>.jpg' or a .mp4 for video), `href`,
+ * `details` and/or a `caseStudy` (panels shown in the in-page reader), and dropping `placeholder`.
+ * Real projects so far: Openclaw (Brand Identity) — copy, tools and panels from the published
+ * Behance case study.
+ */
+
+export type CollectionId = 'framer-projects' | 'landing-page-design' | 'brand-identity' | 'campaign-ad-concepts' | '3d-spline-experiments' | 'motion-ai-experiments'
+
+/** Pictogram shown on a project's placeholder preview — the kind of asset, not its content. */
+export type PreviewKind = 'browser' | 'desktop' | 'mobile' | 'video' | 'scene3d' | 'brand'
+
+export type CategoryIcon = 'cursor' | 'browser' | 'nib' | 'megaphone' | 'cube' | 'play'
+
+/** One image panel of a case study, in reading order (intrinsic size keeps the reader from jumping). */
+export interface CaseStudyPage {
+  src: string
+  w: number
+  h: number
+}
+
+export interface ExperimentalProject {
+  id: string
+  title: string
+  description: string
+  tools: string[]
+  preview: PreviewKind
+  /** Grid footprint in the editorial gallery. `feature` = full-width card, image beside the copy. */
+  size: 'feature' | 'wide' | 'regular' | 'tall'
+  cover?: string
+  /** Narrow-screen version of `cover` (800 px wide). */
+  coverSmall?: string
+  /** Extra facts on feature cards (fields, date …). */
+  meta?: { label: string; value: string }[]
+  /** Full case study opened in the in-page reader ("Read case study"). */
+  caseStudy?: { pages: CaseStudyPage[]; source: string; sourceLabel: string }
+  /** External or in-page destination. */
+  href?: string
+  /** Longer copy revealed inline (no route change). */
+  details?: string
+  placeholder?: boolean
+}
+
+export interface Collection {
+  id: CollectionId
+  number: string
+  title: string
+  description: string
+  icon: CategoryIcon
+  projects: ExperimentalProject[]
+}
+
+/** Labelled placeholders: preview pictogram + grid footprint only. Tools stay empty until known. */
+const placeholders = (id: CollectionId, items: [PreviewKind, ExperimentalProject['size']][]): ExperimentalProject[] =>
+  items.map(([preview, size], i) => ({
+    id: `${id}-${i + 1}`,
+    title: `Project ${String(i + 1).padStart(2, '0')}`,
+    description: 'Placeholder — the project summary will appear here once the work is supplied.',
+    tools: [],
+    preview,
+    size,
+    placeholder: true,
+  }))
+
+const OPENCLAW_BEHANCE = 'https://www.behance.net/gallery/245134735/Openclaw-Brand-website-Redesign-Case-Study'
+
+export const COLLECTIONS: Collection[] = [
+  {
+    id: 'framer-projects',
+    number: '01',
+    title: 'Framer Projects',
+    description: 'Websites, Framer templates, interactive experiences and experiments.',
+    icon: 'cursor',
+    projects: placeholders('framer-projects', [
+      ['browser', 'wide'],
+      ['mobile', 'regular'],
+      ['browser', 'regular'],
+      ['desktop', 'regular'],
+      ['browser', 'regular'],
+    ]),
+  },
+  {
+    id: 'landing-page-design',
+    number: '02',
+    title: 'Landing Page Design',
+    description: 'Conceptual landing pages and independent website explorations.',
+    icon: 'browser',
+    projects: placeholders('landing-page-design', [
+      ['desktop', 'regular'],
+      ['browser', 'wide'],
+      ['mobile', 'regular'],
+      ['browser', 'regular'],
+      ['desktop', 'regular'],
+    ]),
+  },
+  {
+    id: 'brand-identity',
+    number: '03',
+    title: 'Brand Identity',
+    description: 'Logo development, visual identities, typography and design systems.',
+    icon: 'nib',
+    projects: [
+      {
+        id: 'openclaw',
+        title: 'Openclaw — Brand Identity & Website Redesign',
+        description:
+          'Openclaw is an AI agent designed to execute real actions — from automating workflows to managing system-level tasks. A complete brand identity revamp and landing page redesign to reposition it as a premium, trustworthy AI execution platform.',
+        tools: ['Illustrator', 'Photoshop', 'Figma'],
+        preview: 'brand',
+        size: 'feature',
+        cover: '/work/experimental/openclaw/thumb.webp',
+        coverSmall: '/work/experimental/openclaw/thumb-800.webp',
+        href: OPENCLAW_BEHANCE,
+        meta: [
+          { label: 'Fields', value: 'Logo Design · Web Design · UI/UX' },
+          { label: 'Published', value: 'March 2026' },
+        ],
+        caseStudy: {
+          source: OPENCLAW_BEHANCE,
+          sourceLabel: 'Behance',
+          pages: Array.from({ length: 9 }, (_, i) => ({ src: `/work/experimental/openclaw/${String(i + 1).padStart(2, '0')}.webp`, w: 1920, h: i === 8 ? 1142 : 1920 })),
+        },
+      },
+    ],
+  },
+  {
+    id: 'campaign-ad-concepts',
+    number: '04',
+    title: 'Campaign & Ad Concepts',
+    description: 'Independent campaign directions, ad concepts and creative explorations.',
+    icon: 'megaphone',
+    projects: placeholders('campaign-ad-concepts', [
+      ['desktop', 'regular'],
+      ['mobile', 'regular'],
+      ['video', 'regular'],
+      ['desktop', 'wide'],
+      ['mobile', 'regular'],
+    ]),
+  },
+  {
+    id: '3d-spline-experiments',
+    number: '05',
+    title: '3D & Spline Experiments',
+    description: '3D environments, spatial explorations and interactive Spline scenes.',
+    icon: 'cube',
+    projects: placeholders('3d-spline-experiments', [
+      ['scene3d', 'wide'],
+      ['scene3d', 'regular'],
+      ['scene3d', 'regular'],
+      ['scene3d', 'regular'],
+      ['scene3d', 'regular'],
+    ]),
+  },
+  {
+    id: 'motion-ai-experiments',
+    number: '06',
+    title: 'Motion & AI Experiments',
+    description: 'Motion graphics, AI-generated films, cinematic videos and experimental animation.',
+    icon: 'play',
+    projects: placeholders('motion-ai-experiments', [
+      ['video', 'wide'],
+      ['video', 'tall'],
+      ['video', 'regular'],
+      ['video', 'regular'],
+    ]),
+  },
+]

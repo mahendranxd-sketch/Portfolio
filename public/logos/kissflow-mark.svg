@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kissflow mark: the four ellipses from kissflow.svg (official kissflow_logo_web.svg), unmodified; wordmark omitted. -->
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 29">
+<style type="text/css">
+	.st0{fill:#1F80FF;}
+	.st1{fill:#4AA147;}
+	.st2{fill:#CF2C91;}
+	.st3{fill:#F58220;}
+</style>
+<ellipse transform="matrix(0.7094 -0.7048 0.7048 0.7094 1.7107 19.7608)" class="st0" cx="24.8" cy="7.8" rx="8.2" ry="4.9"/>
+<ellipse transform="matrix(0.7045 -0.7097 0.7097 0.7045 -8.5977 22.7054)" class="st1" cx="23" cy="21.7" rx="3.7" ry="5.9"/>
+<ellipse transform="matrix(0.7048 -0.7094 0.7094 0.7048 -2.9004 8.6233)" class="st2" cx="8.9" cy="7.8" rx="4.9" ry="8.2"/>
+<ellipse transform="matrix(0.7097 -0.7045 0.7045 0.7097 -12.1462 13.8822)" class="st3" cx="10.8" cy="21.7" rx="5.9" ry="3.7"/>
+</svg>

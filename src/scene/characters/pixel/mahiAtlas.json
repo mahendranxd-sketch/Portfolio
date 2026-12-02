@@ -1,0 +1,96 @@
+{
+  "cellW": 64,
+  "cellH": 124,
+  "feetRow": 119,
+  "cols": 9,
+  "rows": 2,
+  "frontHeadTopRow": 8,
+  "frames": {
+    "frontIdle": [
+      0,
+      0
+    ],
+    "frontBlink": [
+      1,
+      0
+    ],
+    "frontLookLeft": [
+      2,
+      0
+    ],
+    "frontLookRight": [
+      3,
+      0
+    ],
+    "frontPush": [
+      4,
+      0
+    ],
+    "frontCrouch": [
+      5,
+      0
+    ],
+    "sideIdle": [
+      6,
+      0
+    ],
+    "sideBlink": [
+      7,
+      0
+    ],
+    "walk1": [
+      8,
+      0
+    ],
+    "walk2": [
+      0,
+      1
+    ],
+    "walk3": [
+      1,
+      1
+    ],
+    "walk4": [
+      2,
+      1
+    ],
+    "crouch": [
+      3,
+      1
+    ],
+    "jump": [
+      4,
+      1
+    ],
+    "fall": [
+      5,
+      1
+    ],
+    "lookDown": [
+      6,
+      1
+    ],
+    "lookDownBlink": [
+      7,
+      1
+    ]
+  },
+  "cat": {
+    "w": 55,
+    "h": 29
+  },
+  "stills": {
+    "front": {
+      "w": 46,
+      "h": 112
+    },
+    "sit": {
+      "w": 55,
+      "h": 93,
+      "hip": [
+        19,
+        76
+      ]
+    }
+  }
+}

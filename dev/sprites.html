@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mahi sprite atlas (dev)</title>
+    <style>
+      body { margin: 0; padding: 24px; background: #fbefda; font: 12px 'JetBrains Mono', monospace; color: #1a1a1a; }
+      .grid { display: flex; flex-wrap: wrap; gap: 14px; }
+      figure { margin: 0; text-align: center; }
+      canvas { image-rendering: pixelated; background: #f1e2c8; display: block; }
+    </style>
+  </head>
+  <body>
+    <div class="grid" id="out"></div>
+    <script type="module">
+      // Homepage atlas built by scripts/characters/pixel_characters.py from the approved model sheet.
+      import meta from '/src/scene/characters/pixel/mahiAtlas.json'
+      const img = new Image()
+      img.src = '/characters/pixel/mahi-atlas.png'
+      await img.decode()
+      const S = 3
+      const out = document.getElementById('out')
+      for (const [name, [col, row]] of Object.entries(meta.frames)) {
+        const c = document.createElement('canvas')
+        c.width = meta.cellW * S; c.height = meta.cellH * S
+        const ctx = c.getContext('2d'); ctx.imageSmoothingEnabled = false
+        ctx.drawImage(img, col * meta.cellW, row * meta.cellH, meta.cellW, meta.cellH, 0, 0, meta.cellW * S, meta.cellH * S)
+        const f = document.createElement('figure'); f.append(c, Object.assign(document.createElement('figcaption'), { textContent: name }))
+        out.append(f)
+      }
+    </script>
+  </body>
+</html>
