@@ -80,7 +80,7 @@ function Figure({
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`Enlarge: ${image.alt}`}
-        className={`group relative block h-full w-full cursor-zoom-in rounded-[6px] border border-cream/15 transition-[border-color] duration-300 hover:border-cream/35 ${fit === 'contain' ? 'bg-white' : 'bg-[#1b100c]'}`}
+        className={`group relative block h-full w-full cursor-view rounded-[6px] border border-cream/15 transition-[border-color] duration-300 hover:border-cream/35 ${fit === 'contain' ? 'bg-white' : 'bg-[#1b100c]'}`}
       >
         <span className="block h-full w-full overflow-hidden rounded-[5px]">
           <img

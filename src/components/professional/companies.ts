@@ -176,15 +176,10 @@ export const COMPANIES: Company[] = [
     // Mark only (no wordmark in the source file) — the name is set beside it.
     logo: { src: '/logos/quickapp-studio.png', width: 640, height: 708, wordmark: false, tabHeight: 38 },
     impact: {
-      heading: 'Impact at a glance.',
-      description: 'UX Designer at QuickApp Studio — a snapshot of the product design work I contributed to.',
-      // Labels are editable template copy — confirm before publishing.
-      metrics: [
-        { value: `${XX}+`, label: 'Product screens designed' },
-        { value: XX, label: 'User flows designed' },
-        { value: XX, label: 'Design iterations' },
-        { value: `${XX}%`, label: 'Product outcome — to be confirmed' },
-      ],
+      heading: 'Designing the product.',
+      description: 'UX Designer at QuickApp Studio — research, flows and interfaces for TrackPilots.ai, from the first interview to launch.',
+      // No stats shown for QuickApp Studio — the TrackPilots.ai case study carries the story.
+      metrics: [],
     },
     role: {
       heading: 'My role & contribution',

@@ -69,7 +69,7 @@ export default function CompanySection({
         <PixelEnvironment scene={scene} crop={0.6} className="mt-6 split:mt-0" />
       </header>
 
-      <MetricCounter company={company} />
+      {company.impact.metrics.length > 0 && <MetricCounter company={company} />}
       <ContributionLayout company={company} vignette={vignette} aside={aside} />
       {children}
     </div>

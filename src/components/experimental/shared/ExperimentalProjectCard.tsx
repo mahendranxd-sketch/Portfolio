@@ -61,7 +61,7 @@ export default function ExperimentalProjectCard({ project, category, index }: { 
           type="button"
           onClick={() => setReading(true)}
           aria-label={`Read the ${project.title} case study`}
-          className={`relative block w-full cursor-zoom-in overflow-hidden rounded-t-[5px] border-b border-cream/10 ${feature ? 'lg:rounded-r-none lg:rounded-l-[5px] lg:border-b-0 lg:border-r' : ''} ${RATIO[project.size]}`}
+          className={`relative block w-full cursor-view overflow-hidden rounded-t-[5px] border-b border-cream/10 ${feature ? 'lg:rounded-r-none lg:rounded-l-[5px] lg:border-b-0 lg:border-r' : ''} ${RATIO[project.size]}`}
         >
           {cover}
         </button>
