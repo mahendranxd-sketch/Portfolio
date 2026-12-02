@@ -13,14 +13,14 @@ const RATIO = {
   wide: 'aspect-[16/9]',
   regular: 'aspect-[4/3] lg:aspect-auto lg:min-h-[15rem] lg:flex-1',
   tall: 'aspect-[4/3] lg:aspect-auto lg:min-h-[16rem] lg:flex-1',
-  ticker: 'aspect-[16/10]',
+  compact: 'aspect-[16/10]',
 }
 const SPAN = {
   feature: 'sm:col-span-2 lg:col-span-12',
   wide: 'sm:col-span-2 lg:col-span-8',
   regular: 'lg:col-span-4',
   tall: 'lg:col-span-4 lg:row-span-2',
-  ticker: 'w-[min(80vw,22rem)] shrink-0 lg:w-[27rem]',
+  compact: 'lg:col-span-4',
 }
 const isVideo = (src: string) => /\.(mp4|webm)$/i.test(src)
 
@@ -29,19 +29,8 @@ const isVideo = (src: string) => /\.(mp4|webm)$/i.test(src)
  * title, description, tool tags, and its action — a link (whole card clickable), an inline
  * detail expansion, "Read case study" or "Live preview" (in-page reader overlay, plus the source,
  * live-site and marketplace links). Placeholders say so on the artwork and in the copy.
- * `tabbable={false}`: the visual duplicate in a looping ticker — kept out of the tab order.
  */
-export default function ExperimentalProjectCard({
-  project,
-  category,
-  index,
-  tabbable = true,
-}: {
-  project: ExperimentalProject
-  category: string
-  index: number
-  tabbable?: boolean
-}) {
+export default function ExperimentalProjectCard({ project, category, index }: { project: ExperimentalProject; category: string; index: number }) {
   const [open, setOpen] = useState(false)
   const [reading, setReading] = useState(false)
   const detailsId = useId()
@@ -49,8 +38,7 @@ export default function ExperimentalProjectCard({
   const feature = project.size === 'feature'
   const study = project.caseStudy
   const live = project.livePreview
-  const ticker = project.size === 'ticker'
-  const tab = tabbable ? undefined : -1
+  const compact = project.size === 'compact'
   const textLink =
     'bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 font-mono text-[0.72rem] uppercase tracking-[0.1em] text-cream/65 transition-[background-size,color] duration-300 hover:bg-[length:100%_1px] hover:text-cream motion-reduce:transition-none'
 
@@ -73,7 +61,7 @@ export default function ExperimentalProjectCard({
 
   return (
     <article
-      data-reveal={ticker ? undefined : true}
+      data-reveal
       className={`group relative flex flex-col rounded-[6px] border border-cream/12 bg-[#1d1419] transition-[translate,border-color] duration-300 ease-out hover:-translate-y-[2px] hover:border-cream/30 has-[:focus-visible]:border-cream/30 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${SPAN[project.size]} ${
         feature ? 'lg:grid lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]' : ''
       }`}
@@ -82,7 +70,6 @@ export default function ExperimentalProjectCard({
         // The cover opens the case study / live preview too.
         <button
           type="button"
-          tabIndex={tab}
           onClick={() => setReading(true)}
           aria-label={live ? `Preview ${project.title} live` : `Read the ${project.title} case study`}
           className={`relative block w-full cursor-view overflow-hidden rounded-t-[5px] border-b border-cream/10 ${feature ? 'lg:rounded-r-none lg:rounded-l-[5px] lg:border-b-0 lg:border-r' : ''} ${RATIO[project.size]}`}
@@ -93,15 +80,15 @@ export default function ExperimentalProjectCard({
         <div className={`relative overflow-hidden rounded-t-[5px] border-b border-cream/10 ${RATIO[project.size]}`}>{cover}</div>
       )}
 
-      <div className={`flex flex-1 flex-col p-4 sm:p-5 ${feature ? 'lg:justify-center lg:p-8 xl:p-10' : ''}`}>
+      <div className={`flex flex-1 flex-col ${compact ? 'p-4' : 'p-4 sm:p-5'} ${feature ? 'lg:justify-center lg:p-8 xl:p-10' : ''}`}>
         <p className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-primary">{category}</p>
         <h4 className={`mt-1.5 font-display font-bold leading-[1.2] tracking-[-0.01em] text-cream ${feature ? 'text-[1.35rem] lg:text-[clamp(1.4rem,1.9vw,1.9rem)] lg:leading-[1.12]' : 'text-[1.15rem]'}`}>
           {project.title}
         </h4>
-        <p className={`mt-2 leading-[1.5] ${project.placeholder ? 'font-mono text-[0.78rem] text-cream/45' : 'text-[0.92rem] text-cream/75'} ${feature ? 'lg:mt-3 lg:text-[0.98rem]' : ''}`}>
+        <p className={`mt-2 leading-[1.5] ${compact ? 'line-clamp-2' : ''} ${project.placeholder ? 'font-mono text-[0.78rem] text-cream/45' : 'text-[0.92rem] text-cream/75'} ${feature ? 'lg:mt-3 lg:text-[0.98rem]' : ''}`}>
           {project.description}
         </p>
-        {project.meta && (
+        {project.meta && !compact && (
           <dl className="mt-4 grid gap-1.5 border-t border-cream/10 pt-4 text-[0.82rem]">
             {project.meta.map((m) => (
               <div key={m.label} className="grid grid-cols-[6.5rem_1fr] gap-2">
@@ -111,6 +98,7 @@ export default function ExperimentalProjectCard({
             ))}
           </dl>
         )}
+        {!compact && (
         <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Tools">
           {project.tools.length ? (
             project.tools.map((t) => (
@@ -122,22 +110,22 @@ export default function ExperimentalProjectCard({
             <li className="font-mono text-[0.66rem] uppercase tracking-[0.08em] text-cream/35">Tools · to be added</li>
           )}
         </ul>
+        )}
 
         {live ? (
-          <div className="relative z-10 mt-auto flex flex-wrap items-center gap-x-4 gap-y-3 pt-5">
+          <div className="relative z-10 mt-auto flex flex-wrap items-center gap-x-4 gap-y-3 pt-4">
             <button
               type="button"
-              tabIndex={tab}
               onClick={() => setReading(true)}
-              className="btn-sweep flex items-center gap-2 rounded-[4px] bg-primary px-4 py-2.5 font-display text-[0.92rem] font-semibold text-[#1b100c] shadow-[4px_4px_0_0_rgb(0_0_0/.45)] [--sweep:#fbefda]"
+              className="btn-sweep flex items-center gap-2 rounded-[4px] bg-primary px-3.5 py-2 font-display text-[0.86rem] font-semibold text-[#1b100c] shadow-[3px_3px_0_0_rgb(0_0_0/.45)] [--sweep:#fbefda]"
             >
               Live preview <span className="btn-arrow" aria-hidden>→</span>
             </button>
-            <a href={live.url} tabIndex={tab} target="_blank" rel="noopener noreferrer" className={textLink}>
+            <a href={live.url} target="_blank" rel="noopener noreferrer" className={textLink}>
               Live site ↗
             </a>
             {live.marketplace && (
-              <a href={live.marketplace} tabIndex={tab} target="_blank" rel="noopener noreferrer" className={textLink}>
+              <a href={live.marketplace} target="_blank" rel="noopener noreferrer" className={textLink}>
                 Marketplace ↗
               </a>
             )}

@@ -31,8 +31,8 @@ export interface ExperimentalProject {
   description: string
   tools: string[]
   preview: PreviewKind
-  /** Grid footprint in the editorial gallery. `feature` = full-width card, image beside the copy; `ticker` = card in a scrolling ticker. */
-  size: 'feature' | 'wide' | 'regular' | 'tall' | 'ticker'
+  /** Grid footprint in the editorial gallery. `feature` = full-width card, image beside the copy; `compact` = small card, name + one line (3 per row). */
+  size: 'feature' | 'wide' | 'regular' | 'tall' | 'compact'
   cover?: string
   /** Narrow-screen version of `cover` (800 px wide). */
   coverSmall?: string
@@ -55,8 +55,6 @@ export interface Collection {
   title: string
   description: string
   icon: CategoryIcon
-  /** `ticker`: a slow, endless horizontal ticker (pauses on hover/focus) instead of the grid. */
-  layout?: 'grid' | 'ticker'
   projects: ExperimentalProject[]
 }
 
@@ -81,26 +79,24 @@ export const COLLECTIONS: Collection[] = [
     title: 'Framer Projects',
     description: 'Websites, Framer templates, interactive experiences and experiments.',
     icon: 'cursor',
-    layout: 'ticker',
     projects: [
       {
         id: 'folio',
         title: 'Folio',
-        description: 'A portfolio template for designers — case study pages, a CMS-powered work and journal, smooth interactions and fully responsive layouts.',
-        tools: ['Framer', 'Framer CMS'],
+        description: 'A portfolio template for designers, with case study pages and a CMS-powered journal.',
+        tools: [],
         preview: 'browser',
-        size: 'ticker',
+        size: 'compact',
         cover: '/work/experimental/folio/thumb.webp',
         coverSmall: '/work/experimental/folio/thumb-640.webp',
-        meta: [{ label: 'Type', value: 'Free template · Portfolio' }],
         livePreview: { url: 'https://incomplete-fade-596362.framer.app/', marketplace: 'https://www.framer.com/marketplace/templates/folio/' },
       },
       ...placeholders('framer-projects', [
-        ['browser', 'ticker'],
-        ['mobile', 'ticker'],
-        ['desktop', 'ticker'],
-        ['browser', 'ticker'],
-        ['desktop', 'ticker'],
+        ['browser', 'compact'],
+        ['mobile', 'compact'],
+        ['desktop', 'compact'],
+        ['browser', 'compact'],
+        ['desktop', 'compact'],
       ]).map((p, i) => ({ ...p, id: `framer-projects-${i + 2}`, title: `Project ${String(i + 2).padStart(2, '0')}` })),
     ],
   },

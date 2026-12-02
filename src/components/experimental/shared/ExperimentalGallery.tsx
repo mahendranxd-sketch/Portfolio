@@ -1,6 +1,5 @@
 import { COLLECTIONS } from '../data/collections'
 import ExperimentalProjectCard from './ExperimentalProjectCard'
-import ProjectTicker from './ProjectTicker'
 
 /**
  * The six collections, each an anchored section (#framer-projects …) with an editorial grid of
@@ -31,17 +30,11 @@ export default function ExperimentalGallery() {
                 </p>
               </div>
             </header>
-            {c.layout === 'ticker' ? (
-              <div className="mt-6">
-                <ProjectTicker collection={c} />
-              </div>
-            ) : (
-              <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-flow-dense lg:grid-cols-12">
-                {c.projects.map((p, i) => (
-                  <ExperimentalProjectCard key={p.id} project={p} category={c.title} index={i} />
-                ))}
-              </div>
-            )}
+            <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-flow-dense lg:grid-cols-12">
+              {c.projects.map((p, i) => (
+                <ExperimentalProjectCard key={p.id} project={p} category={c.title} index={i} />
+              ))}
+            </div>
           </section>
         )
       })}
