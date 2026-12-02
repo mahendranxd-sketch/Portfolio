@@ -13,23 +13,46 @@ const RATIO = {
   wide: 'aspect-[16/9]',
   regular: 'aspect-[4/3] lg:aspect-auto lg:min-h-[15rem] lg:flex-1',
   tall: 'aspect-[4/3] lg:aspect-auto lg:min-h-[16rem] lg:flex-1',
+  ticker: 'aspect-[16/10]',
 }
-const SPAN = { feature: 'sm:col-span-2 lg:col-span-12', wide: 'sm:col-span-2 lg:col-span-8', regular: 'lg:col-span-4', tall: 'lg:col-span-4 lg:row-span-2' }
+const SPAN = {
+  feature: 'sm:col-span-2 lg:col-span-12',
+  wide: 'sm:col-span-2 lg:col-span-8',
+  regular: 'lg:col-span-4',
+  tall: 'lg:col-span-4 lg:row-span-2',
+  ticker: 'w-[min(80vw,22rem)] shrink-0 lg:w-[27rem]',
+}
 const isVideo = (src: string) => /\.(mp4|webm)$/i.test(src)
 
 /**
  * Gallery card: preview (image, muted looping video, or a labelled placeholder), category,
  * title, description, tool tags, and its action — a link (whole card clickable), an inline
- * detail expansion, or "Read case study" (in-page reader overlay, plus the source link).
- * Placeholders say so on the artwork and in the copy.
+ * detail expansion, "Read case study" or "Live preview" (in-page reader overlay, plus the source,
+ * live-site and marketplace links). Placeholders say so on the artwork and in the copy.
+ * `tabbable={false}`: the visual duplicate in a looping ticker — kept out of the tab order.
  */
-export default function ExperimentalProjectCard({ project, category, index }: { project: ExperimentalProject; category: string; index: number }) {
+export default function ExperimentalProjectCard({
+  project,
+  category,
+  index,
+  tabbable = true,
+}: {
+  project: ExperimentalProject
+  category: string
+  index: number
+  tabbable?: boolean
+}) {
   const [open, setOpen] = useState(false)
   const [reading, setReading] = useState(false)
   const detailsId = useId()
   const external = project.href ? isExternal(project.href) : false
   const feature = project.size === 'feature'
   const study = project.caseStudy
+  const live = project.livePreview
+  const ticker = project.size === 'ticker'
+  const tab = tabbable ? undefined : -1
+  const textLink =
+    'bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 font-mono text-[0.72rem] uppercase tracking-[0.1em] text-cream/65 transition-[background-size,color] duration-300 hover:bg-[length:100%_1px] hover:text-cream motion-reduce:transition-none'
 
   const cover = project.cover ? (
     isVideo(project.cover) ? (
@@ -50,17 +73,18 @@ export default function ExperimentalProjectCard({ project, category, index }: { 
 
   return (
     <article
-      data-reveal
+      data-reveal={ticker ? undefined : true}
       className={`group relative flex flex-col rounded-[6px] border border-cream/12 bg-[#1d1419] transition-[translate,border-color] duration-300 ease-out hover:-translate-y-[2px] hover:border-cream/30 has-[:focus-visible]:border-cream/30 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${SPAN[project.size]} ${
         feature ? 'lg:grid lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]' : ''
       }`}
     >
-      {study ? (
-        // The cover opens the case study too.
+      {study || live ? (
+        // The cover opens the case study / live preview too.
         <button
           type="button"
+          tabIndex={tab}
           onClick={() => setReading(true)}
-          aria-label={`Read the ${project.title} case study`}
+          aria-label={live ? `Preview ${project.title} live` : `Read the ${project.title} case study`}
           className={`relative block w-full cursor-view overflow-hidden rounded-t-[5px] border-b border-cream/10 ${feature ? 'lg:rounded-r-none lg:rounded-l-[5px] lg:border-b-0 lg:border-r' : ''} ${RATIO[project.size]}`}
         >
           {cover}
@@ -69,7 +93,7 @@ export default function ExperimentalProjectCard({ project, category, index }: { 
         <div className={`relative overflow-hidden rounded-t-[5px] border-b border-cream/10 ${RATIO[project.size]}`}>{cover}</div>
       )}
 
-      <div className={`flex flex-col p-4 sm:p-5 ${feature ? 'lg:justify-center lg:p-8 xl:p-10' : ''}`}>
+      <div className={`flex flex-1 flex-col p-4 sm:p-5 ${feature ? 'lg:justify-center lg:p-8 xl:p-10' : ''}`}>
         <p className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-primary">{category}</p>
         <h4 className={`mt-1.5 font-display font-bold leading-[1.2] tracking-[-0.01em] text-cream ${feature ? 'text-[1.35rem] lg:text-[clamp(1.4rem,1.9vw,1.9rem)] lg:leading-[1.12]' : 'text-[1.15rem]'}`}>
           {project.title}
@@ -99,7 +123,26 @@ export default function ExperimentalProjectCard({ project, category, index }: { 
           )}
         </ul>
 
-        {study ? (
+        {live ? (
+          <div className="relative z-10 mt-auto flex flex-wrap items-center gap-x-4 gap-y-3 pt-5">
+            <button
+              type="button"
+              tabIndex={tab}
+              onClick={() => setReading(true)}
+              className="btn-sweep flex items-center gap-2 rounded-[4px] bg-primary px-4 py-2.5 font-display text-[0.92rem] font-semibold text-[#1b100c] shadow-[4px_4px_0_0_rgb(0_0_0/.45)] [--sweep:#fbefda]"
+            >
+              Live preview <span className="btn-arrow" aria-hidden>→</span>
+            </button>
+            <a href={live.url} tabIndex={tab} target="_blank" rel="noopener noreferrer" className={textLink}>
+              Live site ↗
+            </a>
+            {live.marketplace && (
+              <a href={live.marketplace} tabIndex={tab} target="_blank" rel="noopener noreferrer" className={textLink}>
+                Marketplace ↗
+              </a>
+            )}
+          </div>
+        ) : study ? (
           <div className="relative z-10 mt-5 flex flex-wrap items-center gap-3">
             <button
               type="button"
@@ -109,7 +152,7 @@ export default function ExperimentalProjectCard({ project, category, index }: { 
               Read case study <span className="btn-arrow" aria-hidden>→</span>
             </button>
             {project.href && (
-              <a href={project.href} target="_blank" rel="noopener noreferrer" className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 font-mono text-[0.72rem] uppercase tracking-[0.1em] text-cream/65 transition-[background-size,color] duration-300 hover:bg-[length:100%_1px] hover:text-cream motion-reduce:transition-none">
+              <a href={project.href} target="_blank" rel="noopener noreferrer" className={textLink}>
                 View on {study.sourceLabel} ↗
               </a>
             )}
@@ -146,7 +189,7 @@ export default function ExperimentalProjectCard({ project, category, index }: { 
       </div>
 
       <HoverCorners />
-      {reading && study && <CaseStudyReader project={project} onClose={() => setReading(false)} />}
+      {reading && (study || live) && <CaseStudyReader project={project} onClose={() => setReading(false)} />}
     </article>
   )
 }

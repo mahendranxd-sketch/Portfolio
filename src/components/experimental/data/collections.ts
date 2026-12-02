@@ -7,7 +7,8 @@
  * (path under public/, e.g. '/work/experimental/<file>.jpg' or a .mp4 for video), `href`,
  * `details` and/or a `caseStudy` (panels shown in the in-page reader), and dropping `placeholder`.
  * Real projects so far: Openclaw (Brand Identity) — copy, tools and panels from the published
- * Behance case study.
+ * Behance case study; Folio (Framer Projects) — copy from its Framer Marketplace listing, cover
+ * captured from the live site.
  */
 
 export type CollectionId = 'framer-projects' | 'landing-page-design' | 'brand-identity' | 'campaign-ad-concepts' | '3d-spline-experiments' | 'motion-ai-experiments'
@@ -30,13 +31,15 @@ export interface ExperimentalProject {
   description: string
   tools: string[]
   preview: PreviewKind
-  /** Grid footprint in the editorial gallery. `feature` = full-width card, image beside the copy. */
-  size: 'feature' | 'wide' | 'regular' | 'tall'
+  /** Grid footprint in the editorial gallery. `feature` = full-width card, image beside the copy; `ticker` = card in a scrolling ticker. */
+  size: 'feature' | 'wide' | 'regular' | 'tall' | 'ticker'
   cover?: string
   /** Narrow-screen version of `cover` (800 px wide). */
   coverSmall?: string
   /** Extra facts on feature cards (fields, date …). */
   meta?: { label: string; value: string }[]
+  /** A live site played inside the in-page reader ("Preview"), plus where to get it. */
+  livePreview?: { url: string; marketplace?: string }
   /** Full case study opened in the in-page reader ("Read case study"). */
   caseStudy?: { pages: CaseStudyPage[]; source: string; sourceLabel: string }
   /** External or in-page destination. */
@@ -52,6 +55,8 @@ export interface Collection {
   title: string
   description: string
   icon: CategoryIcon
+  /** `ticker`: a slow, endless horizontal ticker (pauses on hover/focus) instead of the grid. */
+  layout?: 'grid' | 'ticker'
   projects: ExperimentalProject[]
 }
 
@@ -76,13 +81,28 @@ export const COLLECTIONS: Collection[] = [
     title: 'Framer Projects',
     description: 'Websites, Framer templates, interactive experiences and experiments.',
     icon: 'cursor',
-    projects: placeholders('framer-projects', [
-      ['browser', 'wide'],
-      ['mobile', 'regular'],
-      ['browser', 'regular'],
-      ['desktop', 'regular'],
-      ['browser', 'regular'],
-    ]),
+    layout: 'ticker',
+    projects: [
+      {
+        id: 'folio',
+        title: 'Folio',
+        description: 'A portfolio template for designers — case study pages, a CMS-powered work and journal, smooth interactions and fully responsive layouts.',
+        tools: ['Framer', 'Framer CMS'],
+        preview: 'browser',
+        size: 'ticker',
+        cover: '/work/experimental/folio/thumb.webp',
+        coverSmall: '/work/experimental/folio/thumb-640.webp',
+        meta: [{ label: 'Type', value: 'Free template · Portfolio' }],
+        livePreview: { url: 'https://incomplete-fade-596362.framer.app/', marketplace: 'https://www.framer.com/marketplace/templates/folio/' },
+      },
+      ...placeholders('framer-projects', [
+        ['browser', 'ticker'],
+        ['mobile', 'ticker'],
+        ['desktop', 'ticker'],
+        ['browser', 'ticker'],
+        ['desktop', 'ticker'],
+      ]).map((p, i) => ({ ...p, id: `framer-projects-${i + 2}`, title: `Project ${String(i + 2).padStart(2, '0')}` })),
+    ],
   },
   {
     id: 'landing-page-design',

@@ -9,18 +9,26 @@ const Dots = () => (
   </span>
 )
 
+const BTN = 'btn-sweep shrink-0 rounded-[4px] border border-cream/25 px-3 py-2 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-cream/85 hover:border-primary hover:text-[#1b100c] [--sweep:#ff692e]'
+
 /**
- * In-page case-study reader: a modal <dialog> (focus trap, Esc, inert page come with it) holding
- * a browser-style frame. The case study's panels are stacked edge to edge at their exact
- * proportions, so the published page reads as one continuous scroll. A progress bar tracks the
- * scroll; the page behind stays locked. Closing returns focus to the button that opened it.
+ * In-page reader: a modal <dialog> (focus trap, Esc, inert page come with it) holding a
+ * browser-style frame. Two modes:
+ *  - case study — the panels stacked edge to edge at their exact proportions, read as one
+ *    continuous scroll with a progress bar;
+ *  - live preview — the live site playing in an iframe, with a desktop / mobile width toggle
+ *    and links to the live site and its marketplace listing.
+ * The page behind stays locked; closing returns focus to the button that opened it.
  */
 export default function CaseStudyReader({ project, onClose }: { project: ExperimentalProject; onClose: () => void }) {
-  const study = project.caseStudy!
+  const study = project.caseStudy
+  const live = project.livePreview
   const dialog = useRef<HTMLDialogElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
   const titleId = useId()
   const [progress, setProgress] = useState(0)
+  const [device, setDevice] = useState<'desktop' | 'mobile'>('desktop')
+  const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
     const d = dialog.current
@@ -44,8 +52,9 @@ export default function CaseStudyReader({ project, onClose }: { project: Experim
     setProgress(max > 0 ? el.scrollTop / max : 0)
   }
 
-  const host = new URL(study.source).host.replace(/^www\./, '')
-  const path = new URL(study.source).pathname
+  const address = new URL(live ? live.url : study!.source)
+  const host = address.host.replace(/^www\./, '')
+  const path = address.pathname === '/' ? '' : address.pathname
 
   return (
     <dialog
@@ -56,37 +65,64 @@ export default function CaseStudyReader({ project, onClose }: { project: Experim
       onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
       className="case-reader m-0 h-[100dvh] max-h-none w-full max-w-none bg-transparent p-3 text-cream backdrop:bg-[#0d080b]/85 backdrop:backdrop-blur-[3px] open:flex open:flex-col open:items-center sm:p-5"
     >
-      <header className="flex w-full max-w-[1180px] items-center gap-3 pb-3">
-        <div className="min-w-0">
+      <header className="flex w-full max-w-[1180px] flex-wrap items-center gap-3 pb-3">
+        <div className="min-w-0 flex-1">
           <p className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-primary">
-            Case study · {String(study.pages.length).padStart(2, '0')} panels
+            {live ? 'Live preview · Framer template' : `Case study · ${String(study!.pages.length).padStart(2, '0')} panels`}
           </p>
           <h2 id={titleId} className="truncate font-display text-[1.05rem] font-bold tracking-[-0.01em] sm:text-[1.25rem]">
             {project.title}
           </h2>
         </div>
-        <span className="ml-auto hidden font-mono text-[0.72rem] tabular-nums text-cream/55 sm:block" aria-hidden>
-          {Math.round(progress * 100)}%
-        </span>
-        <a
-          href={study.source}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="shrink-0 rounded-[4px] border border-cream/25 px-3 py-2 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-cream/85 btn-sweep hover:border-primary hover:text-[#1b100c] [--sweep:#ff692e]"
-        >
-          {study.sourceLabel} ↗
-        </a>
+        {live ? (
+          <>
+            <div role="group" aria-label="Preview width" className="hidden rounded-[4px] border border-cream/20 p-0.5 sm:flex">
+              {(['desktop', 'mobile'] as const).map((d) => (
+                <button
+                  key={d}
+                  type="button"
+                  aria-pressed={device === d}
+                  onClick={() => setDevice(d)}
+                  className={`rounded-[3px] px-2.5 py-1.5 font-mono text-[0.66rem] uppercase tracking-[0.08em] transition-colors duration-200 ${device === d ? 'bg-cream text-[#1b100c]' : 'text-cream/65 hover:text-cream'}`}
+                >
+                  {d}
+                </button>
+              ))}
+            </div>
+            <a href={live.url} target="_blank" rel="noopener noreferrer" className={BTN}>
+              Live site ↗
+            </a>
+            {live.marketplace && (
+              <a href={live.marketplace} target="_blank" rel="noopener noreferrer" className={`${BTN} hidden sm:inline-block`}>
+                Marketplace ↗
+              </a>
+            )}
+          </>
+        ) : (
+          <>
+            <span className="hidden font-mono text-[0.72rem] tabular-nums text-cream/55 sm:block" aria-hidden>
+              {Math.round(progress * 100)}%
+            </span>
+            <a href={study!.source} target="_blank" rel="noopener noreferrer" className={BTN}>
+              {study!.sourceLabel} ↗
+            </a>
+          </>
+        )}
         <button
           type="button"
           onClick={() => dialog.current?.close()}
-          aria-label="Close case study"
-          className="grid size-9 shrink-0 place-items-center rounded-[4px] border border-cream/25 text-[1.1rem] leading-none btn-sweep hover:border-primary hover:text-[#1b100c] [--sweep:#ff692e]"
+          aria-label={live ? 'Close preview' : 'Close case study'}
+          className="btn-sweep grid size-9 shrink-0 place-items-center rounded-[4px] border border-cream/25 text-[1.1rem] leading-none hover:border-primary hover:text-[#1b100c] [--sweep:#ff692e]"
         >
           ×
         </button>
       </header>
 
-      <div className="relative flex min-h-0 w-full max-w-[1180px] flex-1 flex-col overflow-hidden rounded-[10px] border-2 border-[#e8cfa8]/70 bg-black shadow-[10px_10px_0_0_rgb(0_0_0/.5)]">
+      <div
+        className={`relative flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-[10px] border-2 border-[#e8cfa8]/70 bg-black shadow-[10px_10px_0_0_rgb(0_0_0/.5)] transition-[max-width] duration-500 ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none ${
+          device === 'mobile' && live ? 'max-w-[420px]' : 'max-w-[1180px]'
+        }`}
+      >
         <div className="flex items-center gap-3 border-b-2 border-[#e8cfa8]/70 bg-[#1b100c] px-3 py-2">
           <Dots />
           <span className="min-w-0 flex-1 truncate rounded-[4px] bg-black/40 px-2.5 py-1 font-mono text-[0.68rem] text-cream/60">
@@ -94,36 +130,57 @@ export default function CaseStudyReader({ project, onClose }: { project: Experim
             <span className="text-cream/35">{path}</span>
           </span>
         </div>
-        <span className="pointer-events-none absolute inset-x-0 top-[calc(2.4rem+2px)] z-10 h-[3px] origin-left bg-primary" style={{ transform: `scaleX(${progress})` }} aria-hidden />
 
-        <div
-          ref={scroller}
-          tabIndex={0}
-          onScroll={onScroll}
-          aria-label={`${project.title} — case study, scrollable`}
-          className="min-h-0 flex-1 overflow-y-auto overscroll-contain outline-none [scrollbar-color:#ff692e_transparent] [scrollbar-width:thin]"
-        >
-          {study.pages.map((p, i) => (
-            <img
-              key={p.src}
-              src={p.src}
-              width={p.w}
-              height={p.h}
-              loading={i < 2 ? 'eager' : 'lazy'}
-              decoding="async"
-              alt={i === 0 ? `${project.title} — case study` : `Case study panel ${i + 1} of ${study.pages.length}`}
-              className="block h-auto w-full select-none"
-              draggable={false}
+        {live ? (
+          <div className="relative min-h-0 flex-1 bg-[#f4f2ee]">
+            <iframe
+              src={live.url}
+              title={`${project.title} — live preview`}
+              onLoad={() => setLoaded(true)}
+              className={`absolute inset-0 h-full w-full border-0 transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+              sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+              referrerPolicy="no-referrer-when-downgrade"
             />
-          ))}
-        </div>
-
-        <span
-          className={`pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full border border-cream/20 bg-[#1b100c]/85 px-3 py-1.5 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-cream/75 transition-opacity duration-300 ${progress > 0.02 ? 'opacity-0' : 'opacity-100'}`}
-          aria-hidden
-        >
-          Scroll to read ↓
-        </span>
+            {!loaded && (
+              <span className="absolute inset-0 grid place-items-center bg-[#140b08] font-mono text-[0.72rem] uppercase tracking-[0.12em] text-cream/60" aria-live="polite">
+                <span className="flex items-center gap-3">
+                  <span className="size-2 animate-pulse bg-primary" aria-hidden /> Loading live site…
+                </span>
+              </span>
+            )}
+          </div>
+        ) : (
+          <>
+            <span className="pointer-events-none absolute inset-x-0 top-[calc(2.4rem+2px)] z-10 h-[3px] origin-left bg-primary" style={{ transform: `scaleX(${progress})` }} aria-hidden />
+            <div
+              ref={scroller}
+              tabIndex={0}
+              onScroll={onScroll}
+              aria-label={`${project.title} — case study, scrollable`}
+              className="min-h-0 flex-1 overflow-y-auto overscroll-contain outline-none [scrollbar-color:#ff692e_transparent] [scrollbar-width:thin]"
+            >
+              {study!.pages.map((p, i) => (
+                <img
+                  key={p.src}
+                  src={p.src}
+                  width={p.w}
+                  height={p.h}
+                  loading={i < 2 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  alt={i === 0 ? `${project.title} — case study` : `Case study panel ${i + 1} of ${study!.pages.length}`}
+                  className="block h-auto w-full select-none"
+                  draggable={false}
+                />
+              ))}
+            </div>
+            <span
+              className={`pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full border border-cream/20 bg-[#1b100c]/85 px-3 py-1.5 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-cream/75 transition-opacity duration-300 ${progress > 0.02 ? 'opacity-0' : 'opacity-100'}`}
+              aria-hidden
+            >
+              Scroll to read ↓
+            </span>
+          </>
+        )}
       </div>
     </dialog>
   )
