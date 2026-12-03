@@ -261,10 +261,10 @@ export const COLLECTIONS: Collection[] = [
       { id: 'motion-openai-explainer', title: 'OpenAI Explainer', description: 'Motion piece', tools: [], preview: 'video', size: 'compact', cover: '/work/experimental/motion/openai-explainer.mp4', media: { w: 16, h: 9, crop: true } },
       { id: 'motion-showreel', title: 'Flow Showreel', description: 'Motion piece', tools: [], preview: 'video', size: 'compact', cover: '/work/experimental/motion/showreel.mp4', media: { w: 16, h: 9, crop: true } },
       { id: 'motion-spotify', title: 'Spotify Playlist', description: 'Motion piece', tools: [], preview: 'video', size: 'compact', cover: '/work/experimental/motion/spotify.mp4', media: { w: 720, h: 1280 } },
-      { id: 'motion-linkedin', title: 'Loading Loop', description: 'Motion piece', tools: [], preview: 'video', size: 'compact', cover: '/work/experimental/motion/linkedin.mp4', media: { w: 640, h: 640 } },
+      { id: 'motion-linkedin', title: 'Glass UI Motion', description: 'Motion piece', tools: [], preview: 'video', size: 'compact', cover: '/work/experimental/motion/linkedin.mp4', media: { w: 640, h: 640 } },
       { id: 'motion-charge', title: 'How Much the Charge', description: 'Motion piece', tools: [], preview: 'video', size: 'compact', cover: '/work/experimental/motion/charge.mp4', media: { w: 640, h: 1138 } },
-      { id: 'motion-lets-make-it', title: "Let's Make It", description: 'Motion piece', tools: [], preview: 'video', size: 'compact', cover: '/work/experimental/motion/lets-make-it.mp4', media: { w: 16, h: 9, crop: true } },
-      { id: 'motion-mue-pay', title: 'Mue Pay', description: 'Motion piece', tools: [], preview: 'video', size: 'compact', cover: '/work/experimental/motion/mue-pay.webm', media: { w: 604, h: 632 } },
+      { id: 'motion-lets-make-it', title: 'MUEPAY', description: 'Motion piece', tools: [], preview: 'video', size: 'compact', cover: '/work/experimental/motion/lets-make-it.mp4', media: { w: 16, h: 9, crop: true } },
+      { id: 'motion-mue-pay', title: 'Motion Ad', description: 'Motion piece', tools: [], preview: 'video', size: 'compact', cover: '/work/experimental/motion/mue-pay.webm', media: { w: 604, h: 632 } },
     ],
   },
 ]

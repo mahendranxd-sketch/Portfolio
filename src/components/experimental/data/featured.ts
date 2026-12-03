@@ -21,12 +21,10 @@ export interface FeaturedProject {
 
 export const MAX_FEATURED = 5
 
-const PLACEHOLDER_COPY = 'Placeholder — a featured project and its one-line story will appear here.'
-
 export const FEATURED: FeaturedProject[] = [
-  { id: 'featured-1', title: 'Featured project 01', category: 'Framer Projects', description: PLACEHOLDER_COPY, preview: 'browser', href: '#framer-projects', tags: ['Framer', 'Web'], placeholder: true },
-  { id: 'featured-2', title: 'Featured project 02', category: 'Brand Identity', description: PLACEHOLDER_COPY, preview: 'brand', href: '#brand-identity', tags: ['Identity', 'Type'], placeholder: true },
-  { id: 'featured-3', title: 'Featured project 03', category: 'Motion & AI Experiments', description: PLACEHOLDER_COPY, preview: 'video', href: '#motion-ai-experiments', tags: ['Motion', 'AI film'], placeholder: true },
-  { id: 'featured-4', title: 'Featured project 04', category: 'Framer Projects', description: PLACEHOLDER_COPY, preview: 'browser', href: '#framer-projects', tags: ['Framer'], placeholder: true },
-  { id: 'featured-5', title: 'Featured project 05', category: 'Landing Page Design', description: PLACEHOLDER_COPY, preview: 'desktop', href: '#landing-page-design', tags: ['Landing page'], placeholder: true },
+  { id: 'featured-folio', title: 'Folio', category: 'Framer Projects', description: 'A portfolio template for designers, with case study pages and a CMS-powered journal.', cover: '/work/experimental/folio/thumb.webp', preview: 'browser', href: 'https://incomplete-fade-596362.framer.app/', tags: ['Framer', 'Template'] },
+  { id: 'featured-nodal', title: 'NODAL Agent', category: 'Framer Projects', description: 'An AI agent platform template with an interactive workflow canvas.', cover: '/work/experimental/nodal/thumb.webp', preview: 'browser', href: 'https://mighty-koala-083214.framer.app/', tags: ['Framer', 'AI SaaS'] },
+  { id: 'featured-bose', title: 'BOSE', category: 'Landing Page Design', description: 'A website redesign concept for BOSE.', cover: '/work/experimental/landing/bose-1.webp', preview: 'desktop', href: 'https://www.behance.net/gallery/239453901/BOSE-Website-Redesign', tags: ['Landing page', 'Web design'] },
+  { id: 'featured-openclaw', title: 'Openclaw', category: 'Brand Identity', description: 'Brand identity revamp and landing page redesign for an AI execution platform.', cover: '/work/experimental/openclaw/thumb.webp', preview: 'brand', href: '#brand-identity', tags: ['Identity', 'Web'] },
+  { id: 'featured-muepay', title: 'MUEPAY', category: 'Motion & AI Experiments', description: 'A motion piece for MUEPAY.', cover: '/work/experimental/motion/lets-make-it.mp4', preview: 'video', href: '#motion-ai-experiments', tags: ['Motion'] },
 ].slice(0, MAX_FEATURED) as FeaturedProject[]

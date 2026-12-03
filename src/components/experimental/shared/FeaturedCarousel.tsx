@@ -31,7 +31,11 @@ function Slide({ project, index, total }: { project: FeaturedProject; index: num
     <div role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${total}: ${project.title}`}>
       <div className="overflow-hidden rounded-[6px] border-2 border-ink/80 shadow-[4px_4px_0_0_rgb(42_27_34/.18)]">
         {project.cover ? (
-          <img src={project.cover} alt="" className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none" />
+          /\.(mp4|webm)$/i.test(project.cover) ? (
+            <video src={project.cover} muted loop playsInline autoPlay className="aspect-[16/10] w-full bg-black object-cover" />
+          ) : (
+            <img src={project.cover} alt="" className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none" />
+          )
         ) : (
           <PlaceholderArt kind={project.preview} tone="light" label="Cover · placeholder" className="relative aspect-[16/10]" />
         )}
