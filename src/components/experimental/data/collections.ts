@@ -38,6 +38,8 @@ export interface ExperimentalProject {
   coverSmall?: string
   /** Extra facts on feature cards (fields, date …). */
   meta?: { label: string; value: string }[]
+  /** Video size, so a reel card keeps its exact ratio. */
+  media?: { w: number; h: number }
   /** A live site played inside the in-page reader ("Preview"), plus where to get it. */
   livePreview?: { url: string; marketplace?: string; /** Overlay kicker, e.g. 'Framer template'. */ label?: string }
   /** Full case study opened in the in-page reader ("Read case study"). */
@@ -56,21 +58,9 @@ export interface Collection {
   description: string
   icon: CategoryIcon
   /** `orbit`: one large card holding a spinning, draggable 3D ring of projects. */
-  layout?: 'grid' | 'orbit'
+  layout?: 'grid' | 'orbit' | 'reel'
   projects: ExperimentalProject[]
 }
-
-/** Labelled placeholders: preview pictogram + grid footprint only. Tools stay empty until known. */
-const placeholders = (id: CollectionId, items: [PreviewKind, ExperimentalProject['size']][]): ExperimentalProject[] =>
-  items.map(([preview, size], i) => ({
-    id: `${id}-${i + 1}`,
-    title: `Project ${String(i + 1).padStart(2, '0')}`,
-    description: 'Placeholder — the project summary will appear here once the work is supplied.',
-    tools: [],
-    preview,
-    size,
-    placeholder: true,
-  }))
 
 const OPENCLAW_BEHANCE = 'https://www.behance.net/gallery/245134735/Openclaw-Brand-website-Redesign-Case-Study'
 
@@ -264,11 +254,16 @@ export const COLLECTIONS: Collection[] = [
     title: 'Motion & AI Experiments',
     description: 'Motion graphics, AI-generated films, cinematic videos and experimental animation.',
     icon: 'play',
-    projects: placeholders('motion-ai-experiments', [
-      ['video', 'wide'],
-      ['video', 'tall'],
-      ['video', 'regular'],
-      ['video', 'regular'],
-    ]),
+    layout: 'reel',
+    // Videos from ~/Downloads/PORTFOLIO MOTION VIDEOS; names from the file names.
+    projects: [
+      { id: 'motion-openai-explainer', title: 'OpenAI Explainer', description: 'Motion piece', tools: [], preview: 'video', size: 'compact', cover: '/work/experimental/motion/openai-explainer.mp4', media: { w: 720, h: 1280 } },
+      { id: 'motion-showreel', title: 'Flow Showreel', description: 'Motion piece', tools: [], preview: 'video', size: 'compact', cover: '/work/experimental/motion/showreel.mp4', media: { w: 720, h: 1280 } },
+      { id: 'motion-spotify', title: 'Spotify Playlist', description: 'Motion piece', tools: [], preview: 'video', size: 'compact', cover: '/work/experimental/motion/spotify.mp4', media: { w: 720, h: 1280 } },
+      { id: 'motion-linkedin', title: 'Loading Loop', description: 'Motion piece', tools: [], preview: 'video', size: 'compact', cover: '/work/experimental/motion/linkedin.mp4', media: { w: 640, h: 640 } },
+      { id: 'motion-charge', title: 'How Much the Charge', description: 'Motion piece', tools: [], preview: 'video', size: 'compact', cover: '/work/experimental/motion/charge.mp4', media: { w: 640, h: 1138 } },
+      { id: 'motion-lets-make-it', title: "Let's Make It", description: 'Motion piece', tools: [], preview: 'video', size: 'compact', cover: '/work/experimental/motion/lets-make-it.mp4', media: { w: 720, h: 1280 } },
+      { id: 'motion-mue-pay', title: 'Mue Pay', description: 'Motion piece', tools: [], preview: 'video', size: 'compact', cover: '/work/experimental/motion/mue-pay.webm', media: { w: 604, h: 632 } },
+    ],
   },
 ]

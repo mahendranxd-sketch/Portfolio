@@ -1,5 +1,6 @@
 import { COLLECTIONS } from '../data/collections'
 import ExperimentalProjectCard from './ExperimentalProjectCard'
+import MotionReel from './MotionReel'
 import OrbitCarousel from './OrbitCarousel'
 
 /**
@@ -34,6 +35,10 @@ export default function ExperimentalGallery() {
             {c.layout === 'orbit' ? (
               <div className="mt-7">
                 <OrbitCarousel collection={c} />
+              </div>
+            ) : c.layout === 'reel' ? (
+              <div className="mt-7">
+                <MotionReel collection={c} />
               </div>
             ) : (
               <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-flow-dense lg:grid-cols-12">
