@@ -15,7 +15,7 @@ const Ruler = ({ side }: { side: 'left' | 'right' }) => (
 
 /**
  * Experimental Work — the dreamworld beyond the studio. Hero (copy, featured carousel, Mahi and
- * the cat in a Three.js world), six category cards, then the six collections. All content
+ * the cat in a Three.js world), four category cards, then the four collections. All content
  * lives in ./data; categories jump to their collection on this page.
  */
 export default function ExperimentalWorkPage() {
@@ -42,7 +42,7 @@ export default function ExperimentalWorkPage() {
               Explore by category<span className="text-white">.</span>
             </h2>
             <p className="max-w-[24rem] text-[0.95rem] text-cream/65" data-reveal>
-              Six collections of self-initiated work — pick one to jump straight to it.
+              Four collections of self-initiated work — pick one to jump straight to it.
             </p>
           </div>
           <CategoryNavigation />

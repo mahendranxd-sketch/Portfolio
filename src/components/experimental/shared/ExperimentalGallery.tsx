@@ -3,7 +3,7 @@ import ExperimentalProjectCard from './ExperimentalProjectCard'
 import OrbitCarousel from './OrbitCarousel'
 
 /**
- * The six collections, each an anchored section (#framer-projects …) with an editorial grid of
+ * The four collections, each an anchored section (#framer-projects …) with an editorial grid of
  * varied card sizes (wide / regular / tall, packed densely on a 12-column grid).
  */
 export default function ExperimentalGallery() {

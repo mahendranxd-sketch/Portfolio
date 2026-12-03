@@ -22,11 +22,11 @@ function PixelIcon({ name }: { name: CategoryIcon }) {
   )
 }
 
-/** Six category cards — each jumps to its collection on this page (no route change). */
+/** Category cards — each jumps to its collection on this page (no route change). */
 export default function CategoryNavigation() {
   return (
     <nav aria-label="Experimental work categories">
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6 xl:gap-4">
+      <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4 xl:gap-4">
         {COLLECTIONS.map((c) => (
           <li key={c.id} data-reveal>
             <a

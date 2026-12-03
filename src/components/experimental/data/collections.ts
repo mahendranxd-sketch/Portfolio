@@ -1,5 +1,5 @@
 /**
- * Experimental Work content — the six collections and their projects. Every word, link and
+ * Experimental Work content — the four collections and their projects. Every word, link and
  * preview path on the page comes from here (and featured.ts).
  *
  * Nothing here is invented: projects are clearly labelled placeholders (`placeholder: true`)
@@ -11,7 +11,7 @@
  * Framer Marketplace listings, covers captured from the live sites.
  */
 
-export type CollectionId = 'framer-projects' | 'landing-page-design' | 'brand-identity' | 'campaign-ad-concepts' | '3d-spline-experiments' | 'motion-ai-experiments'
+export type CollectionId = 'framer-projects' | 'landing-page-design' | 'brand-identity' | 'motion-ai-experiments'
 
 /** Pictogram shown on a project's placeholder preview — the kind of asset, not its content. */
 export type PreviewKind = 'browser' | 'desktop' | 'mobile' | 'video' | 'scene3d' | 'brand'
@@ -259,36 +259,8 @@ export const COLLECTIONS: Collection[] = [
     ],
   },
   {
-    id: 'campaign-ad-concepts',
-    number: '04',
-    title: 'Campaign & Ad Concepts',
-    description: 'Independent campaign directions, ad concepts and creative explorations.',
-    icon: 'megaphone',
-    projects: placeholders('campaign-ad-concepts', [
-      ['desktop', 'regular'],
-      ['mobile', 'regular'],
-      ['video', 'regular'],
-      ['desktop', 'wide'],
-      ['mobile', 'regular'],
-    ]),
-  },
-  {
-    id: '3d-spline-experiments',
-    number: '05',
-    title: '3D & Spline Experiments',
-    description: '3D environments, spatial explorations and interactive Spline scenes.',
-    icon: 'cube',
-    projects: placeholders('3d-spline-experiments', [
-      ['scene3d', 'wide'],
-      ['scene3d', 'regular'],
-      ['scene3d', 'regular'],
-      ['scene3d', 'regular'],
-      ['scene3d', 'regular'],
-    ]),
-  },
-  {
     id: 'motion-ai-experiments',
-    number: '06',
+    number: '04',
     title: 'Motion & AI Experiments',
     description: 'Motion graphics, AI-generated films, cinematic videos and experimental animation.',
     icon: 'play',
