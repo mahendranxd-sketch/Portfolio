@@ -10,15 +10,15 @@ const MIN_CARDS = 14
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/** A few faint stars, laid out once. */
-function Stars() {
+/** A few faint stars, laid out once. `count` scales with the area they cover. */
+export function Stars({ count = 46 }: { count?: number }) {
   const stars = useMemo(
     () =>
-      Array.from({ length: 46 }, (_, i) => {
+      Array.from({ length: count }, (_, i) => {
         const r = (n: number) => ((Math.sin(i * 127.1 + n * 311.7) * 43758.5453) % 1 + 1) % 1
         return { x: r(1) * 100, y: r(2) * 100, s: r(3) < 0.15 ? 2 : 1, d: 2.5 + r(4) * 4, o: 0.25 + r(5) * 0.55, delay: -r(6) * 6 }
       }),
-    [],
+    [count],
   )
   return (
     <span className="pointer-events-none absolute inset-0" aria-hidden>

@@ -198,3 +198,20 @@
 @keyframes orbit-twinkle { 0%, 100% { opacity: .15; } 50% { opacity: .9; } }
 .orbit-star { animation: orbit-twinkle 4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .orbit-star { animation: none; } }
+
+/* Experimental Work below the hero: deep-space theme. White instead of orange for accents,
+   hover corners and labels; ruler edges down both sides. */
+.space-theme .frame-corner { border-color: #fff; }
+.space-theme :is(.text-primary) { color: #fbefda; }
+.space-theme .bg-primary:not(button):not(a) { background-color: #fbefda; }
+.space-theme .border-\[\#5a3a2a\] { border-color: rgb(255 255 255 / .14); }
+.space-theme .bg-\[\#1d1418\], .space-theme .bg-\[\#1d1419\] { background-color: #0b0b0d; }
+.space-theme .hover\:bg-\[\#221720\]:hover { background-color: #121215; }
+.space-ruler {
+  background:
+    linear-gradient(#fff3, #fff3) right / 1px 100% no-repeat,
+    repeating-linear-gradient(to bottom, #fff5 0 1px, transparent 1px 120px) right / 20px 100% no-repeat,
+    repeating-linear-gradient(to bottom, #fff3 0 1px, transparent 1px 24px) right / 9px 100% no-repeat;
+  mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent);
+}
+.space-theme .btn-sweep.bg-primary { background-color: #fbefda; --sweep: #ffffff; }
