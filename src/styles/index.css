@@ -232,3 +232,10 @@
 .paper-theme .hover\:text-cream:hover { color: #000; }
 .paper-theme svg :is(rect, path)[fill="#fbefda"] { fill: #2a2a2a; }
 .paper-theme svg line[stroke="#fbefda"] { stroke: #000; }
+
+/* Professional Work below the selector, dark variant: black surfaces, white headings, orange kept. */
+.pro-space .bg-\[\#140b08\] { background-color: #050505; }
+.pro-space .bg-\[\#140b08\]\/92 { background-color: rgb(5 5 5 / .92); }
+.pro-space :is(h2, h3, h4, .text-cream) { color: #fff; }
+.pro-space :is(.text-cream\/90, .text-cream\/85, .text-cream\/80, .text-cream\/78, .text-cream\/75) { color: rgb(255 255 255 / .7); }
+.pro-space :is(.border-cream\/10, .border-cream\/12, .border-cream\/15) { border-color: rgb(255 255 255 / .12); }

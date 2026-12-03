@@ -108,10 +108,10 @@ export default function ProfessionalWorkPage() {
           <CompanySelector active={active} onSelect={select} compact={stuck} />
         </nav>
 
-        {/* Below the selector: a light "paper" page — white, faint black stars, a hairline down each edge. */}
-        <div className="paper-theme relative isolate">
-          <span className="pointer-events-none absolute -bottom-16 left-1/2 top-0 -z-10 w-screen -translate-x-1/2 overflow-hidden bg-[#fafaf7] split:-bottom-[calc(70*var(--px))]" aria-hidden>
-            <Stars count={170} tone="dark" />
+        {/* Below the selector: deep space — black, faint stars, a hairline down each edge (`paper-theme` = the light version). */}
+        <div className="pro-space relative isolate">
+          <span className="pointer-events-none absolute -bottom-16 left-1/2 top-0 -z-10 w-screen -translate-x-1/2 overflow-hidden bg-black split:-bottom-[calc(70*var(--px))]" aria-hidden>
+            <Stars count={170} />
             <span className="space-ruler absolute inset-y-0 left-6 hidden md:block lg:left-8" />
             <span className="space-ruler absolute inset-y-0 right-6 hidden md:block lg:right-8" />
           </span>
