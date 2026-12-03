@@ -243,136 +243,30 @@ function CountUp({ value, run, decimals = 0, prefix = '', suffix = '' }: { value
 }
 
 const max = (k: keyof KfAd['stats']) => Math.max(...KF_ADS.map((a) => a.stats[k] ?? 0))
-const EASE_OUT = 'ease-[cubic-bezier(.2,.7,.2,1)]'
 
-/** Shared frame for one mini-chart: label, value, and the visual underneath. */
-function StatCard({ label, value, children, className = '' }: { label: string; value: ReactNode; children: ReactNode; className?: string }) {
+/** One stat: big number, label, and a hairline that fills to this ad's share of the best in the set. */
+function StatCard({ label, value, share, run, note }: { label: string; value: ReactNode; share: number | null; run: boolean; note?: string }) {
   return (
-    <div className={`flex flex-col rounded-[6px] border border-cream/10 bg-cream/[0.03] p-3.5 transition-colors duration-300 hover:border-cream/25 ${className}`}>
-      <div className="flex items-baseline justify-between gap-2">
-        <p className="font-mono text-[0.62rem] uppercase tracking-[0.12em] text-cream/50">{label}</p>
-        <p className="font-display text-[1.05rem] font-bold leading-none tracking-[-0.01em] text-cream">{value}</p>
-      </div>
-      <div className="mt-3 flex-1">{children}</div>
-    </div>
-  )
-}
-
-const Missing = () => <span className="text-cream/35" title="Not visible in the source analytics">—</span>
-
-/** Impressions — this ad's bar among all four ads, bars rising in turn. */
-function ImpressionsBars({ ad, run }: { ad: KfAd; run: boolean }) {
-  const top = max('impressions')
-  return (
-    <div className="flex h-16 items-end gap-2" aria-hidden>
-      {KF_ADS.map((a, i) => {
-        const me = a.id === ad.id
-        return (
-          <span key={a.id} className="flex h-full flex-1 items-end">
-            <span
-              className={`block w-full rounded-t-[2px] transition-[height] duration-[1100ms] ${EASE_OUT} ${me ? 'bg-primary' : 'bg-cream/15'}`}
-              style={{ height: run ? `${(a.stats.impressions / top) * 100}%` : '4%', transitionDelay: `${i * 90}ms` }}
-            />
-          </span>
-        )
-      })}
-    </div>
-  )
-}
-
-/** Clicks — a grid of cursor dots, one lighting up per click. */
-function ClickDots({ clicks, run }: { clicks: number | null; run: boolean }) {
-  const cells = 12
-  return (
-    <div className="grid grid-cols-6 gap-1.5" aria-hidden>
-      {Array.from({ length: cells }, (_, i) => {
-        const on = clicks !== null && i < clicks
-        return (
+    <div className="flex flex-col justify-between gap-4 rounded-[6px] border border-cream/10 p-4 transition-colors duration-300 hover:border-cream/25">
+      <p className="font-display text-[2rem] font-bold leading-none tracking-[-0.03em] text-cream split:text-[calc(36*var(--px))]">{value}</p>
+      <div>
+        <p className="flex justify-between font-mono text-[0.62rem] uppercase tracking-[0.12em] text-cream/50">
+          {label}
+          {note && <span className="normal-case tracking-normal text-cream/40">{note}</span>}
+        </p>
+        <span className="mt-2 block h-px w-full bg-cream/12" aria-hidden>
           <span
-            key={i}
-            className={`aspect-square rounded-[3px] transition-[background-color,scale] duration-300 ${on && run ? 'scale-100 bg-primary' : 'scale-90 bg-cream/10'}`}
-            style={{ transitionDelay: on ? `${200 + i * 120}ms` : '0ms' }}
+            className="block h-px bg-primary transition-[width] duration-[1400ms] ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none"
+            style={{ width: run && share !== null ? `${share * 100}%` : 0 }}
           />
-        )
-      })}
-    </div>
-  )
-}
-
-/** CTR — a ring that sweeps to the rate (scaled to the best ad so small % still reads). */
-function CtrRing({ ctr, run }: { ctr: number | null; run: boolean }) {
-  const share = ctr === null ? 0 : ctr / max('ctr')
-  const C = 2 * Math.PI * 26
-  return (
-    <div className="flex items-center gap-3" aria-hidden>
-      <svg viewBox="0 0 64 64" className="size-16 -rotate-90">
-        <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" strokeOpacity=".1" strokeWidth="7" className="text-cream" />
-        <circle
-          cx="32"
-          cy="32"
-          r="26"
-          fill="none"
-          stroke="#ff692e"
-          strokeWidth="7"
-          strokeLinecap="round"
-          strokeDasharray={C}
-          className={`transition-[stroke-dashoffset] duration-[1300ms] ${EASE_OUT}`}
-          style={{ strokeDashoffset: run ? C * (1 - share) : C }}
-        />
-      </svg>
-      <p className="text-[0.75rem] leading-[1.35] text-cream/55">{ctr === null ? 'Not in report' : `${Math.round(share * 100)}% of the best ad in the set`}</p>
-    </div>
-  )
-}
-
-/** Attention — a 0–5s timeline with a playhead that runs to the average watch time. */
-function AttentionTimeline({ seconds, run }: { seconds: number; run: boolean }) {
-  const pct = (seconds / 5) * 100
-  return (
-    <div aria-hidden>
-      <div className="relative h-8">
-        <span className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-cream/10" />
-        <span className={`absolute left-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-primary transition-[width] duration-[1600ms] ease-linear`} style={{ width: run ? `${pct}%` : 0 }} />
-        <span
-          className={`absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-primary bg-[#050505] transition-[left] duration-[1600ms] ease-linear`}
-          style={{ left: run ? `${pct}%` : 0 }}
-        />
-      </div>
-      <div className="flex justify-between font-mono text-[0.58rem] text-cream/35">
-        {[0, 1, 2, 3, 4, 5].map((t) => (
-          <span key={t}>{t}s</span>
-        ))}
+        </span>
       </div>
     </div>
   )
 }
 
-/** Leads — the funnel: impressions → clicks → leads, each stage narrowing in. */
-function LeadFunnel({ s, run }: { s: KfAd['stats']; run: boolean }) {
-  const stages: [string, number | null][] = [
-    ['Impressions', s.impressions],
-    ['Clicks', s.clicks],
-    ['Leads', s.leads],
-  ]
-  const widths = [100, 62, 30]
-  return (
-    <div className="space-y-1.5" aria-hidden>
-      {stages.map(([label, v], i) => (
-        <div key={label} className="flex items-center gap-3">
-          <span className="flex flex-1 justify-center">
-            <span
-              className={`block h-5 rounded-[3px] transition-[width] duration-[900ms] ${EASE_OUT} ${i === 2 ? 'bg-primary' : i === 1 ? 'bg-primary/45' : 'bg-cream/15'}`}
-              style={{ width: run ? `${widths[i]}%` : '0%', transitionDelay: `${i * 220}ms` }}
-            />
-          </span>
-          <span className="w-24 shrink-0 font-mono text-[0.62rem] uppercase tracking-[0.08em] text-cream/55">
-            {label} <b className="text-cream">{v ?? '—'}</b>
-          </span>
-        </div>
-      ))}
-    </div>
-  )
-}
+const Missing = () => <span className="text-cream/30" title="Not visible in the source analytics">—</span>
+const shareOf = (k: keyof KfAd['stats'], v: number | null) => (v === null ? null : v / (max(k) || 1))
 
 function AdRow({ ad, index }: { ad: KfAd; index: number }) {
   const [ref, seen] = useInView<HTMLDivElement>(0.3)
@@ -389,22 +283,19 @@ function AdRow({ ad, index }: { ad: KfAd; index: number }) {
       <div>
         <p className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-primary">Ad {String(index + 1).padStart(2, '0')}</p>
         <h4 className="mt-1.5 font-display text-[1.3rem] font-bold leading-[1.2] tracking-[-0.015em] text-cream split:text-[calc(24*var(--px))]">{ad.title}</h4>
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <StatCard label="Impressions" value={<CountUp value={s.impressions} run={seen} />} className="col-span-2 sm:col-span-1">
-            <ImpressionsBars ad={ad} run={seen} />
-          </StatCard>
-          <StatCard label="Clicks" value={s.clicks === null ? <Missing /> : <CountUp value={s.clicks} run={seen} />}>
-            <ClickDots clicks={s.clicks} run={seen} />
-          </StatCard>
-          <StatCard label="CTR" value={s.ctr === null ? <Missing /> : <CountUp value={s.ctr} run={seen} decimals={2} suffix="%" />}>
-            <CtrRing ctr={s.ctr} run={seen} />
-          </StatCard>
-          <StatCard label="Attention" value={<CountUp value={s.attention} run={seen} decimals={2} suffix="s" />}>
-            <AttentionTimeline seconds={s.attention} run={seen} />
-          </StatCard>
-          <StatCard label="Leads" value={<CountUp value={s.leads} run={seen} />} className="col-span-2">
-            <LeadFunnel s={s} run={seen} />
-          </StatCard>
+        {/* 3 + 2: the bottom pair stretches to fill the row. */}
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-6 [&>*:nth-child(-n+3)]:sm:col-span-2 [&>*:nth-child(n+4)]:sm:col-span-3">
+          <StatCard label="Impressions" value={<CountUp value={s.impressions} run={seen} />} share={shareOf('impressions', s.impressions)} run={seen} />
+          <StatCard label="Clicks" value={s.clicks === null ? <Missing /> : <CountUp value={s.clicks} run={seen} />} share={shareOf('clicks', s.clicks)} run={seen} />
+          <StatCard label="CTR" value={s.ctr === null ? <Missing /> : <CountUp value={s.ctr} run={seen} decimals={2} suffix="%" />} share={shareOf('ctr', s.ctr)} run={seen} />
+          <StatCard label="Attention" value={<CountUp value={s.attention} run={seen} decimals={2} suffix="s" />} share={shareOf('attention', s.attention)} run={seen} />
+          <StatCard
+            label="Leads"
+            value={<CountUp value={s.leads} run={seen} />}
+            share={shareOf('leads', s.leads)}
+            run={seen}
+            note={s.clicks ? `from ${s.clicks} ${s.clicks === 1 ? 'click' : 'clicks'}` : undefined}
+          />
         </div>
         <dl className="mt-5 grid gap-3 text-[0.92rem] leading-[1.5] sm:grid-cols-3">
           {(
@@ -433,7 +324,7 @@ function PaidAds() {
         <AdRow key={a.id} ad={a} index={i} />
       ))}
       <p className="font-mono text-[0.62rem] uppercase tracking-[0.12em] text-cream/40">
-        Campaign analytics · impressions and CTR compare each ad with the set · “—” not shown in the source report
+        Campaign analytics · lines compare each ad with the best in the set · “—” not shown in the source report
       </p>
     </div>
   )
