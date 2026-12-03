@@ -49,7 +49,7 @@ function VideoOverlay({ project, onClose }: { project: ExperimentalProject; onCl
   )
 }
 
-const CRUISE = 40 // px/s, right → left
+const CRUISE = 58 // px/s, right → left
 const FRICTION = 2.4
 
 /** How a card at screen position t (0 = left edge, 1 = right edge) is bent: flat and far on the
@@ -108,7 +108,7 @@ function ReelCard({
 }
 
 const COPIES = 3
-const GAP = 18
+const GAP = 30
 
 /**
  * Motion & AI: a dark, warped video wall. Cards drift right → left in an endless loop; each is
