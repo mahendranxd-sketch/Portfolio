@@ -213,3 +213,22 @@
 .space-theme :is(.text-cream\/65, .text-cream\/70, .text-cream\/75) { color: rgb(255 255 255 / .68); }
 .space-theme .text-cream { color: #fff; }
 
+
+/* Professional Work below the selector: light "paper" theme. Remaps the panel's dark surfaces
+   and cream text; orange accents and buttons stay as they are. */
+.paper-theme .space-ruler { background: rgb(0 0 0 / .1); }
+.paper-theme :is(.bg-\[\#140b08\]) { background-color: #fff; }
+.paper-theme .bg-\[\#140b08\]\/92 { background-color: rgb(255 255 255 / .92); }
+.paper-theme :is(.bg-\[\#1b100c\], .bg-\[\#22160f\]) { background-color: #f1efeb; }
+.paper-theme :is(.bg-cream\/\[0\.03\], .bg-cream\/\[0\.02\]) { background-color: rgb(0 0 0 / .025); }
+.paper-theme .bg-cream\/12 { background-color: rgb(0 0 0 / .1); }
+.paper-theme .bg-cream\/35 { background-color: rgb(0 0 0 / .25); }
+.paper-theme :is(.border-cream\/10, .border-cream\/12, .border-cream\/15, .border-cream\/20, .border-cream\/25) { border-color: rgb(0 0 0 / .12); }
+.paper-theme .text-cream { color: #0d0d0d; }
+.paper-theme :is(.text-cream\/90, .text-cream\/85, .text-cream\/80, .text-cream\/78, .text-cream\/75) { color: rgb(13 13 13 / .74); }
+.paper-theme :is(.text-cream\/70, .text-cream\/65, .text-cream\/60, .text-cream\/55, .text-cream\/50) { color: rgb(13 13 13 / .58); }
+.paper-theme :is(.text-cream\/45, .text-cream\/40, .text-cream\/35) { color: rgb(13 13 13 / .42); }
+.paper-theme .shadow-\[0_40px_80px_-40px_rgb\(0_0_0\/\.9\)\] { box-shadow: 0 30px 60px -40px rgb(0 0 0 / .25); }
+.paper-theme .hover\:text-cream:hover { color: #000; }
+.paper-theme svg :is(rect, path)[fill="#fbefda"] { fill: #2a2a2a; }
+.paper-theme svg line[stroke="#fbefda"] { stroke: #000; }

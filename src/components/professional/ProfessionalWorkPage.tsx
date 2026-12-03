@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import HeroNav from '../hero/HeroNav'
+import Stars from '../ui/Stars'
 import CompanySelector from './shared/CompanySelector'
 import StudioBackdrop from './StudioBackdrop'
 import StudioCharacters from './StudioCharacters'
@@ -107,11 +108,18 @@ export default function ProfessionalWorkPage() {
           <CompanySelector active={active} onSelect={select} compact={stuck} />
         </nav>
 
+        {/* Below the selector: a light "paper" page — white, faint black stars, a hairline down each edge. */}
+        <div className="paper-theme relative isolate">
+          <span className="pointer-events-none absolute -bottom-16 left-1/2 top-0 -z-10 w-screen -translate-x-1/2 overflow-hidden bg-[#fafaf7] split:-bottom-[calc(70*var(--px))]" aria-hidden>
+            <Stars count={170} tone="dark" />
+            <span className="space-ruler absolute inset-y-0 left-6 hidden md:block lg:left-8" />
+            <span className="space-ruler absolute inset-y-0 right-6 hidden md:block lg:right-8" />
+          </span>
         <div ref={panel} className="px-2.5 pt-1 split:pt-[calc(8*var(--px))] split:px-[calc(35*var(--px))]">
           <Section key={company.id} company={company} />
         </div>
 
-        <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 px-4 font-mono text-[0.85rem] text-cream/70 split:px-[calc(53*var(--px))]">
+        <footer className="mt-10 pb-2 flex flex-wrap items-center justify-between gap-4 px-4 font-mono text-[0.85rem] text-cream/70 split:px-[calc(53*var(--px))]">
           <a href="/#choose" className="rounded-sm transition-colors hover:text-primary">
             ← Back to workstation
           </a>
@@ -119,6 +127,7 @@ export default function ProfessionalWorkPage() {
             Independent &amp; Experiments →
           </a>
         </footer>
+        </div>
       </main>
     </div>
   )

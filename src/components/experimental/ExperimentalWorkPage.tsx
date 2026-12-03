@@ -3,7 +3,7 @@ import { useReveal } from '../../hooks/useReveal'
 import CategoryNavigation from './shared/CategoryNavigation'
 import ExperimentalGallery from './shared/ExperimentalGallery'
 import ExperimentalHero from './shared/ExperimentalHero'
-import { Stars } from './shared/OrbitCarousel'
+import Stars from '../ui/Stars'
 
 /** A single hairline down each edge — the grid's outer rails. */
 const Ruler = ({ side }: { side: 'left' | 'right' }) => (
