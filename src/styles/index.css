@@ -207,11 +207,8 @@
 .space-theme .border-\[\#5a3a2a\] { border-color: rgb(255 255 255 / .14); }
 .space-theme .bg-\[\#1d1418\], .space-theme .bg-\[\#1d1419\] { background-color: #0b0b0d; }
 .space-theme .hover\:bg-\[\#221720\]:hover { background-color: #121215; }
-.space-ruler {
-  background:
-    linear-gradient(#fff3, #fff3) right / 1px 100% no-repeat,
-    repeating-linear-gradient(to bottom, #fff5 0 1px, transparent 1px 120px) right / 20px 100% no-repeat,
-    repeating-linear-gradient(to bottom, #fff3 0 1px, transparent 1px 24px) right / 9px 100% no-repeat;
-  mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent);
-}
-.space-theme .btn-sweep.bg-primary { background-color: #fbefda; --sweep: #ffffff; }
+.space-ruler { background: rgb(255 255 255 / .12); width: 1px; }
+/* Type: headings pure white, supporting text a softened white. */
+.space-theme :is(h2, h3, h4) { color: #fff; }
+.space-theme :is(.text-cream\/65, .text-cream\/70, .text-cream\/75) { color: rgb(255 255 255 / .68); }
+.space-theme .text-cream { color: #fff; }

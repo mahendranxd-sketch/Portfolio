@@ -5,21 +5,12 @@ import ExperimentalGallery from './shared/ExperimentalGallery'
 import ExperimentalHero from './shared/ExperimentalHero'
 import { Stars } from './shared/OrbitCarousel'
 
-/** Measuring-tape edge: a hairline with ticks every 24px and a longer tick every 120px. */
+/** A single hairline down each edge — the grid's outer rails. */
 const Ruler = ({ side }: { side: 'left' | 'right' }) => (
   <span
-    className={`space-ruler pointer-events-none absolute inset-y-0 hidden w-5 md:block ${side === 'left' ? 'left-3 lg:left-5' : 'right-3 scale-x-[-1] lg:right-5'}`}
+    className={`space-ruler pointer-events-none absolute inset-y-0 hidden md:block ${side === 'left' ? 'left-6 lg:left-8' : 'right-6 lg:right-8'}`}
     aria-hidden
   />
-)
-
-/** White viewfinder corners framing the dark section. */
-const FrameCorners = () => (
-  <span className="pointer-events-none absolute inset-3 hidden md:block lg:inset-5" aria-hidden>
-    {['left-0 top-0 border-l border-t', 'right-0 top-0 border-r border-t', 'left-0 bottom-0 border-b border-l', 'right-0 bottom-0 border-b border-r'].map((c) => (
-      <span key={c} className={`absolute size-6 border-white/50 ${c}`} />
-    ))}
-  </span>
 )
 
 /**
@@ -44,7 +35,6 @@ export default function ExperimentalWorkPage() {
         <Stars count={160} />
         <Ruler side="left" />
         <Ruler side="right" />
-        <FrameCorners />
       <main ref={main} className="relative mx-auto w-full max-w-[1440px] px-5 pb-20 sm:px-10 lg:px-[6vw]">
         <section aria-labelledby="xw-categories" className="pt-10 lg:pt-16">
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
