@@ -150,7 +150,7 @@ export const COMPANIES: Company[] = [
       summary: TBA,
       rows: [
         { label: 'Role', value: TBA },
-        { label: 'Key contributions', value: 'E-books, case study reports, paid ads, LinkedIn posts, videos, infographics and brochures' },
+        { label: 'Key contributions', value: 'E-books, case study reports, one pagers, event brochures, paid ads, social media posts and infographics' },
         { label: 'Collaboration', value: TBA },
         { label: 'Approach', value: TBA },
       ],
@@ -159,13 +159,14 @@ export const COMPANIES: Company[] = [
       heading: 'Selected work',
       ratio: '4 / 3',
       categories: [
+        // Bodies come from kissflow/KissflowWork.tsx (KISSFLOW_CATEGORY), content from kissflowContent.ts.
         { id: 'e-books', label: 'E-books', kind: 'book', projects: [] },
-        { id: 'case-study-reports', label: 'Case Study Report', kind: 'doc', projects: [] },
+        { id: 'case-study-reports', label: 'Case Study Reports', kind: 'doc', projects: [] },
+        { id: 'one-pagers', label: 'One Pagers', kind: 'doc', projects: [] },
+        { id: 'brochures', label: 'Event Brochures', kind: 'brochure', projects: [] },
         { id: 'paid-ads', label: 'Paid Ads', kind: 'ad', projects: [] },
-        { id: 'linkedin-posts', label: 'LinkedIn Posts', kind: 'post', projects: [] },
-        { id: 'videos', label: 'Videos', kind: 'video', projects: [] },
+        { id: 'social-media', label: 'Social Media', kind: 'post', projects: [] },
         { id: 'infographics', label: 'Infographics', kind: 'chart', projects: [] },
-        { id: 'brochures', label: 'Brochures', kind: 'brochure', projects: [] },
       ],
     },
   },

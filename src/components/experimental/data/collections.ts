@@ -44,7 +44,8 @@ export interface ExperimentalProject {
   /** A live site played inside the in-page reader ("Preview"), plus where to get it. */
   livePreview?: { url: string; marketplace?: string; /** Overlay kicker, e.g. 'Framer template'. */ label?: string }
   /** Full case study opened in the in-page reader ("Read case study"). */
-  caseStudy?: { pages: CaseStudyPage[]; source: string; sourceLabel: string }
+  /** `source` optional: documents with no public page show just the panels. `kind` names them in the reader (default 'Case study'). */
+  caseStudy?: { pages: CaseStudyPage[]; source?: string; sourceLabel?: string; kind?: string }
   /** External or in-page destination. */
   href?: string
   /** Longer copy revealed inline (no route change). */

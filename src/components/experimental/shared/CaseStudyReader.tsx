@@ -69,9 +69,10 @@ export default function CaseStudyReader({ project, onClose }: { project: Experim
     setProgress(max > 0 ? el.scrollTop / max : 0)
   }
 
-  const address = new URL(live ? live.url : study!.source)
-  const host = address.host.replace(/^www\./, '')
-  const path = address.pathname === '/' ? '' : address.pathname
+  const src = live ? live.url : study!.source
+  const address = src ? new URL(src) : null
+  const host = address ? address.host.replace(/^www\./, '') : project.title
+  const path = address && address.pathname !== '/' ? address.pathname : ''
 
   return (
     <dialog
@@ -85,7 +86,7 @@ export default function CaseStudyReader({ project, onClose }: { project: Experim
       <header className="flex w-full max-w-[1440px] flex-wrap items-center gap-3 pb-3">
         <div className="min-w-0 flex-1">
           <p className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-primary">
-            {live ? `Live preview · ${live.label ?? 'Framer template'}` : `Case study · ${String(study!.pages.length).padStart(2, '0')} panels`}
+            {live ? `Live preview · ${live.label ?? 'Framer template'}` : `${study!.kind ?? 'Case study'} · ${String(study!.pages.length).padStart(2, '0')} ${study!.kind ? 'pages' : 'panels'}`}
           </p>
           <h2 id={titleId} className="truncate font-display text-[1.05rem] font-bold tracking-[-0.01em] sm:text-[1.25rem]">
             {project.title}
@@ -120,9 +121,11 @@ export default function CaseStudyReader({ project, onClose }: { project: Experim
             <span className="hidden font-mono text-[0.72rem] tabular-nums text-cream/55 sm:block" aria-hidden>
               {Math.round(progress * 100)}%
             </span>
-            <a href={study!.source} target="_blank" rel="noopener noreferrer" className={BTN}>
-              {study!.sourceLabel} ↗
-            </a>
+            {study!.source && (
+              <a href={study!.source} target="_blank" rel="noopener noreferrer" className={BTN}>
+                {study!.sourceLabel} ↗
+              </a>
+            )}
           </>
         )}
         <button
