@@ -52,7 +52,7 @@ export default function ProjectCategories({
   }
 
   return (
-    <div ref={list} role="tablist" aria-label={label} className="relative -mx-5 flex gap-1 overflow-x-auto px-5 py-1 [scrollbar-width:none] split:mx-0 split:flex-wrap split:gap-[calc(8*var(--px))] split:overflow-visible split:px-0">
+    <div ref={list} role="tablist" aria-label={label} className="relative -mx-5 flex gap-1 overflow-x-auto px-5 py-1 [scrollbar-width:none] split:mx-0 split:gap-[calc(4*var(--px))] split:px-0">
       {pill && (
         <span
           className="pointer-events-none absolute left-0 top-0 rounded-[3px] bg-primary shadow-[3px_3px_0_0_rgb(0_0_0/.45)] transition-[translate,width,height] duration-300 ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none"

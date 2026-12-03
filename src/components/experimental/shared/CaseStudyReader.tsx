@@ -69,6 +69,8 @@ export default function CaseStudyReader({ project, onClose }: { project: Experim
     setProgress(max > 0 ? el.scrollTop / max : 0)
   }
 
+  // Portrait documents (e-books, brochures…) read at page width, not full screen.
+  const narrow = !live && !!study?.kind
   const src = live ? live.url : study!.source
   const address = src ? new URL(src) : null
   const host = address ? address.host.replace(/^www\./, '') : project.title
@@ -83,7 +85,7 @@ export default function CaseStudyReader({ project, onClose }: { project: Experim
       onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
       className="case-reader m-0 h-[100dvh] max-h-none w-full max-w-none bg-transparent p-3 text-cream backdrop:bg-[#0d080b]/85 backdrop:backdrop-blur-[3px] open:flex open:flex-col open:items-center sm:p-5"
     >
-      <header className="flex w-full max-w-[1440px] flex-wrap items-center gap-3 pb-3">
+      <header className={`flex w-full flex-wrap items-center gap-3 pb-3 ${narrow ? 'max-w-[860px]' : 'max-w-[1440px]'}`}>
         <div className="min-w-0 flex-1">
           <p className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-primary">
             {live ? `Live preview · ${live.label ?? 'Framer template'}` : `${study!.kind ?? 'Case study'} · ${String(study!.pages.length).padStart(2, '0')} ${study!.kind ? 'pages' : 'panels'}`}
@@ -140,7 +142,7 @@ export default function CaseStudyReader({ project, onClose }: { project: Experim
 
       <div
         className={`relative flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-[10px] border-2 border-[#e8cfa8]/70 bg-black shadow-[10px_10px_0_0_rgb(0_0_0/.5)] transition-[max-width] duration-500 ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none ${
-          device === 'mobile' && live ? 'max-w-[420px]' : 'max-w-[1440px]'
+          device === 'mobile' && live ? 'max-w-[420px]' : narrow ? 'max-w-[860px]' : 'max-w-[1440px]'
         }`}
       >
         <div className="flex items-center gap-3 border-b-2 border-[#e8cfa8]/70 bg-[#1b100c] px-3 py-2">

@@ -161,9 +161,8 @@ export const COMPANIES: Company[] = [
       categories: [
         // Bodies come from kissflow/KissflowWork.tsx (KISSFLOW_CATEGORY), content from kissflowContent.ts.
         { id: 'e-books', label: 'E-books', kind: 'book', projects: [] },
-        { id: 'case-study-reports', label: 'Case Study Reports', kind: 'doc', projects: [] },
-        { id: 'one-pagers', label: 'One Pagers', kind: 'doc', projects: [] },
-        { id: 'brochures', label: 'Event Brochures', kind: 'brochure', projects: [] },
+        { id: 'case-study-reports', label: 'Case Studies', kind: 'doc', projects: [] },
+        { id: 'brochures', label: 'Brochures & One Pagers', kind: 'brochure', projects: [] },
         { id: 'paid-ads', label: 'Paid Ads', kind: 'ad', projects: [] },
         { id: 'social-media', label: 'Social Media', kind: 'post', projects: [] },
         { id: 'infographics', label: 'Infographics', kind: 'chart', projects: [] },

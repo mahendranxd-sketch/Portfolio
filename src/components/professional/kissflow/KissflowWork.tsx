@@ -34,28 +34,44 @@ function useInView<T extends HTMLElement>(threshold = 0.35) {
 
 /* ── Documents: case studies, one pagers, e-books, brochures ─────────────────────────── */
 
-/** A document card: the cover pans down the page on hover; click opens every page in the reader. */
+/** A document card: on hover the first pages scroll up through the frame like reading it; click
+ *  opens every page in the reader. */
 function DocCard({ doc }: { doc: KfDoc }) {
   const [open, setOpen] = useState(false)
-  const first = doc.pages[0]
+  const frame = useRef<HTMLSpanElement>(null)
+  const strip = useRef<HTMLSpanElement>(null)
+  const preview = doc.pages.slice(0, 4)
+  const roll = (on: boolean) => {
+    const f = frame.current
+    const s = strip.current
+    if (!f || !s || reduceMotion()) return
+    const travel = Math.max(0, s.offsetHeight - f.clientHeight)
+    // ~70px/s so long one pagers and multi-page e-books read at the same pace.
+    s.style.transitionDuration = on ? `${Math.max(2, travel / 70)}s` : '0.8s'
+    s.style.transform = on ? `translateY(${-travel}px)` : 'translateY(0)'
+  }
   return (
     <>
       <button
         type="button"
         onClick={() => setOpen(true)}
+        onPointerEnter={() => roll(true)}
+        onPointerLeave={() => roll(false)}
+        onFocus={() => roll(true)}
+        onBlur={() => roll(false)}
         aria-label={`Open ${doc.title} (${doc.kind}, ${doc.pages.length} ${doc.pages.length === 1 ? 'page' : 'pages'})`}
         className="group cursor-view relative block w-full text-left"
         data-reveal-card
       >
-        <span className="relative block aspect-[4/5] overflow-hidden rounded-[6px] border border-cream/12 bg-white transition-[border-color,translate] duration-300 group-hover:-translate-y-[2px] group-hover:border-cream/30 motion-reduce:group-hover:translate-y-0">
-          <img
-            src={first.src}
-            width={first.w}
-            height={first.h}
-            alt=""
-            loading="lazy"
-            className="h-full w-full object-cover object-top transition-[object-position] duration-[6s] ease-in-out group-hover:object-bottom motion-reduce:transition-none"
-          />
+        <span
+          ref={frame}
+          className="relative block aspect-[4/5] overflow-hidden rounded-[6px] border border-cream/12 bg-white transition-[border-color,translate] duration-300 group-hover:-translate-y-[2px] group-hover:border-cream/30 motion-reduce:group-hover:translate-y-0"
+        >
+          <span ref={strip} className="absolute inset-x-0 top-0 block transition-transform ease-in-out will-change-transform">
+            {preview.map((p) => (
+              <img key={p.src} src={p.src} width={p.w} height={p.h} alt="" loading="lazy" className="block h-auto w-full" />
+            ))}
+          </span>
           {doc.pages.length > 1 && (
             <span className="absolute right-2.5 top-2.5 rounded-[3px] bg-black/70 px-1.5 py-0.5 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-white/80">
               {doc.pages.length} pages
@@ -63,7 +79,8 @@ function DocCard({ doc }: { doc: KfDoc }) {
           )}
           <HoverCorners />
         </span>
-        <span className="mt-3.5 block font-display text-[1.1rem] font-bold leading-[1.2] tracking-[-0.01em] text-cream split:text-[calc(20*var(--px))]">{doc.title}</span>
+        <span className="mt-3.5 block font-mono text-[0.62rem] uppercase tracking-[0.12em] text-primary">{doc.kind}</span>
+        <span className="mt-1 block font-display text-[1.1rem] font-bold leading-[1.2] tracking-[-0.01em] text-cream split:text-[calc(20*var(--px))]">{doc.title}</span>
       </button>
       {open && <CaseStudyReader project={asReaderProject(doc.id, doc.title, doc.kind, doc.pages)} onClose={() => setOpen(false)} />}
     </>
@@ -72,7 +89,7 @@ function DocCard({ doc }: { doc: KfDoc }) {
 
 function DocGrid({ docs }: { docs: KfDoc[] }) {
   return (
-    <div className={`mt-7 grid gap-x-6 gap-y-9 split:mt-[calc(32*var(--px))] ${docs.length >= 3 ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2'} ${docs.length === 1 ? 'max-w-[26rem]' : ''}`}>
+    <div className={`mt-7 grid gap-x-6 gap-y-9 split:mt-[calc(32*var(--px))] ${docs.length >= 3 ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2 lg:max-w-[52rem]'} ${docs.length === 1 ? 'max-w-[26rem]' : ''}`}>
       {docs.map((d) => (
         <DocCard key={d.id} doc={d} />
       ))}
@@ -485,8 +502,7 @@ function SocialCarousel() {
 export const KISSFLOW_CATEGORY: Record<string, () => ReactNode> = {
   'e-books': () => <DocGrid docs={KF_EBOOKS} />,
   'case-study-reports': () => <DocGrid docs={KF_CASE_STUDIES} />,
-  'one-pagers': () => <DocGrid docs={KF_ONE_PAGERS} />,
-  brochures: () => <DocGrid docs={KF_BROCHURES} />,
+  brochures: () => <DocGrid docs={[...KF_BROCHURES, ...KF_ONE_PAGERS]} />,
   'paid-ads': () => <PaidAds />,
   'social-media': () => <SocialCarousel />,
   infographics: () => <Infographics />,
