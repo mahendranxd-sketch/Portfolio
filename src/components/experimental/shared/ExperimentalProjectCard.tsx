@@ -14,6 +14,7 @@ const RATIO = {
   regular: 'aspect-[4/3] lg:aspect-auto lg:min-h-[15rem] lg:flex-1',
   tall: 'aspect-[4/3] lg:aspect-auto lg:min-h-[16rem] lg:flex-1',
   compact: 'aspect-[16/10]',
+  half: 'aspect-[16/10]',
 }
 const SPAN = {
   feature: 'sm:col-span-2 lg:col-span-12',
@@ -21,6 +22,7 @@ const SPAN = {
   regular: 'lg:col-span-4',
   tall: 'lg:col-span-4 lg:row-span-2',
   compact: 'lg:col-span-4',
+  half: 'lg:col-span-6',
 }
 const isVideo = (src: string) => /\.(mp4|webm)$/i.test(src)
 
@@ -38,7 +40,7 @@ export default function ExperimentalProjectCard({ project, category, index }: { 
   const feature = project.size === 'feature'
   const study = project.caseStudy
   const live = project.livePreview
-  const compact = project.size === 'compact'
+  const compact = project.size === 'compact' || project.size === 'half'
   const textLink =
     'bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 font-mono text-[0.72rem] uppercase tracking-[0.1em] text-cream/65 transition-[background-size,color] duration-300 hover:bg-[length:100%_1px] hover:text-cream motion-reduce:transition-none'
 

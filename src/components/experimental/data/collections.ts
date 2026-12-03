@@ -7,8 +7,8 @@
  * (path under public/, e.g. '/work/experimental/<file>.jpg' or a .mp4 for video), `href`,
  * `details` and/or a `caseStudy` (panels shown in the in-page reader), and dropping `placeholder`.
  * Real projects so far: Openclaw (Brand Identity) — copy, tools and panels from the published
- * Behance case study; Folio (Framer Projects) — copy from its Framer Marketplace listing, cover
- * captured from the live site.
+ * Behance case study; Framer Projects (Folio, Halo, NOFORM, NODAL Agent, Xenon) — copy from the
+ * Framer Marketplace listings, covers captured from the live sites.
  */
 
 export type CollectionId = 'framer-projects' | 'landing-page-design' | 'brand-identity' | 'campaign-ad-concepts' | '3d-spline-experiments' | 'motion-ai-experiments'
@@ -31,15 +31,15 @@ export interface ExperimentalProject {
   description: string
   tools: string[]
   preview: PreviewKind
-  /** Grid footprint in the editorial gallery. `feature` = full-width card, image beside the copy; `compact` = small card, name + one line (3 per row). */
-  size: 'feature' | 'wide' | 'regular' | 'tall' | 'compact'
+  /** Grid footprint in the editorial gallery. `feature` = full-width card, image beside the copy; `compact` = small card, name + one line (3 per row); `half` = the same card, 2 per row. */
+  size: 'feature' | 'wide' | 'regular' | 'tall' | 'compact' | 'half'
   cover?: string
   /** Narrow-screen version of `cover` (800 px wide). */
   coverSmall?: string
   /** Extra facts on feature cards (fields, date …). */
   meta?: { label: string; value: string }[]
   /** A live site played inside the in-page reader ("Preview"), plus where to get it. */
-  livePreview?: { url: string; marketplace?: string }
+  livePreview?: { url: string; marketplace?: string; /** Overlay kicker, e.g. 'Framer template'. */ label?: string }
   /** Full case study opened in the in-page reader ("Read case study"). */
   caseStudy?: { pages: CaseStudyPage[]; source: string; sourceLabel: string }
   /** External or in-page destination. */
@@ -79,6 +79,7 @@ export const COLLECTIONS: Collection[] = [
     title: 'Framer Projects',
     description: 'Websites, Framer templates, interactive experiences and experiments.',
     icon: 'cursor',
+    // 2 + 3: Folio and Halo lead on the first row, the rest share the second.
     projects: [
       {
         id: 'folio',
@@ -86,18 +87,55 @@ export const COLLECTIONS: Collection[] = [
         description: 'A portfolio template for designers, with case study pages and a CMS-powered journal.',
         tools: [],
         preview: 'browser',
-        size: 'compact',
+        size: 'half',
         cover: '/work/experimental/folio/thumb.webp',
         coverSmall: '/work/experimental/folio/thumb-640.webp',
         livePreview: { url: 'https://incomplete-fade-596362.framer.app/', marketplace: 'https://www.framer.com/marketplace/templates/folio/' },
       },
-      ...placeholders('framer-projects', [
-        ['browser', 'compact'],
-        ['mobile', 'compact'],
-        ['desktop', 'compact'],
-        ['browser', 'compact'],
-        ['desktop', 'compact'],
-      ]).map((p, i) => ({ ...p, id: `framer-projects-${i + 2}`, title: `Project ${String(i + 2).padStart(2, '0')}` })),
+      {
+        id: 'halo',
+        title: 'Halo',
+        description: 'An AI SaaS template with glass-inspired visuals, soft gradients and 3D elements.',
+        tools: [],
+        preview: 'browser',
+        size: 'half',
+        cover: '/work/experimental/halo/thumb.webp',
+        coverSmall: '/work/experimental/halo/thumb-640.webp',
+        livePreview: { url: 'https://creative-card-628972.framer.app/', marketplace: 'https://www.framer.com/marketplace/templates/halo-workspace/' },
+      },
+      {
+        id: 'noform',
+        title: 'NOFORM',
+        description: 'A bold, editorial template for independent creative studios and branding agencies.',
+        tools: [],
+        preview: 'browser',
+        size: 'compact',
+        cover: '/work/experimental/noform/thumb.webp',
+        coverSmall: '/work/experimental/noform/thumb-640.webp',
+        livePreview: { url: 'https://tranquil-day-621736.framer.app/', marketplace: 'https://www.framer.com/marketplace/templates/noform/' },
+      },
+      {
+        id: 'nodal',
+        title: 'NODAL Agent',
+        description: 'An AI agent platform template with an interactive workflow canvas.',
+        tools: [],
+        preview: 'browser',
+        size: 'compact',
+        cover: '/work/experimental/nodal/thumb.webp',
+        coverSmall: '/work/experimental/nodal/thumb-640.webp',
+        livePreview: { url: 'https://mighty-koala-083214.framer.app/', marketplace: 'https://www.framer.com/marketplace/templates/nodal-agent/' },
+      },
+      {
+        id: 'xenon',
+        title: 'Xenon',
+        description: 'A 3D product site experiment for a game controller, built with Spline and Framer.',
+        tools: [],
+        preview: 'browser',
+        size: 'compact',
+        cover: '/work/experimental/xenon/thumb.webp',
+        coverSmall: '/work/experimental/xenon/thumb-640.webp',
+        livePreview: { url: 'https://xenonstick.framer.website/', label: 'Spline × Framer experiment' },
+      },
     ],
   },
   {
