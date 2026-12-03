@@ -42,7 +42,7 @@ function VideoOverlay({ project, onClose }: { project: ExperimentalProject; onCl
         controls
         autoPlay
         playsInline
-        className="max-h-[82dvh] max-w-[min(92vw,1100px)] rounded-[8px] border border-white/15 bg-black"
+        className={`max-h-[82dvh] max-w-[min(92vw,1100px)] rounded-[8px] border border-white/15 bg-black ${project.media!.crop ? 'w-[min(92vw,1100px)] object-cover' : ''}`}
         style={{ aspectRatio: `${project.media!.w} / ${project.media!.h}` }}
       />
     </dialog>
@@ -96,7 +96,7 @@ function ReelCard({
       style={{ height: CARD_H, aspectRatio: `${w} / ${h}` }}
     >
       <span className="block h-full w-full overflow-hidden rounded-[8px] border border-white/10 bg-black transition-[border-color] duration-300 group-hover:border-white/40 group-focus-visible:border-white/40">
-        <video ref={video} src={project.cover} muted loop playsInline autoPlay preload="metadata" className="pointer-events-none h-full w-full object-contain" />
+        <video ref={video} src={project.cover} muted loop playsInline autoPlay preload="metadata" className={`pointer-events-none h-full w-full ${project.media!.crop ? 'object-cover' : 'object-contain'}`} />
       </span>
       <span className="pointer-events-none absolute inset-x-0 bottom-0 rounded-b-[8px] bg-gradient-to-t from-black/85 to-transparent px-3 pb-3 pt-10 text-left opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
         <span className="block font-display text-[0.95rem] font-bold leading-tight text-white">{project.title}</span>
