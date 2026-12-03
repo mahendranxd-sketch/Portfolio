@@ -55,6 +55,8 @@ export interface Collection {
   title: string
   description: string
   icon: CategoryIcon
+  /** `orbit`: one large card holding a spinning, draggable 3D ring of projects. */
+  layout?: 'grid' | 'orbit'
   projects: ExperimentalProject[]
 }
 
@@ -144,13 +146,87 @@ export const COLLECTIONS: Collection[] = [
     title: 'Landing Page Design',
     description: 'Conceptual landing pages and independent website explorations.',
     icon: 'browser',
-    projects: placeholders('landing-page-design', [
-      ['desktop', 'regular'],
-      ['browser', 'wide'],
-      ['mobile', 'regular'],
-      ['browser', 'regular'],
-      ['desktop', 'regular'],
-    ]),
+    layout: 'orbit',
+    // Landing pages from Behance; covers cropped from each project's hero panel.
+    projects: [
+      {
+        id: 'lp-bose',
+        title: 'BOSE',
+        description: 'Website redesign',
+        tools: [],
+        preview: 'desktop',
+        size: 'compact',
+        cover: '/work/experimental/landing/bose-cover.webp',
+        href: 'https://www.behance.net/gallery/239453901/BOSE-Website-Redesign',
+        caseStudy: { source: 'https://www.behance.net/gallery/239453901/BOSE-Website-Redesign', sourceLabel: 'Behance', pages: [{ src: '/work/experimental/landing/bose-1.webp', w: 1600, h: 1600 }, { src: '/work/experimental/landing/bose-2.webp', w: 1600, h: 4666 }] },
+      },
+      {
+        id: 'lp-hexstat',
+        title: 'Hexstat.io',
+        description: 'Web design',
+        tools: [],
+        preview: 'desktop',
+        size: 'compact',
+        cover: '/work/experimental/landing/hexstat-cover.webp',
+        href: 'https://www.behance.net/gallery/239445161/Hexstatio-Web-Design',
+        caseStudy: { source: 'https://www.behance.net/gallery/239445161/Hexstatio-Web-Design', sourceLabel: 'Behance', pages: [{ src: '/work/experimental/landing/hexstat-1.webp', w: 1600, h: 1600 }, { src: '/work/experimental/landing/hexstat-2.webp', w: 1600, h: 4497 }] },
+      },
+      {
+        id: 'lp-bitfusion',
+        title: 'Bitfusion',
+        description: 'Web design',
+        tools: [],
+        preview: 'desktop',
+        size: 'compact',
+        cover: '/work/experimental/landing/bitfusion-cover.webp',
+        href: 'https://www.behance.net/gallery/239444847/Bitfusion-Web-Design',
+        caseStudy: { source: 'https://www.behance.net/gallery/239444847/Bitfusion-Web-Design', sourceLabel: 'Behance', pages: [{ src: '/work/experimental/landing/bitfusion-1.webp', w: 1600, h: 5285 }] },
+      },
+      {
+        id: 'lp-credence',
+        title: 'Credence',
+        description: 'Web design',
+        tools: [],
+        preview: 'desktop',
+        size: 'compact',
+        cover: '/work/experimental/landing/credence-cover.webp',
+        href: 'https://www.behance.net/gallery/238743447/Credence-Web-Design',
+        caseStudy: { source: 'https://www.behance.net/gallery/238743447/Credence-Web-Design', sourceLabel: 'Behance', pages: [{ src: '/work/experimental/landing/credence-1.webp', w: 1600, h: 1600 }, { src: '/work/experimental/landing/credence-2.webp', w: 1600, h: 3723 }] },
+      },
+      {
+        id: 'lp-nike',
+        title: 'NIKE',
+        description: 'Redesign · dark theme',
+        tools: [],
+        preview: 'desktop',
+        size: 'compact',
+        cover: '/work/experimental/landing/nike-cover.webp',
+        href: 'https://www.behance.net/gallery/238673885/NIKE-Redesign-Dark-Theme',
+        caseStudy: { source: 'https://www.behance.net/gallery/238673885/NIKE-Redesign-Dark-Theme', sourceLabel: 'Behance', pages: [{ src: '/work/experimental/landing/nike-1.webp', w: 1600, h: 1600 }, { src: '/work/experimental/landing/nike-2.webp', w: 1600, h: 5971 }] },
+      },
+      {
+        id: 'lp-weva',
+        title: 'Weva Agency',
+        description: 'Web design',
+        tools: [],
+        preview: 'desktop',
+        size: 'compact',
+        cover: '/work/experimental/landing/weva-cover.webp',
+        href: 'https://www.behance.net/gallery/238488663/Weva-Agency-Web-Design',
+        caseStudy: { source: 'https://www.behance.net/gallery/238488663/Weva-Agency-Web-Design', sourceLabel: 'Behance', pages: [{ src: '/work/experimental/landing/weva-1.webp', w: 1600, h: 1600 }, { src: '/work/experimental/landing/weva-2.webp', w: 1600, h: 5706 }] },
+      },
+      {
+        id: 'lp-neuer',
+        title: 'Neuer Furnitures',
+        description: 'Web design',
+        tools: [],
+        preview: 'desktop',
+        size: 'compact',
+        cover: '/work/experimental/landing/neuer-cover.webp',
+        href: 'https://www.behance.net/gallery/238327591/Neuer-Furnitures-Web-Design',
+        caseStudy: { source: 'https://www.behance.net/gallery/238327591/Neuer-Furnitures-Web-Design', sourceLabel: 'Behance', pages: [{ src: '/work/experimental/landing/neuer-1.webp', w: 1600, h: 1200 }, { src: '/work/experimental/landing/neuer-2.webp', w: 1600, h: 4266 }] },
+      },
+    ],
   },
   {
     id: 'brand-identity',
