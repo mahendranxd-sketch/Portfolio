@@ -131,7 +131,7 @@ export default function OrbitCarousel({ collection }: { collection: Collection }
         <p className="font-mono text-[0.66rem] uppercase tracking-[0.14em] text-white/45">
           {String(projects.length).padStart(2, '0')} landing pages · drag to spin
         </p>
-        <p className="hidden font-mono text-[0.66rem] uppercase tracking-[0.14em] text-white/35 sm:block">Hover to reveal · click to open</p>
+        <p className="hidden font-mono text-[0.66rem] uppercase tracking-[0.14em] text-white/35 sm:block">Click to open</p>
       </div>
       <div
         ref={stage}
@@ -176,7 +176,7 @@ export default function OrbitCarousel({ collection }: { collection: Collection }
                     alt=""
                     draggable={false}
                     loading="lazy"
-                    className="h-full w-full object-cover grayscale transition-[filter,scale] duration-500 ease-out group-hover:scale-[1.04] group-hover:grayscale-0 group-focus-visible:grayscale-0 motion-reduce:transition-none"
+                    className="h-full w-full object-cover transition-[scale] duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
                   />
                   <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-3 pb-3 pt-10 text-left opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                     <span className="block font-display text-[1rem] font-bold leading-tight text-white">{p.title}</span>
