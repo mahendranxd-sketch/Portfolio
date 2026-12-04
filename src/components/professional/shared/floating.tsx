@@ -308,8 +308,8 @@ export function SheetViewer({ src, layoutKey, title }: { src: string; layoutKey:
 const PLACES: Record<number, { className: string; depth: number; bob: number; delay: number }[]> = {
   1: [{ className: 'lg:col-span-4 lg:col-start-5', depth: -12, bob: 8, delay: 0 }],
   2: [
-    { className: 'lg:col-span-4 lg:col-start-2', depth: -14, bob: 8, delay: 0 },
-    { className: 'lg:col-span-4 lg:col-start-8 lg:mt-24', depth: 12, bob: 10, delay: 1.1 },
+    { className: 'lg:col-span-4 lg:col-start-3', depth: -14, bob: 8, delay: 0 },
+    { className: 'lg:col-span-4 lg:col-start-7 lg:mt-24', depth: 12, bob: 10, delay: 1.1 },
   ],
   3: [
     { className: 'lg:col-span-4', depth: -14, bob: 8, delay: 0 },
