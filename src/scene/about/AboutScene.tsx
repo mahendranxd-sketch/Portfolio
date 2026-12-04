@@ -33,6 +33,8 @@ const SCREEN_ASPECT = CRT.screenW / CRT.screenH
 const PHOTO_ASPECT = 3 / 4
 const CROP_H = PHOTO_ASPECT / SCREEN_ASPECT
 const CROP_BOTTOM = 0.25
+/** The same crop in texture space (repeat.y, offset.y), for the paper fly-out in PhotoPreview. */
+export const PORTRAIT_CROP = { repeatY: CROP_H, offsetY: CROP_BOTTOM }
 export const PORTRAIT_OBJECT_POSITION = `50% ${(((1 - CROP_BOTTOM - CROP_H) / (1 - CROP_H)) * 100).toFixed(1)}%`
 
 /** Where Mahi stands on the desk: on the mat, in front of the keyboard's left end. */

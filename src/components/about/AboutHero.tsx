@@ -1,18 +1,19 @@
 import { lazy, Suspense, useCallback, useRef, useState } from 'react'
 import HeroNav from '../hero/HeroNav'
 import { SceneLoader } from '../ui/LatticeLoader'
-import PhotoPreview from './PhotoPreview'
 import AsciiGreeting from './AsciiGreeting'
 import type { ScreenRect } from '../../scene/about/AboutScene'
+import type { Paper } from './paper'
 
 // The 3D workstation is its own chunk; the copy paints first.
 const AboutScene = lazy(() => import('../../scene/about/AboutScene'))
+// The preview (and its three.js paper sheet) loads on first hover / focus / tap of the screen.
+const loadPreview = () => import('./PhotoPreview')
+const PhotoPreview = lazy(loadPreview)
 
 const PORTRAIT = {
   src: '/about/mahi-portrait-960.webp',
   alt: 'Mahi, in an olive T-shirt and jeans, leaning on a green garden gate in front of a palace',
-  // Must match the screen texture's crop in AboutScene (PORTRAIT_OBJECT_POSITION).
-  objectPosition: '50% 38.3%',
 }
 
 const FolderIcon = () => (
@@ -59,15 +60,16 @@ export default function AboutHero() {
     [place],
   )
   const screenRect = useCallback(() => button.current?.getBoundingClientRect() ?? null, [])
-  // Decode the full portrait before the preview opens (warmed on hover / focus), so its first frame is never blank.
-  const decoded = useRef<Promise<void> | null>(null)
+  // Warm on hover / focus: load the preview chunk, decode the photo and put the paper sheet on the
+  // GPU, so the fly-out starts on the very next frame after the click.
+  const prepared = useRef<Promise<Paper | null> | null>(null)
+  const paper = useRef<Paper | null>(null)
   const warm = useCallback(() => {
-    if (!decoded.current) {
-      const img = new Image()
-      img.src = PORTRAIT.src
-      decoded.current = img.decode().catch(() => {})
-    }
-    return decoded.current
+    prepared.current ??= loadPreview()
+      .then((m) => m.preparePreview(PORTRAIT.src))
+      .catch(() => null)
+      .then((p) => (paper.current = p))
+    return prepared.current
   }, [])
   const openPreview = useCallback(() => {
     setSeen(true)
@@ -127,7 +129,7 @@ export default function AboutHero() {
               onFocus={warm}
               aria-label="Open Mahi’s photo"
               aria-haspopup="dialog"
-              className="group absolute z-10 cursor-zoom-in rounded-[6px] outline-none ring-primary/0 transition-[box-shadow] duration-300 hover:shadow-[0_0_0_2px_rgb(255_105_46/.75),0_0_40px_rgb(255_105_46/.25)] focus-visible:shadow-[0_0_0_2px_rgb(255_105_46),0_0_40px_rgb(255_105_46/.3)]"
+              className="group absolute z-10 cursor-view rounded-[6px] outline-none ring-primary/0 transition-[box-shadow] duration-300 focus-visible:shadow-[0_0_0_2px_rgb(255_105_46),0_0_40px_rgb(255_105_46/.3)]"
             >
               <span
                 className={`pointer-events-none absolute left-1/2 top-full mt-3 -translate-x-1/2 whitespace-nowrap rounded-full border border-cream/25 bg-[rgb(28_18_22/.78)] px-3 py-1 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-cream/85 backdrop-blur-sm transition-opacity duration-300 ${
@@ -142,10 +144,19 @@ export default function AboutHero() {
         )}
       </div>
 
-      {open && <PhotoPreview {...PORTRAIT} from={screenRect} onClosed={() => {
-        setOpen(false)
-        button.current?.focus({ preventScroll: true })
-      }} />}
+      {open && (
+        <Suspense fallback={null}>
+          <PhotoPreview
+            {...PORTRAIT}
+            paper={paper.current}
+            from={screenRect}
+            onClosed={() => {
+              setOpen(false)
+              button.current?.focus({ preventScroll: true })
+            }}
+          />
+        </Suspense>
+      )}
     </section>
   )
 }
