@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import HeroNav from '../hero/HeroNav'
 import Stars from '../ui/Stars'
+import PathSwitchCard, { usePathArrival } from '../ui/PathSwitch'
 import CompanySelector from './shared/CompanySelector'
 import StudioBackdrop from './StudioBackdrop'
 import StudioCharacters from './StudioCharacters'
@@ -32,6 +33,7 @@ const fromHash = (): CompanyId => {
  */
 export default function ProfessionalWorkPage() {
   const [active, setActive] = useState<CompanyId>(fromHash)
+  usePathArrival()
 
   useEffect(() => {
     document.title = 'Professional Work — Mahendran S'
@@ -91,6 +93,15 @@ export default function ProfessionalWorkPage() {
           <p className="mt-4 max-w-[30rem] text-[1rem] leading-[1.5] text-cream/90 split:mt-[calc(16*var(--px))] split:max-w-[calc(440*var(--px))] split:text-[calc(15.5*var(--px))]">
             Work I’ve contributed to across teams, products and campaigns — from product and visual design to creative systems and go-to-market design.
           </p>
+          {/* Switch to the other work page: in flow on phones, top-right of the intro on split layouts. */}
+          <PathSwitchCard
+            href="/work/independent"
+            kicker="Switch path"
+            title="See my experimental works"
+            label="Experimental Work"
+            preview="/work/experimental/folio/thumb-640.webp"
+            className="mt-6 split:absolute split:right-[calc(67*var(--px))] split:top-[calc(34*var(--px))] split:mt-0"
+          />
           <StudioCharacters className="mt-4 w-[min(56vw,240px)] split:absolute split:bottom-[calc(4*var(--px))] split:left-[calc(12*var(--px))] split:mt-0 split:w-[calc(250*var(--px))]" />
         </section>
 

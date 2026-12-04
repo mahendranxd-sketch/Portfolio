@@ -4,6 +4,7 @@ import CategoryNavigation from './shared/CategoryNavigation'
 import ExperimentalGallery from './shared/ExperimentalGallery'
 import ExperimentalHero from './shared/ExperimentalHero'
 import Stars from '../ui/Stars'
+import { usePathArrival } from '../ui/PathSwitch'
 
 /** A single hairline down each edge — the grid's outer rails. */
 const Ruler = ({ side }: { side: 'left' | 'right' }) => (
@@ -21,6 +22,7 @@ const Ruler = ({ side }: { side: 'left' | 'right' }) => (
 export default function ExperimentalWorkPage() {
   const main = useRef<HTMLElement>(null)
   useReveal(main)
+  usePathArrival()
 
   useEffect(() => {
     document.title = 'Experimental Work — Mahendran S'

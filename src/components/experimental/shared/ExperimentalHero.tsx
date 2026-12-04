@@ -8,6 +8,7 @@ import { useMahiStateMachine } from '../characters/MahiStateMachine'
 import { FEATURED } from '../data/featured'
 import DreamworldBackground from './DreamworldBackground'
 import FeaturedCarousel from './FeaturedCarousel'
+import PathSwitchCard from '../../ui/PathSwitch'
 
 const FolderIcon = () => (
   <svg viewBox="0 0 26 22" className="h-[1.15em] w-auto" aria-hidden>
@@ -58,7 +59,15 @@ export default function ExperimentalHero() {
           </div>
         </div>
 
-        <div className="w-full max-lg:max-w-[34rem] max-lg:justify-self-center lg:self-center" data-reveal>
+        <div className="flex w-full flex-col max-lg:max-w-[34rem] max-lg:justify-self-center lg:self-center" data-reveal>
+          <PathSwitchCard
+            href="/work/professional"
+            kicker="Switch path"
+            title="See my professional works"
+            label="Professional Work"
+            preview="/work/professional/rocketium/websites/compare/thumb-640.webp"
+            className="mb-5 lg:self-end"
+          />
           <FeaturedCarousel projects={FEATURED} />
         </div>
       </div>
