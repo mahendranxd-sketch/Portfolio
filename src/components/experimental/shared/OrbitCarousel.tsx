@@ -67,7 +67,7 @@ export default function OrbitCarousel({ collection }: { collection: Collection }
         angle.current += d * Math.min(1, dt * 8)
         if (Math.abs(d) < 0.05) target.current = null
       } else {
-        const cruise = hover.current || reduceMotion() ? 0 : -CRUISE
+        const cruise = reduceMotion() ? 0 : (-CRUISE) * (hover.current ? 0.3 : 1) // hover slows to 30%, never stops
         vel.current += (cruise - vel.current) * Math.min(1, dt * FRICTION)
         angle.current += vel.current * dt
       }

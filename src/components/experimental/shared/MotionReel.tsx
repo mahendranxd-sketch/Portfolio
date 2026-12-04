@@ -141,7 +141,7 @@ export default function MotionReel({ collection }: { collection: Collection }) {
       const el = stage.current
       if (!el || !visible) return
       if (!drag.current) {
-        const cruise = hover.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : -CRUISE
+        const cruise = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : (-CRUISE) * (hover.current ? 0.3 : 1) // hover slows to 30%, never stops
         vel.current += (cruise - vel.current) * Math.min(1, dt * FRICTION)
         offset.current += vel.current * dt
       }
@@ -219,7 +219,7 @@ export default function MotionReel({ collection }: { collection: Collection }) {
       </div>
       {/* The far (left) end dissolves into the dark. */}
       <span className="pointer-events-none absolute inset-y-0 left-0 z-[2000] w-[18%] bg-gradient-to-r from-black to-transparent" aria-hidden />
-      <p className="absolute bottom-3 left-5 z-[2000] font-mono text-[0.62rem] uppercase tracking-[0.14em] text-white/40">Drag to scrub · hover to pause · click to play</p>
+      <p className="absolute bottom-3 left-5 z-[2000] font-mono text-[0.62rem] uppercase tracking-[0.14em] text-white/40">Drag to scrub · hover to slow · click to play</p>
       {open && <VideoOverlay project={open} onClose={() => setOpen(null)} />}
     </div>
   )

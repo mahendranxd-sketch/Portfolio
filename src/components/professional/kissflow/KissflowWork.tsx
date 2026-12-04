@@ -117,7 +117,7 @@ function TickerRow({ items, dir, onOpen }: { items: KfImage[]; dir: 1 | -1; onOp
       const el = track.current
       if (!el) return
       if (!drag.current) {
-        const cruise = hover.current || reduceMotion() ? 0 : 30 * dir
+        const cruise = reduceMotion() ? 0 : (30 * dir) * (hover.current ? 0.3 : 1) // hover slows to 30%, never stops
         vel.current += (cruise - vel.current) * Math.min(1, dt * 2.4)
         offset.current += vel.current * dt
       }
@@ -200,7 +200,7 @@ function Infographics() {
         <TickerRow items={KF_INFOGRAPHICS.slice(half)} dir={-1} onOpen={setOpen} />
       </div>
       <p className="relative mt-4 px-5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-white/40">
-        {String(KF_INFOGRAPHICS.length).padStart(2, '0')} infographics · drag · hover to pause · click to open
+        {String(KF_INFOGRAPHICS.length).padStart(2, '0')} infographics · drag · hover to slow · click to open
       </p>
       {open && (
         <CaseStudyReader project={asReaderProject(open.src, open.title, 'Infographic', [{ src: open.src, w: open.w, h: open.h }])} onClose={() => setOpen(null)} />
@@ -402,7 +402,7 @@ function SocialCarousel() {
       const el = stage.current
       if (!el || !visible) return
       if (!drag.current) {
-        const cruise = hover.current || reduceMotion() ? 0 : -45
+        const cruise = reduceMotion() ? 0 : (-45) * (hover.current ? 0.3 : 1) // hover slows to 30%, never stops
         vel.current += (cruise - vel.current) * Math.min(1, dt * 2.4)
         offset.current += vel.current * dt
       }
@@ -494,7 +494,7 @@ function SocialCarousel() {
           </button>
         ))}
       </div>
-      <p className="absolute bottom-3 left-5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-white/40">Drag · hover to pause · click to open</p>
+      <p className="absolute bottom-3 left-5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-white/40">Drag · hover to slow · click to open</p>
       {open &&
         (open.video ? (
           <VideoOverlay item={open} onClose={() => setOpen(null)} />
