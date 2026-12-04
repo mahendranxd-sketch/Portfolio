@@ -322,8 +322,9 @@
 }
 /* ASCII "Hey!": the word fills ~1.04× the box height in width; the box is 1.5× wide so tilt and
    waves never clip, and the negative margins line the word up with the copy. */
-.about-ascii { --ah: min(70vw, 300px); width: calc(var(--ah) * 1.5); height: var(--ah); margin: calc(var(--ah) * -0.19) 0 calc(var(--ah) * -0.22) calc(var(--ah) * -0.27); max-width: none; }
-@media (min-width: 768px) and (min-aspect-ratio: 6/5) { .about-ascii { --ah: min(40svh, 380px); } }
+.about-ascii { --ah: min(62vw, 300px); width: calc(var(--ah) * 1.9); height: var(--ah); margin: calc(var(--ah) * -0.19) 0 calc(var(--ah) * -0.22); max-width: none; }
+/* split: 27vw keeps "I’m Mahi" (1.385 box-heights wide) inside the 44% copy column, clear of the scene */
+@media (min-width: 768px) and (min-aspect-ratio: 6/5) { .about-ascii { --ah: min(40svh, 380px, 27vw); } }
 @keyframes about-hint { 0%, 100% { opacity: 0.7; translate: -50% 0; } 50% { opacity: 1; translate: -50% -3px; } }
 .about-hint { animation: about-hint 2.4s ease-in-out infinite; }
 

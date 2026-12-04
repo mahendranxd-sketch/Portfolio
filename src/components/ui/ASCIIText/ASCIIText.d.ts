@@ -19,6 +19,8 @@ export interface ASCIITextProps {
   scramble?: number
   clickRipple?: boolean
   intro?: boolean
+  /** Local addition: replay the decode intro whenever `text` changes. */
+  replayIntro?: boolean
   idle?: boolean
   interactive?: boolean
   theme?: 'dark' | 'light'

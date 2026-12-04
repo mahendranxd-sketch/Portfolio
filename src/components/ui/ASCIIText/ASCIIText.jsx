@@ -207,6 +207,8 @@ export default function ASCIIText({
   scramble = 0.6,
   clickRipple = true,
   intro = true,
+  // Local addition: also play the decode intro whenever `text` changes (not just on first load).
+  replayIntro = false,
   idle = true,
   interactive = true,
   theme = 'dark',
@@ -231,6 +233,7 @@ export default function ASCIIText({
     scramble: clamp(scramble, 0, 1),
     clickRipple,
     intro,
+    replayIntro,
     idle,
     interactive,
     light: theme === 'light',
@@ -338,7 +341,8 @@ export default function ASCIIText({
       inside: false,
       visible: true,
       ripples: [],
-      introPlayed: false
+      introPlayed: false,
+      lastText: null
     };
     const rippleData = new Float32Array(RIPPLES * 4);
     const colorData = new Float32Array(9);
@@ -356,7 +360,9 @@ export default function ASCIIText({
       state.textAspect = textCanvas.width / textCanvas.height;
       state.glyphCount = Array.from(characters).length;
       state.ready = true;
-      if (playIntro && settingsRef.current.intro && !state.introPlayed && !reduce) {
+      const changed = state.lastText !== null && value !== state.lastText;
+      state.lastText = value;
+      if (playIntro && settingsRef.current.intro && !reduce && (!state.introPlayed || (changed && settingsRef.current.replayIntro))) {
         state.introPlayed = true;
         state.intro = 1;
       }

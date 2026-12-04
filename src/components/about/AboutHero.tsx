@@ -1,8 +1,8 @@
 import { lazy, Suspense, useCallback, useRef, useState } from 'react'
 import HeroNav from '../hero/HeroNav'
-import ASCIIText from '../ui/ASCIIText/ASCIIText'
 import { SceneLoader } from '../ui/LatticeLoader'
 import PhotoPreview from './PhotoPreview'
+import AsciiGreeting from './AsciiGreeting'
 import type { ScreenRect } from '../../scene/about/AboutScene'
 
 // The 3D workstation is its own chunk; the copy paints first.
@@ -89,28 +89,11 @@ export default function AboutHero() {
           <h1 id="about-title" className="sr-only">
             Hey, I’m Mahi.
           </h1>
-          {/* "Hey!" in waving ASCII (React Bits ASCIIText, WebGL2): tilts toward the pointer, scrambles
-              on hover, ripples on click. Its box is wider than the word so tilt/waves never clip; the
-              negative margins pull the word's left edge in line with the copy. */}
+          {/* "Hey!" ⇄ "I’m Mahi" in waving ASCII (React Bits ASCIIText, WebGL2): tilts toward the
+              pointer, scrambles on hover, ripples on click. The box is wider than either word so
+              tilt/waves never clip; AsciiGreeting aligns each word's left edge with the copy. */}
           <div aria-hidden className="about-ascii relative">
-            <ASCIIText
-              text="Hey!"
-              asciiFontSize={8}
-              colors={['#ff6188', '#fc9867', '#ffd866']}
-              textScale={1}
-              blocks={0.9}
-              waves={1}
-              waveSpeed={1}
-              chroma={1}
-              tilt={1}
-              hueShift={1}
-              scramble={0.6}
-              clickRipple
-              idle
-              interactive
-              fontFamily="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
-              charset={" .'`^\",:;Il!i~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$"}
-            />
+            <AsciiGreeting />
           </div>
           <p data-a="copy" className="mt-6 max-w-[29rem] text-[1.05rem] leading-[1.65] text-cream/70 split:text-[1.12rem]">
             I’m a curious creator who loves to explore, build and learn — turning ideas into <span className="text-primary">real experiences</span> through design, technology and AI.
