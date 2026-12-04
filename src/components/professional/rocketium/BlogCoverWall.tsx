@@ -1,90 +1,96 @@
-import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { gsap } from 'gsap'
+import { Observer } from 'gsap/Observer'
 import CaseStudyReader from '../../experimental/shared/CaseStudyReader'
 import HoverCorners from '../../ui/HoverCorners'
 import Stars from '../../ui/Stars'
 import { ROCKETIUM_BLOG_COVERS, type BlogCover } from './blogCovers'
 
+gsap.registerPlugin(Observer)
+
 const ROWS = 5
-const CRUISE = 26 // px/s
-const GAP = 14
+const CRUISE = 28 // px/s
+const HOVER_SPEED = 0.3 // hovering slows the wall to 30%, never stops it
+const GAP = 24
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** Edge bend for a card at screen position t (0 = left, 1 = right): flat across the middle,
- *  turned and stretched toward the viewer at both ends. */
+ *  turning toward the viewer near both ends. Each card pivots on its inner edge and eases
+ *  outward, so bent cards open up space instead of piling onto their neighbours. */
 function bend(t: number) {
   const d = (t - 0.5) * 2
-  const pull = Math.min(1, Math.max(0, (Math.abs(d) - 0.4) / 0.6)) ** 1.8
-  return { rotate: -Math.sign(d) * pull * 55, scale: 1 + pull * 0.35 }
+  const pull = Math.min(1, Math.max(0, (Math.abs(d) - 0.45) / 0.55)) ** 2
+  return { side: Math.sign(d), rotate: -Math.sign(d) * pull * 48, push: pull }
 }
 
 /** Covers split across the rows round-robin, so each row mixes the whole set. */
 const rowsOf = (all: BlogCover[]) => Array.from({ length: ROWS }, (_, r) => all.filter((_, i) => i % ROWS === r))
 
-function Row({ covers, dir, stage, onOpen, paused }: { covers: BlogCover[]; dir: 1 | -1; stage: React.RefObject<HTMLDivElement | null>; onOpen: (c: BlogCover) => void; paused: React.RefObject<boolean> }) {
+type Speed = { value: number }
+
+function Row({ covers, dir, stage, onOpen, speed }: { covers: BlogCover[]; dir: 1 | -1; stage: React.RefObject<HTMLDivElement | null>; onOpen: (c: BlogCover) => void; speed: Speed }) {
+  const wrap = useRef<HTMLDivElement>(null)
   const track = useRef<HTMLDivElement>(null)
-  const offset = useRef(Math.random() * 400)
-  const vel = useRef(CRUISE * dir)
-  const drag = useRef<{ last: number; t: number; moved: number } | null>(null)
   const moved = useRef(0)
 
   useEffect(() => {
-    let raf = 0
-    let last = performance.now()
+    const el = track.current
+    const box = stage.current
+    const host = wrap.current
+    if (!el || !box || !host) return
+    // offset: position along the loop; boost: fling velocity that GSAP eases back to 0.
+    const st = { offset: Math.random() * 400, boost: 0, dragging: false }
     let visible = true
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting))
-    if (track.current) io.observe(track.current)
-    const tick = (t: number) => {
-      raf = requestAnimationFrame(tick)
-      const dt = Math.min(0.05, (t - last) / 1000)
-      last = t
-      const el = track.current
-      const box = stage.current
-      if (!el || !box || !visible) return
-      if (!drag.current) {
-        const cruise = paused.current || reduceMotion() ? 0 : CRUISE * dir
-        vel.current += (cruise - vel.current) * Math.min(1, dt * 2.4)
-        offset.current += vel.current * dt
-      }
+    io.observe(host)
+    const setX = gsap.quickSetter(el, 'x', 'px') as (v: number) => void
+
+    const render = (_t: number, deltaMs: number) => {
+      if (!visible) return
+      const dt = Math.min(0.05, deltaMs / 1000)
+      if (!st.dragging) st.offset += ((reduceMotion() ? 0 : CRUISE * dir * speed.value) + st.boost) * dt
       const half = el.scrollWidth / 2
       if (!half) return
-      offset.current = ((offset.current % half) + half) % half
-      const x0 = offset.current - half
-      el.style.transform = `translate3d(${x0}px,0,0)`
+      st.offset = ((st.offset % half) + half) % half
+      const x0 = st.offset - half
+      setX(x0)
       const W = box.clientWidth
       for (const c of el.children as HTMLCollectionOf<HTMLElement>) {
-        const k = bend((c.offsetLeft + x0 + c.offsetWidth / 2) / W)
-        c.style.transform = `rotateY(${k.rotate}deg) scale(${k.scale})`
+        const w = c.offsetWidth
+        const k = bend((c.offsetLeft + x0 + w / 2) / W)
+        c.style.transformOrigin = k.side < 0 ? '100% 50%' : '0% 50%'
+        c.style.transform = `translateX(${k.side * k.push * w * 0.18}px) rotateY(${k.rotate}deg)`
       }
     }
-    raf = requestAnimationFrame(tick)
-    return () => {
-      cancelAnimationFrame(raf)
-      io.disconnect()
-    }
-  }, [dir, stage, paused])
+    gsap.ticker.add(render)
 
-  const onDown = (e: RPointerEvent) => {
-    if (e.button !== 0) return
-    drag.current = { last: e.clientX, t: performance.now(), moved: 0 }
-    moved.current = 0
-  }
-  const onMove = (e: RPointerEvent) => {
-    const d = drag.current
-    if (!d) return
-    const dx = e.clientX - d.last
-    const now = performance.now()
-    offset.current += dx
-    vel.current = dx / Math.max(0.008, (now - d.t) / 1000)
-    d.moved += Math.abs(dx)
-    if (d.moved > 6 && !(e.currentTarget as HTMLElement).hasPointerCapture(e.pointerId)) (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
-    d.last = e.clientX
-    d.t = now
-  }
-  const onUp = () => {
-    if (drag.current) moved.current = drag.current.moved
-    drag.current = null
-    vel.current = Math.max(-2000, Math.min(2000, vel.current))
-  }
+    const obs = Observer.create({
+      target: host,
+      type: 'pointer,touch',
+      dragMinimum: 4,
+      onPress: () => {
+        moved.current = 0
+        gsap.killTweensOf(st)
+      },
+      onDragStart: () => (st.dragging = true),
+      onDrag: (self) => {
+        st.offset += self.deltaX
+        moved.current += Math.abs(self.deltaX)
+      },
+      onDragEnd: (self) => {
+        st.dragging = false
+        st.boost = gsap.utils.clamp(-2200, 2200, self.velocityX)
+        gsap.to(st, { boost: 0, duration: 1.8, ease: 'power3.out' })
+      },
+    })
+
+    return () => {
+      gsap.ticker.remove(render)
+      obs.kill()
+      io.disconnect()
+      gsap.killTweensOf(st)
+    }
+  }, [dir, stage, speed])
 
   const card = (c: BlogCover, i: number, copy: boolean) => (
     <button
@@ -105,7 +111,7 @@ function Row({ covers, dir, stage, onOpen, paused }: { covers: BlogCover[]; dir:
   )
 
   return (
-    <div className="cursor-grab touch-pan-y select-none active:cursor-grabbing" style={{ perspective: '900px' }} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+    <div ref={wrap} className="cursor-grab touch-pan-y select-none active:cursor-grabbing" style={{ perspective: '1100px' }}>
       <div ref={track} className="flex w-max will-change-transform" style={{ gap: GAP, transformStyle: 'preserve-3d' }}>
         {covers.map((c, i) => card(c, i, false))}
         {covers.map((c, i) => card(c, i, true))}
@@ -116,13 +122,16 @@ function Row({ covers, dir, stage, onOpen, paused }: { covers: BlogCover[]; dir:
 
 /**
  * Rocketium blog covers: one big black card with five rows of covers drifting in alternating
- * directions. Each card turns and stretches as it nears either edge, and the edges blur out.
- * Drag a row to fling it; hovering anywhere pauses the wall; click opens a cover large.
+ * directions, driven by gsap.ticker. Cards turn toward the viewer near either edge, which blurs out.
+ * Drag a row to fling it (GSAP Observer + eased decay); hovering slows the wall to 30%; click
+ * opens a cover large.
  * Reduced motion: still rows, still draggable.
  */
 export default function BlogCoverWall() {
   const stage = useRef<HTMLDivElement>(null)
-  const paused = useRef(false)
+  // Shared by all rows; GSAP eases it between full speed and the hover crawl.
+  const [speed] = useState<Speed>(() => ({ value: 1 }))
+  const ease = (v: number) => gsap.to(speed, { value: v, duration: 0.9, ease: 'power2.out', overwrite: true })
   const [open, setOpen] = useState<BlogCover | null>(null)
   const rows = rowsOf(ROCKETIUM_BLOG_COVERS)
   return (
@@ -130,12 +139,12 @@ export default function BlogCoverWall() {
       <Stars count={50} />
       <div
         ref={stage}
-        className="relative space-y-3 pb-12 pt-8"
-        onPointerEnter={(e) => e.pointerType === 'mouse' && (paused.current = true)}
-        onPointerLeave={() => (paused.current = false)}
+        className="relative space-y-6 pb-12 pt-9"
+        onPointerEnter={(e) => e.pointerType === 'mouse' && ease(HOVER_SPEED)}
+        onPointerLeave={() => ease(1)}
       >
         {rows.map((r, i) => (
-          <Row key={i} covers={r} dir={i % 2 ? -1 : 1} stage={stage} onOpen={setOpen} paused={paused} />
+          <Row key={i} covers={r} dir={i % 2 ? -1 : 1} stage={stage} onOpen={setOpen} speed={speed} />
         ))}
       </div>
       {/* Both edges dissolve: blur ramps up and the dark closes in. */}
@@ -148,7 +157,7 @@ export default function BlogCoverWall() {
         />
       ))}
       <p className="absolute bottom-3 left-5 z-20 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-white/40">
-        {ROCKETIUM_BLOG_COVERS.length} blog covers · drag a row · hover to pause · click to open
+        {ROCKETIUM_BLOG_COVERS.length} blog covers · drag a row · hover to slow · click to open
       </p>
       {open && (
         <CaseStudyReader
