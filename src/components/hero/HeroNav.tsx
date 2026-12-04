@@ -1,11 +1,11 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { ArrowUpRight, CloseIcon, MenuIcon } from './icons'
 
+/** The two work pages, and About Me (a homepage section, still to be built). */
 export const NAV_LINKS = [
-  { label: 'Work', href: '#work' },
-  { label: 'Case Studies', href: '#case-studies' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'About', href: '#about' },
+  { label: 'Professional Work', href: '/work/professional' },
+  { label: 'Independent Work', href: '/work/independent' },
+  { label: 'About Me', href: '/#about' },
 ] as const
 
 export function AvailabilityBadge({ className = '' }: { className?: string }) {
@@ -18,14 +18,13 @@ export function AvailabilityBadge({ className = '' }: { className?: string }) {
 }
 
 interface NavProps {
-  /** Highlights a primary link (e.g. 'Work' on the Professional Work page). */
+  /** Highlights the current page's link (e.g. 'Professional Work' on that page). */
   active?: (typeof NAV_LINKS)[number]['label']
-  /** Off the homepage the hash links point back into the homepage, and Work to its page. */
-  page?: { home: string; work: string }
+  /** Off the homepage the logo and "Let's talk" point back into the homepage. */
+  page?: { home: string }
 }
 
 export default function HeroNav({ active, page }: NavProps = {}) {
-  const hrefOf = (label: string, href: string) => (!page ? href : label === 'Work' ? page.work : `${page.home}${href}`)
   const current = (label: string) => (label === active ? ({ 'aria-current': 'page' } as const) : {})
   const [open, setOpen] = useState(false)
   const menuId = useId()
@@ -64,7 +63,7 @@ export default function HeroNav({ active, page }: NavProps = {}) {
           {NAV_LINKS.map(({ label, href }) => (
             <li key={label}>
               <a
-                href={hrefOf(label, href)}
+                href={href}
                 {...current(label)}
                 className="relative rounded-sm px-1 py-1 transition-colors hover:text-primary aria-[current=page]:text-primary aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-1 aria-[current=page]:after:-bottom-[0.55rem] aria-[current=page]:after:h-[3px] aria-[current=page]:after:rounded-full aria-[current=page]:after:bg-primary"
               >
@@ -106,7 +105,7 @@ export default function HeroNav({ active, page }: NavProps = {}) {
           <ul>
             {NAV_LINKS.map(({ label, href }) => (
               <li key={label}>
-                <a href={hrefOf(label, href)} {...current(label)} onClick={() => setOpen(false)} className="block rounded-xl aria-[current=page]:text-primary px-4 py-3 text-[1.05rem] font-medium text-cream hover:bg-cream/10">
+                <a href={href} {...current(label)} onClick={() => setOpen(false)} className="block rounded-xl aria-[current=page]:text-primary px-4 py-3 text-[1.05rem] font-medium text-cream hover:bg-cream/10">
                   {label}
                 </a>
               </li>

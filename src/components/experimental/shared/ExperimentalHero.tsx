@@ -36,7 +36,7 @@ export default function ExperimentalHero() {
   return (
     <section ref={root} aria-labelledby="xw-title" className="relative isolate overflow-hidden lg:min-h-[100svh]">
       <DreamworldBackground anchor={stand} className="absolute inset-x-0 top-0 -z-10 h-[100svh] lg:h-full" />
-      <HeroNav active="Work" page={{ home: '/', work: '/work/independent' }} />
+      <HeroNav active="Independent Work" page={{ home: '/' }} />
 
       <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-10 px-5 pb-16 pt-6 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(380px,470px)] lg:gap-14 lg:px-[5vw] lg:pb-14 lg:pt-[clamp(1rem,3vh,2.5rem)] xl:grid-cols-[minmax(0,1fr)_minmax(420px,500px)]">
         <div className="flex flex-col">

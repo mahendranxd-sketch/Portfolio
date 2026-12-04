@@ -3,7 +3,7 @@ import { useFrame, type ThreeElements } from '@react-three/fiber'
 import * as THREE from 'three'
 import gsap from 'gsap'
 import { createTerminalScreen } from '../textures/terminalScreen'
-import { createLabelTexture, createStickyNoteTexture } from '../textures/propTextures'
+import { createStickyNoteTexture } from '../textures/propTextures'
 import { sceneControls, SCENE_COLORS } from '../sceneControls'
 import { CRT } from '../layout'
 import { journey } from '../journey/journeyState'
@@ -90,7 +90,6 @@ type Props = ThreeElements['group'] & { animate?: boolean }
 export default function CRTMonitor({ animate = true, ...groupProps }: Props) {
   const root = useRef<THREE.Group>(null!)
   const terminal = useMemo(() => createTerminalScreen(), [])
-  const label = useMemo(() => createLabelTexture('MAHIVERSEE', '#7d6a58', SCENE_COLORS.plastic), [])
   const sticky = useMemo(() => createStickyNoteTexture(), [])
   const glassTex = useMemo(() => createGlassTexture(), [])
   const phosphor = useCurvedPlane(SCREEN_W, SCREEN_H, 0.04)
@@ -103,9 +102,9 @@ export default function CRTMonitor({ animate = true, ...groupProps }: Props) {
   useEffect(() => sceneControls.register('crt', root.current), [])
   useEffect(
     () => () => {
-      ;[terminal.texture, label, sticky, glassTex].forEach((t) => t.dispose())
+      ;[terminal.texture, sticky, glassTex].forEach((t) => t.dispose())
     },
-    [terminal, label, sticky, glassTex],
+    [terminal, sticky, glassTex],
   )
 
   // Storyboard 01 · BOOT (page-load trigger): terminal types out, then Mahi materialises.
@@ -193,11 +192,7 @@ export default function CRTMonitor({ animate = true, ...groupProps }: Props) {
         {/* Screen glow spill */}
         <pointLight position={[0, SCREEN_Y, D / 2 + 1.2]} color="#9fe07a" intensity={3} distance={6} decay={1.5} />
 
-        {/* Badge + power button */}
-        <mesh position={[-1.55, -H / 2 + 0.45, D / 2 + 0.002]}>
-          <planeGeometry args={[1.6, 0.3]} />
-          <meshBasicMaterial map={label} toneMapped={false} color="#efe2cf" />
-        </mesh>
+        {/* Power button */}
         <mesh position={[1.9, -H / 2 + 0.45, D / 2 + 0.05]} rotation={[0, 0, Math.PI / 2]}>
           <capsuleGeometry args={[0.1, 0.38, 4, 12]} />
           <meshStandardMaterial color={SCENE_COLORS.primary} emissive={SCENE_COLORS.primary} emissiveIntensity={0.6} roughness={0.4} />

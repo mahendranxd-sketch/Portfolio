@@ -1,12 +1,5 @@
 import { AvailabilityBadge } from './HeroNav'
-import { AiIcon, ArrowUpRight, CampaignIcon, ChevronRight, MouseIcon, ProductIcon, WebIcon } from './icons'
-
-const SERVICES = [
-  { label: 'Product Design', Icon: ProductIcon },
-  { label: 'Campaigns', Icon: CampaignIcon },
-  { label: 'Web & Framer', Icon: WebIcon },
-  { label: 'AI Workflows', Icon: AiIcon },
-] as const
+import { ArrowUpRight, ChevronRight, MouseIcon } from './icons'
 
 export default function HeroContent() {
   return (
@@ -28,23 +21,6 @@ export default function HeroContent() {
           _
         </span>
       </h1>
-
-      <p className="mt-3 max-w-[30rem] text-[0.97rem] leading-[1.5] text-cream/85 md:mt-5 md:text-[1.15rem] split:max-xl:max-w-[min(30rem,40vw)] xl:mt-[2.8vh] xl:max-w-[28rem] xl:text-[clamp(1.1rem,1.08vw,1.4rem)] 2xl:max-w-[31rem]">
-        Designing products, campaigns, web experiences and creative systems that create{' '}
-        <span className="text-primary">real impact.</span>
-      </p>
-
-      <ul className="mt-4 flex flex-wrap gap-2 md:mt-7 md:gap-3 split:max-2xl:max-w-[25rem] xl:mt-[4.4vh]" aria-label="Services">
-        {SERVICES.map(({ label, Icon }) => (
-          <li
-            key={label}
-            className="inline-flex items-center gap-2 rounded-full border border-cream/45 bg-ink/20 px-3.5 py-[0.4rem] text-[0.86rem] text-cream/95 backdrop-blur-[2px] md:px-5 md:py-[0.6rem] md:text-[1.02rem]"
-          >
-            <Icon aria-hidden />
-            {label}
-          </li>
-        ))}
-      </ul>
 
       <a
         href="#work"

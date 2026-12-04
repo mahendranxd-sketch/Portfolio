@@ -78,7 +78,7 @@ export default function ProfessionalWorkPage() {
   return (
     <div className="relative isolate min-h-svh overflow-x-clip bg-[#1b100c] text-cream" style={PAGE_SCALE}>
       <StudioBackdrop />
-      <HeroNav active="Work" page={{ home: '/', work: '/work/professional' }} />
+      <HeroNav active="Professional Work" page={{ home: '/' }} />
 
       <main className="mx-auto w-full max-w-[calc(1122*var(--px))] pb-16 split:pb-[calc(70*var(--px))]">
         {/* Intro: Mahi + cat on the left, editorial heading beside them */}
