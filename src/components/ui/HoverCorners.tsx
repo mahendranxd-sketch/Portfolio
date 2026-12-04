@@ -6,7 +6,7 @@
  */
 export default function HoverCorners({ className = 'inset-[-1px]', tone = 'orange' }: { className?: string; tone?: 'orange' | 'white' }) {
   return (
-    <span className={`pointer-events-none absolute z-20 ${className}`} aria-hidden>
+    <span className={`frame-blend pointer-events-none absolute z-20 ${className}`} aria-hidden>
       {(['tl', 'tr', 'bl', 'br'] as const).map((c) => (
         <span key={c} className={`frame-corner frame-corner-${c} ${tone === 'white' ? 'frame-corner-white' : ''}`} />
       ))}

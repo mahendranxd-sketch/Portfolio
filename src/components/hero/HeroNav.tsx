@@ -20,7 +20,7 @@ export function AvailabilityBadge({ className = '' }: { className?: string }) {
 interface NavProps {
   /** Highlights the current page's link (e.g. 'Professional Work' on that page). */
   active?: (typeof NAV_LINKS)[number]['label']
-  /** Off the homepage the logo and "Let's talk" point back into the homepage. */
+  /** Off the homepage the logo points back into the homepage ("Let’s talk" always opens LinkedIn). */
   page?: { home: string }
 }
 
@@ -77,10 +77,13 @@ export default function HeroNav({ active, page }: NavProps = {}) {
       <div className="flex shrink-0 items-center gap-2 md:gap-4 xl:gap-10">
         <AvailabilityBadge className="hidden px-5 py-[0.6rem] text-[1.05rem] md:inline-flex" />
         <a
-          href={page ? `${page.home}#contact` : '#contact'}
+          href="https://www.linkedin.com/in/mahendranuxd/"
+          target="_blank"
+          rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-cream px-4 py-2.5 text-[0.95rem] font-medium text-ink shadow-[0_6px_24px_-8px_rgb(0_0_0/.6)] transition-transform hover:-translate-y-0.5 md:px-5 md:py-[0.65rem] md:text-[1.05rem]"
         >
           Let’s talk <ArrowUpRight width={17} height={17} />
+          <span className="sr-only"> on LinkedIn (opens in a new tab)</span>
         </a>
         <button
           ref={toggle}

@@ -9,13 +9,6 @@ import StudioCharacters from './StudioCharacters'
 import { COMPANIES, COMPANY_IDS, type CompanyId } from './companies'
 import { SECTIONS } from './sections'
 
-const FolderIcon = () => (
-  <svg viewBox="0 0 26 22" className="h-[1.15em] w-auto" aria-hidden>
-    <path d="M1 3a2 2 0 0 1 2-2h6l3 3h11a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2Z" fill="#c8501c" />
-    <path d="M1 8a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2Z" fill="#ff8a4c" />
-  </svg>
-)
-
 /**
  * One "reference pixel" of the approved Professional Work mock (drawn 1122px wide), so split
  * layouts keep its composition at any width; capped so 1920+ screens don't over-scale.
@@ -100,10 +93,7 @@ export default function ProfessionalWorkPage() {
       <main className="mx-auto w-full max-w-[calc(1122*var(--px))] pb-16 split:pb-[calc(70*var(--px))]">
         {/* Intro: Mahi + cat on the left, editorial heading beside them */}
         <section aria-labelledby="pw-title" className="relative px-4 pt-8 split:min-h-[calc(290*var(--px))] split:pb-[calc(24*var(--px))] split:pl-[calc(250*var(--px))] split:pr-[calc(67*var(--px))] split:pt-[calc(28*var(--px))]">
-          <p className="flex items-center gap-2.5 font-mono text-[0.8rem] uppercase tracking-[0.08em] text-cream/90 split:gap-[calc(12*var(--px))] split:text-[calc(14*var(--px))]">
-            <FolderIcon /> Professional work
-          </p>
-          <h1 id="pw-title" className="mt-2 font-display text-[2.5rem] font-bold leading-[1.04] tracking-[-0.03em] split:mt-[calc(10*var(--px))] split:text-[calc(56*var(--px))]">
+          <h1 id="pw-title" className="font-display text-[2.5rem] font-bold leading-[1.04] tracking-[-0.03em] split:text-[calc(56*var(--px))]">
             Professional Work
           </h1>
           <span className="mt-2 block h-[5px] w-20 rounded-full bg-primary split:mt-[calc(8*var(--px))] split:h-[calc(6*var(--px))] split:w-[calc(105*var(--px))]" aria-hidden />

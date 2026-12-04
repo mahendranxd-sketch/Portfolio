@@ -154,7 +154,7 @@ export default function PrintResume() {
         className="group pointer-events-auto invisible absolute left-0 top-0 z-20 cursor-pointer rounded-xl outline-none"
       >
         {/* Keyboard focus gets the same corners */}
-        <span className="pointer-events-none absolute -inset-3 opacity-0 group-focus-visible:opacity-100" aria-hidden>
+        <span className="frame-blend pointer-events-none absolute -inset-3 opacity-0 group-focus-visible:opacity-100" aria-hidden>
           {(['tl', 'tr', 'bl', 'br'] as const).map((c) => (
             <span key={c} className={`frame-corner frame-corner-${c} !translate-x-0 !translate-y-0 !opacity-100`} />
           ))}

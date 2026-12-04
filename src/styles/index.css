@@ -160,6 +160,10 @@
 .frame-corner-bl { left: 0; bottom: 0; border-left-width: 2px; border-bottom-width: 2px; translate: -7px 7px; }
 .frame-corner-br { right: 0; bottom: 0; border-right-width: 2px; border-bottom-width: 2px; translate: 7px 7px; }
 :is(.group:hover, .group:focus-visible, .group:has(:focus-visible)) .frame-corner { opacity: 1; translate: 0 0; }
+/* The corners invert whatever is under them (difference blend), so they read on white, black or
+   photos alike. Set on the frame wrapper: a blend on the corners themselves would only see the
+   wrapper's own (empty) stacking context. */
+.frame-blend, .magnet-frame { mix-blend-mode: difference; }
 
 /* Buttons: a fill that sweeps across left→right on hover, recedes the same way, arrow nudges. */
 .btn-sweep {

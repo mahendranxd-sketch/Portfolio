@@ -10,13 +10,6 @@ import DreamworldBackground from './DreamworldBackground'
 import FeaturedCarousel from './FeaturedCarousel'
 import PathSwitchCard from '../../ui/PathSwitch'
 
-const FolderIcon = () => (
-  <svg viewBox="0 0 26 22" className="h-[1.15em] w-auto" aria-hidden>
-    <path d="M1 3a2 2 0 0 1 2-2h6l3 3h11a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2Z" fill="#c8501c" />
-    <path d="M1 8a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2Z" fill="#ff8a4c" />
-  </svg>
-)
-
 /** Display length per source pixel for Mahi (~150 px tall at 1024 → ~230 px at 1920); the cat shares his scale. */
 const MAHI_SCALE = 'clamp(0.3px, calc(0.0264vw + 0.05px), 0.5px)'
 const CAT_SCALE = `calc(${MAHI_SCALE} * 0.75)`
@@ -40,10 +33,7 @@ export default function ExperimentalHero() {
 
       <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-10 px-5 pb-16 pt-6 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(380px,470px)] lg:gap-14 lg:px-[5vw] lg:pb-14 lg:pt-[clamp(1rem,3vh,2.5rem)] xl:grid-cols-[minmax(0,1fr)_minmax(420px,500px)]">
         <div className="flex flex-col">
-          <p className="flex items-center gap-2.5 font-mono text-[0.8rem] uppercase tracking-[0.1em] text-cream/90" data-reveal>
-            <FolderIcon /> Experimental work
-          </p>
-          <h1 id="xw-title" data-reveal-split className="mt-3 font-display text-[clamp(2.6rem,5.2vw,4.6rem)] font-bold leading-[1] tracking-[-0.035em] text-cream">
+          <h1 id="xw-title" data-reveal-split className="font-display text-[clamp(2.6rem,5.2vw,4.6rem)] font-bold leading-[1] tracking-[-0.035em] text-cream">
             Beyond the brief<span className="text-primary">.</span>
           </h1>
           <span className="mt-4 block h-[6px] w-24 bg-primary" data-reveal aria-hidden />
