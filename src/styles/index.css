@@ -305,3 +305,55 @@
 @keyframes float-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 var(--bob, -8px); } }
 .float-bob { animation: float-bob 7s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .float-bob { animation: none; } }
+
+/* ── About Me: the galaxy ─────────────────────────────────────────────────────────────
+   The scene box is a size container: the portal is sized in cqh/cqw, the pixel character in
+   whole-pixel multiples (--s, set from JS) so the sprite stays crisp. Stacked layout centres the
+   portal with the terminal under it; split layout moves it right with the terminal beside it. */
+.ab-box { container-type: size; --s: 2; --ah: 62cqh; --aw: calc(var(--ah) * 0.714); --acx: 56cqw; --at: 8cqh; }
+@media (min-width: 768px) and (min-aspect-ratio: 6/5) { .ab-box { --ah: 64cqh; --acx: 62cqw; --at: 13cqh; } }
+.ab-arch { position: absolute; left: calc(var(--acx) - var(--aw) / 2); top: var(--at); width: var(--aw); height: var(--ah); }
+.ab-reflect { position: absolute; left: calc(var(--acx) - var(--aw) / 2); top: calc(var(--at) + var(--ah)); width: var(--aw); height: var(--ah); }
+.ab-shape { border-radius: calc(var(--aw) / 2) calc(var(--aw) / 2) 3px 3px; overflow: hidden; }
+.ab-glow { position: absolute; left: calc(var(--acx) - var(--aw)); width: calc(var(--aw) * 2); top: calc(var(--at) - var(--ah) * 0.18); height: calc(var(--ah) * 1.36); }
+.ab-floor { position: absolute; left: 0; right: 0; top: calc(var(--at) + var(--ah)); }
+.ab-pool { position: absolute; left: calc(var(--acx) - var(--aw) * 0.95); width: calc(var(--aw) * 1.9); top: calc(var(--at) + var(--ah)); height: 4rem; translate: 0 -50%; }
+.ab-term { position: absolute; width: min(16rem, 86cqw); left: clamp(7cqw, var(--acx), 93cqw); translate: -50% 0; top: calc(var(--at) + var(--ah) - 2.5rem); }
+@media (min-width: 768px) and (min-aspect-ratio: 6/5) {
+  .ab-term { left: max(1.5cqw, calc(var(--acx) - var(--aw) / 2 - 13.25rem)); translate: none; top: calc(var(--at) + var(--ah) * 0.58); }
+}
+
+/* Pixel Mahi from the homepage atlas (64×124 cells, 9×2), running: walk1 → walk4. */
+.ab-mahi {
+  position: absolute; left: 0; top: 0; opacity: 0;
+  width: calc(64px * var(--s)); height: calc(124px * var(--s));
+  background: url('/characters/pixel/mahi-atlas.png') no-repeat;
+  background-size: calc(576px * var(--s)) calc(248px * var(--s));
+  image-rendering: pixelated;
+  animation: ab-run 0.44s steps(1, end) infinite;
+  will-change: transform, opacity;
+}
+@keyframes ab-run {
+  0% { background-position: calc(-512px * var(--s)) 0; }
+  25% { background-position: 0 calc(-124px * var(--s)); }
+  50% { background-position: calc(-64px * var(--s)) calc(-124px * var(--s)); }
+  75% { background-position: calc(-128px * var(--s)) calc(-124px * var(--s)); }
+}
+/* Motion trail: indigo after-images of the same sprite. */
+.ab-ghost { filter: brightness(1.5) sepia(1) hue-rotate(205deg) saturate(4); }
+
+@keyframes ab-spin { to { transform: rotate(1turn); } }
+.ab-swirl { animation: ab-spin 18s linear infinite; }
+@keyframes ab-breathe { from { opacity: 0.45; } to { opacity: 1; } }
+.ab-breathe { animation: ab-breathe 4.5s ease-in-out infinite alternate; }
+@keyframes ab-drift-a { to { transform: translate3d(-5%, 4%, 0) scale(1.08); } }
+@keyframes ab-drift-b { to { transform: translate3d(6%, -3%, 0) scale(1.05); } }
+.ab-drift-a { animation: ab-drift-a 34s ease-in-out infinite alternate; }
+.ab-drift-b { animation: ab-drift-b 42s ease-in-out infinite alternate; }
+@keyframes ab-mote { 0% { transform: translateY(0); opacity: 0; } 20%, 80% { opacity: var(--o); } 100% { transform: translateY(-70px); opacity: 0; } }
+.ab-mote { animation: ab-mote linear infinite; }
+/* Offscreen: freeze every ambient loop in the section. */
+.ab-off, .ab-off * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .ab-swirl, .ab-breathe, .ab-drift-a, .ab-drift-b, .ab-mote, .ab-mahi { animation: none; }
+}

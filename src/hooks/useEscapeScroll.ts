@@ -89,8 +89,29 @@ export function useEscapeScroll(sectionRef: RefObject<HTMLElement | null>) {
         requestAnimationFrame(landOnChoice)
         ScrollTrigger.addEventListener('refresh', landAfterRefresh)
       }
+      // "About Me" (/#about) sits below the pinned journey: land on it the same way, with the journey finished.
+      const landOnAbout = () => {
+        const about = document.getElementById('about')
+        if (!about) return
+        st.scroll(about.getBoundingClientRect().top + window.scrollY)
+        ScrollTrigger.update()
+        st.getTween()?.progress(1)
+        journey.invalidate()
+      }
+      const aboutAfterRefresh = () => {
+        ScrollTrigger.removeEventListener('refresh', aboutAfterRefresh)
+        requestAnimationFrame(landOnAbout)
+      }
+      const onHash = () => window.location.hash === '#about' && requestAnimationFrame(landOnAbout)
+      if (window.location.hash === '#about') {
+        requestAnimationFrame(landOnAbout)
+        ScrollTrigger.addEventListener('refresh', aboutAfterRefresh)
+      }
+      window.addEventListener('hashchange', onHash)
 
       return () => {
+        window.removeEventListener('hashchange', onHash)
+        ScrollTrigger.removeEventListener('refresh', aboutAfterRefresh)
         ScrollTrigger.removeEventListener('refresh', landAfterRefresh)
         links.forEach((a) => a.removeEventListener('click', onClick))
         journey.enabled = false

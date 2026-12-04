@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { ArrowUpRight, CloseIcon, MenuIcon } from './icons'
 
-/** The two work pages, and About Me (a homepage section, still to be built). */
+/** The two work pages, and About Me (the homepage section below the journey). */
 export const NAV_LINKS = [
   { label: 'Professional Work', href: '/work/professional' },
   { label: 'Independent Work', href: '/work/independent' },
