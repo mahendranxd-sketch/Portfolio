@@ -194,6 +194,22 @@
 
 .frame-corner-white { border-color: #fff; }
 
+/* Company selector (glass tabs): viewfinder L-brackets that are always on. Inactive tabs hold them
+   faint and slightly inset; hover/focus settles them on the corners; the active tab's are orange. */
+.tab-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 0 solid currentColor;
+  transition: translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.25s ease;
+}
+.tab-corner-tl { left: -1px; top: -1px; border-left-width: 2px; border-top-width: 2px; translate: 4px 4px; }
+.tab-corner-tr { right: -1px; top: -1px; border-right-width: 2px; border-top-width: 2px; translate: -4px 4px; }
+.tab-corner-bl { left: -1px; bottom: -1px; border-left-width: 2px; border-bottom-width: 2px; translate: 4px -4px; }
+.tab-corner-br { right: -1px; bottom: -1px; border-right-width: 2px; border-bottom-width: 2px; translate: -4px -4px; }
+:is(.group:hover, .group:focus-visible, .group[aria-selected='true']) .tab-corner { translate: 0 0; }
+@media (prefers-reduced-motion: reduce) { .tab-corner { transition: color 0.15s; } }
+
 /* Landing Page Design orbit: faint twinkling stars. */
 @keyframes orbit-twinkle { 0%, 100% { opacity: .15; } 50% { opacity: .9; } }
 .orbit-star { animation: orbit-twinkle 4s ease-in-out infinite; }

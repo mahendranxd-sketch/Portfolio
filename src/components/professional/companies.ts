@@ -79,7 +79,8 @@ export interface Company {
   name: string
   /** Official logo files (public/logos), shown unmodified. */
   /** `tabHeight`: rendered height in reference px — balances each file's built-in padding. */
-  logo: { src: string; width: number; height: number; wordmark: boolean; tabHeight: number }
+  /** `onDark`: the official light-on-dark version, for the glass company selector. */
+  logo: { src: string; onDark?: string; width: number; height: number; wordmark: boolean; tabHeight: number }
   /** `note`: optional footnote under the metrics (e.g. how a figure was calculated). */
   impact: { heading: string; description: string; metrics: Metric[]; note?: string }
   role: { heading: string; summary: string; rows: RoleRow[] }
@@ -94,7 +95,7 @@ export const COMPANIES: Company[] = [
     id: 'rocketium',
     number: '01',
     name: 'Rocketium',
-    logo: { src: '/logos/rocketium-black.svg', width: 229, height: 57, wordmark: true, tabHeight: 46 },
+    logo: { src: '/logos/rocketium-black.svg', onDark: '/logos/rocketium-white.svg', width: 229, height: 57, wordmark: true, tabHeight: 46 },
     impact: {
       heading: 'Impact at a glance.',
       description: 'A snapshot of the marketing, website and visual communication work I contributed to at Rocketium.',
@@ -135,7 +136,7 @@ export const COMPANIES: Company[] = [
     id: 'kissflow',
     number: '02',
     name: 'Kissflow',
-    logo: { src: '/logos/kissflow.svg', width: 170, height: 28, wordmark: true, tabHeight: 27 },
+    logo: { src: '/logos/kissflow.svg', onDark: '/logos/kissflow-white.svg', width: 170, height: 28, wordmark: true, tabHeight: 27 },
     impact: {
       heading: 'Impact at a glance.',
       description: 'A snapshot of the marketing content and campaign design I contributed to at Kissflow, spanning demand generation, thought leadership and brand communication.',
