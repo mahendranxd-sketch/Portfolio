@@ -306,32 +306,50 @@
 .float-bob { animation: float-bob 7s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .float-bob { animation: none; } }
 
-/* ── About Me page: the galaxy ───────────────────────────────────────────────────────
-   The scene box is a size container: the card and doorway are sized in cqh/cqw (the doorway is a
-   pill in the card's middle — 22% × 80% of it), the pixel character in whole-pixel multiples
-   (--s, set from JS) so the sprite stays crisp. */
-.ab-box { container-type: size; --s: 2; --ch: 60cqh; --cw: calc(var(--ch) * 0.78); --cx: 50cqw; --cy: 40cqh; }
-@media (min-width: 768px) and (min-aspect-ratio: 6/5) { .ab-box { --ch: 68cqh; --cx: 62cqw; --cy: 48cqh; } }
-.ab-card { position: absolute; left: calc(var(--cx) - var(--cw) / 2); top: calc(var(--cy) - var(--ch) / 2); width: var(--cw); height: var(--ch); border-radius: 22px; }
-.ab-door { position: absolute; left: calc(var(--cx) - var(--cw) * 0.11); top: calc(var(--cy) - var(--ch) * 0.4); width: calc(var(--cw) * 0.22); height: calc(var(--ch) * 0.8); border-radius: 999px; }
-.ab-floor { position: absolute; left: 0; width: calc(var(--cx) + var(--cw) * 0.3); top: calc(var(--cy) + var(--ch) * 0.4); }
-.ab-term { position: absolute; width: min(16rem, 86cqw); left: clamp(7cqw, var(--cx), 93cqw); translate: -50% 0; top: calc(var(--cy) + var(--ch) / 2 - 2.25rem); }
+/* ── About Me page ────────────────────────────────────────────────────────────────────── */
+/* The workstation melts into the page: top/bottom fades when stacked; left + bottom when split. */
+.about-feather {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 84%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 84%, transparent);
+}
 @media (min-width: 768px) and (min-aspect-ratio: 6/5) {
-  .ab-term { left: max(1cqw, calc(var(--cx) - var(--cw) / 2 - 12.75rem)); translate: none; top: calc(var(--cy) + var(--ch) * 0.1); }
+  .about-feather {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%), linear-gradient(to bottom, #000 78%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 20%), linear-gradient(to bottom, #000 78%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
 }
-/* Pixel Mahi from the homepage atlas — one still side frame (sideIdle, column 6). */
-.ab-mahi {
-  position: absolute; left: 0; top: 0; opacity: 0;
-  width: calc(64px * var(--s)); height: calc(124px * var(--s));
-  background: url('/characters/pixel/mahi-atlas.png') no-repeat calc(-384px * var(--s)) 0;
-  background-size: calc(576px * var(--s)) calc(248px * var(--s));
-  image-rendering: pixelated;
-  will-change: transform;
+@keyframes about-hint { 0%, 100% { opacity: 0.7; translate: -50% 0; } 50% { opacity: 1; translate: -50% -3px; } }
+.about-hint { animation: about-hint 2.4s ease-in-out infinite; }
+
+/* 02 — crafts: an icon floating over a flat isometric plinth that glows. */
+.craft-plinth {
+  position: absolute; left: 50%; bottom: 22px; width: 112px; height: 112px; margin-left: -56px;
+  transform: rotateX(60deg) rotateZ(45deg);
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4b2f4a, #2a1a28);
+  border: 1px solid rgb(255 140 90 / 0.28);
+  box-shadow: 7px 7px 0 #1a1018, 0 0 46px rgb(255 105 46 / 0.28);
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
 }
-@keyframes ab-drift-a { to { transform: translate3d(-5%, 4%, 0) scale(1.08); } }
-@keyframes ab-drift-b { to { transform: translate3d(6%, -3%, 0) scale(1.05); } }
-.ab-drift-a { animation: ab-drift-a 34s ease-in-out infinite alternate; }
-.ab-drift-b { animation: ab-drift-b 42s ease-in-out infinite alternate; }
-@keyframes ab-mote { 0% { transform: translateY(0); opacity: 0; } 20%, 80% { opacity: var(--o); } 100% { transform: translateY(-70px); opacity: 0; } }
-.ab-mote { animation: ab-mote linear infinite; }
-@media (prefers-reduced-motion: reduce) { .ab-drift-a, .ab-drift-b, .ab-mote { animation: none; } }
+.craft:hover .craft-plinth { border-color: rgb(255 140 90 / 0.6); box-shadow: 7px 7px 0 #1a1018, 0 0 70px rgb(255 105 46 / 0.5); }
+@keyframes craft-float { from { transform: translateY(0); } to { transform: translateY(-7px); } }
+.craft-art > svg { display: block; width: 100%; animation: craft-float 3.2s ease-in-out infinite alternate; filter: drop-shadow(0 10px 8px rgb(0 0 0 / 0.35)); }
+.craft-art { transition: translate 0.4s cubic-bezier(.2,.8,.2,1); }
+.craft:hover .craft-art { translate: -50% -6px; }
+
+/* 03 — journey */
+.journey-node { display: block; width: 14px; height: 14px; border-radius: 999px; background: #3a2830; border: 2px solid rgb(251 239 218 / 0.3); transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s; }
+.journey-node[data-on='1'] { background: var(--color-primary); border-color: #ffb48a; box-shadow: 0 0 0 5px rgb(255 105 46 / 0.18), 0 0 18px rgb(255 105 46 / 0.6); }
+.journey-card { border-color: rgb(251 239 218 / 0.12); background: rgb(255 255 255 / 0.02); transition: border-color 0.4s, box-shadow 0.4s, background-color 0.4s; }
+.journey-card[data-on='1'] { border-color: rgb(255 105 46 / 0.45); background: rgb(255 105 46 / 0.04); }
+.journey-card:last-child[data-on='1'] { border-color: var(--color-primary); box-shadow: 0 0 0 1px rgb(255 105 46 / 0.5), 0 0 48px -8px rgb(255 105 46 / 0.4); }
+.journey-chip { background: rgb(251 239 218 / 0.08); color: rgb(251 239 218 / 0.75); transition: background-color 0.4s, color 0.4s; }
+.journey-card[data-on='1'] .journey-chip { background: rgb(255 105 46 / 0.16); color: #ffb48a; }
+@keyframes flag-wave { 0%, 100% { transform: skewY(0deg) scaleX(1); } 50% { transform: skewY(-6deg) scaleX(0.92); } }
+.journey-flag-cloth { transform-origin: left center; transition: filter 0.3s; }
+.journey-flag[data-on='1'] .journey-flag-cloth { animation: flag-wave 0.9s ease-in-out infinite; filter: drop-shadow(0 0 10px rgb(255 105 46 / 0.7)); }
+@media (prefers-reduced-motion: reduce) {
+  .about-hint, .craft-art > svg, .journey-flag[data-on='1'] .journey-flag-cloth { animation: none; }
+}

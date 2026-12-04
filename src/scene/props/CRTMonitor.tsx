@@ -85,11 +85,12 @@ function createGlassTexture() {
   return t
 }
 
-type Props = ThreeElements['group'] & { animate?: boolean }
+/** `screen`: show this texture on the phosphor instead of the booting terminal (About page photo). */
+type Props = ThreeElements['group'] & { animate?: boolean; screen?: THREE.Texture }
 
-export default function CRTMonitor({ animate = true, ...groupProps }: Props) {
+export default function CRTMonitor({ animate = true, screen, ...groupProps }: Props) {
   const root = useRef<THREE.Group>(null!)
-  const terminal = useMemo(() => createTerminalScreen(), [])
+  const terminal = useMemo(() => (screen ? null : createTerminalScreen()), [screen])
   const sticky = useMemo(() => createStickyNoteTexture(), [])
   const glassTex = useMemo(() => createGlassTexture(), [])
   const phosphor = useCurvedPlane(SCREEN_W, SCREEN_H, 0.04)
@@ -102,13 +103,14 @@ export default function CRTMonitor({ animate = true, ...groupProps }: Props) {
   useEffect(() => sceneControls.register('crt', root.current), [])
   useEffect(
     () => () => {
-      ;[terminal.texture, sticky, glassTex].forEach((t) => t.dispose())
+      ;[terminal?.texture, sticky, glassTex].forEach((t) => t?.dispose())
     },
     [terminal, sticky, glassTex],
   )
 
   // Storyboard 01 · BOOT (page-load trigger): terminal types out, then Mahi materialises.
   useEffect(() => {
+    if (!terminal) return
     const state = boot.current
     if (!animate) {
       state.typed = Infinity
@@ -134,7 +136,7 @@ export default function CRTMonitor({ animate = true, ...groupProps }: Props) {
 
   // Blinking block cursor once booted (≈2 texture uploads per second).
   useFrame(({ clock }) => {
-    if (!animate || boot.current.typed < terminal.totalChars) return
+    if (!terminal || !animate || boot.current.typed < terminal.totalChars) return
     const on = Math.floor(clock.elapsedTime * 2) % 2 === 0
     if (on !== cursorOn.current) {
       cursorOn.current = on
@@ -183,14 +185,14 @@ export default function CRTMonitor({ animate = true, ...groupProps }: Props) {
 
         {/* Depth stack inside the opening: phosphor → (Mahi, world-space) → glass */}
         <mesh geometry={phosphor} position={[0, SCREEN_Y, CRT.z.phosphor]}>
-          <meshBasicMaterial map={terminal.texture} toneMapped={false} />
+          <meshBasicMaterial map={screen ?? terminal!.texture} toneMapped={false} />
         </mesh>
         <mesh geometry={glass} position={[0, SCREEN_Y, CRT.z.glass]}>
           <meshBasicMaterial map={glassTex} transparent depthWrite={false} toneMapped={false} />
         </mesh>
 
         {/* Screen glow spill */}
-        <pointLight position={[0, SCREEN_Y, D / 2 + 1.2]} color="#9fe07a" intensity={3} distance={6} decay={1.5} />
+        <pointLight position={[0, SCREEN_Y, D / 2 + 1.2]} color={screen ? '#ffe6c8' : '#9fe07a'} intensity={3} distance={6} decay={1.5} />
 
         {/* Power button */}
         <mesh position={[1.9, -H / 2 + 0.45, D / 2 + 0.05]} rotation={[0, 0, Math.PI / 2]}>
