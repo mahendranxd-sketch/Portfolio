@@ -10,7 +10,7 @@ gsap.registerPlugin(Observer)
 
 const ROWS = 5
 const CRUISE = 28 // px/s
-const HOVER_SPEED = 0.3 // hovering slows the wall to 30%, never stops it
+const HOVER_SPEED = 0.3 // hovering a row slows just that row to 30%, never stops it
 const GAP = 24
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -28,7 +28,10 @@ const rowsOf = (all: BlogCover[]) => Array.from({ length: ROWS }, (_, r) => all.
 
 type Speed = { value: number }
 
-function Row({ covers, dir, stage, onOpen, speed }: { covers: BlogCover[]; dir: 1 | -1; stage: React.RefObject<HTMLDivElement | null>; onOpen: (c: BlogCover) => void; speed: Speed }) {
+function Row({ covers, dir, stage, onOpen }: { covers: BlogCover[]; dir: 1 | -1; stage: React.RefObject<HTMLDivElement | null>; onOpen: (c: BlogCover) => void }) {
+  // This row's own speed: hovering it eases only this row down to the crawl.
+  const [speed] = useState<Speed>(() => ({ value: 1 }))
+  const ease = (v: number) => gsap.to(speed, { value: v, duration: 0.9, ease: 'power2.out', overwrite: true })
   const wrap = useRef<HTMLDivElement>(null)
   const track = useRef<HTMLDivElement>(null)
   const moved = useRef(0)
@@ -111,7 +114,11 @@ function Row({ covers, dir, stage, onOpen, speed }: { covers: BlogCover[]; dir: 
   )
 
   return (
-    <div ref={wrap} className="cursor-grab touch-pan-y select-none active:cursor-grabbing" style={{ perspective: '1100px' }}>
+    <div
+      ref={wrap}
+      onPointerEnter={(e) => e.pointerType === 'mouse' && ease(HOVER_SPEED)}
+      onPointerLeave={() => ease(1)}
+      className="cursor-grab touch-pan-y select-none active:cursor-grabbing" style={{ perspective: '1100px' }}>
       <div ref={track} className="flex w-max will-change-transform" style={{ gap: GAP, transformStyle: 'preserve-3d' }}>
         {covers.map((c, i) => card(c, i, false))}
         {covers.map((c, i) => card(c, i, true))}
@@ -123,15 +130,12 @@ function Row({ covers, dir, stage, onOpen, speed }: { covers: BlogCover[]; dir: 
 /**
  * Rocketium blog covers: one big black card with five rows of covers drifting in alternating
  * directions, driven by gsap.ticker. Cards turn toward the viewer near either edge, which blurs out.
- * Drag a row to fling it (GSAP Observer + eased decay); hovering slows the wall to 30%; click
+ * Drag a row to fling it (GSAP Observer + eased decay); hovering a row slows just that row to 30%; click
  * opens a cover large.
  * Reduced motion: still rows, still draggable.
  */
 export default function BlogCoverWall() {
   const stage = useRef<HTMLDivElement>(null)
-  // Shared by all rows; GSAP eases it between full speed and the hover crawl.
-  const [speed] = useState<Speed>(() => ({ value: 1 }))
-  const ease = (v: number) => gsap.to(speed, { value: v, duration: 0.9, ease: 'power2.out', overwrite: true })
   const [open, setOpen] = useState<BlogCover | null>(null)
   const rows = rowsOf(ROCKETIUM_BLOG_COVERS)
   return (
@@ -140,11 +144,9 @@ export default function BlogCoverWall() {
       <div
         ref={stage}
         className="relative space-y-6 pb-12 pt-9"
-        onPointerEnter={(e) => e.pointerType === 'mouse' && ease(HOVER_SPEED)}
-        onPointerLeave={() => ease(1)}
       >
         {rows.map((r, i) => (
-          <Row key={i} covers={r} dir={i % 2 ? -1 : 1} stage={stage} onOpen={setOpen} speed={speed} />
+          <Row key={i} covers={r} dir={i % 2 ? -1 : 1} stage={stage} onOpen={setOpen} />
         ))}
       </div>
       {/* Both edges dissolve: blur ramps up and the dark closes in. */}
