@@ -2,6 +2,7 @@ import CompanySection from '../shared/CompanySection'
 import WorkShowcase from '../shared/WorkShowcase'
 import { DocGrid } from '../kissflow/KissflowWork'
 import BlogCoverWall from './BlogCoverWall'
+import RocketiumAds from './RocketiumAds'
 import ExperimentalProjectCard from '../../experimental/shared/ExperimentalProjectCard'
 import { ROCKETIUM_WEBSITES } from './websites'
 import { ROCKETIUM_LINKEDIN } from './linkedinPosts'
@@ -20,7 +21,8 @@ export default function RocketiumSection({ company }: { company: Company }) {
             ))}
           </div>
         ),
-        'blog-covers': () => <BlogCoverWall />, 'linkedin-posts': () => <DocGrid docs={ROCKETIUM_LINKEDIN} square /> }} />
+        'blog-covers': () => <BlogCoverWall />,
+        'paid-ads': () => <RocketiumAds />, 'linkedin-posts': () => <DocGrid docs={ROCKETIUM_LINKEDIN} square /> }} />
     </CompanySection>
   )
 }
