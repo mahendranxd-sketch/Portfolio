@@ -39,8 +39,8 @@ const ITEMS = CRAFTS.map((c) => ({ title: c.title, content: <CraftCard craft={c}
 
 /**
  * 02 — What I create: a folder labelled "Now I can create" (React Bits Folder) holding five papers,
- * one per craft, each with dithered dot-art. It springs open the first time it scrolls into view;
- * click it to close / reopen, click a paper to zoom it, drag papers around.
+ * one per craft, each with dithered dot-art. It stays closed until clicked;
+ * click it to open / close, click a paper to zoom it, drag papers around.
  */
 export default function CreateSection() {
   const wrap = useRef<HTMLDivElement>(null)
@@ -59,25 +59,6 @@ export default function CreateSection() {
     })
     ro.observe(el)
     return () => ro.disconnect()
-  }, [])
-
-  // Open once, a beat after the folder's intro, the first time it's well in view.
-  useEffect(() => {
-    const el = wrap.current!
-    let t = 0
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return
-        io.disconnect()
-        t = window.setTimeout(() => setOpen(true), window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1100)
-      },
-      { threshold: 0.6 },
-    )
-    io.observe(el)
-    return () => {
-      io.disconnect()
-      window.clearTimeout(t)
-    }
   }, [])
 
   return (
@@ -117,7 +98,7 @@ export default function CreateSection() {
             speed={1}
             bounce={0.4}
             peek
-            intro
+            intro={false}
             draggable
             zoomOnClick
             closeOnOutsideClick={false}
