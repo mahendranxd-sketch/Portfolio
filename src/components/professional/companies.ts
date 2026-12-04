@@ -81,7 +81,8 @@ export interface Company {
   /** Official logo files (public/logos), shown unmodified. */
   /** `tabHeight`: rendered height in reference px — balances each file's built-in padding. */
   logo: { src: string; width: number; height: number; wordmark: boolean; tabHeight: number }
-  impact: { heading: string; description: string; metrics: Metric[] }
+  /** `note`: optional footnote under the metrics (e.g. how a figure was calculated). */
+  impact: { heading: string; description: string; metrics: Metric[]; note?: string }
   role: { heading: string; summary: string; rows: RoleRow[] }
   work?: Work
   caseStudy?: CaseStudy
@@ -135,23 +136,27 @@ export const COMPANIES: Company[] = [
     logo: { src: '/logos/kissflow.svg', width: 170, height: 28, wordmark: true, tabHeight: 27 },
     impact: {
       heading: 'Impact at a glance.',
-      description: 'A snapshot of the marketing content and campaign design I contributed to at Kissflow.',
-      // Labels are editable template copy — confirm before publishing.
+      description: 'A snapshot of the marketing content and campaign design I contributed to at Kissflow, spanning demand generation, thought leadership and brand communication.',
       metrics: [
-        { value: `${XX}+`, label: 'Marketing assets designed' },
-        { value: XX, label: 'E-books & case study reports' },
-        { value: `${XX}%`, label: 'Paid campaign CTR' },
-        { value: XX, label: 'Videos & infographics' },
+        { value: '25+', label: 'Marketing assets designed' },
+        { value: '12+', label: 'E-books & case study reports' },
+        { value: '0.59%', label: 'Combined paid campaign CTR*' },
       ],
+      note: 'Combined CTR calculated from three campaigns with complete analytics data available.',
     },
     role: {
       heading: 'My role & contribution',
-      summary: TBA,
+      summary:
+        "As a Visual Design Intern, I contributed to Kissflow's marketing and demand-generation initiatives, translating content and campaign briefs into engaging visual communication across digital and print formats.",
       rows: [
-        { label: 'Role', value: TBA },
-        { label: 'Key contributions', value: 'E-books, case study reports, one pagers, event brochures, paid ads, social media posts and infographics' },
-        { label: 'Collaboration', value: TBA },
-        { label: 'Approach', value: TBA },
+        { label: 'Role', value: 'Visual Design Intern' },
+        { label: 'Key contributions', value: 'E-books, case study reports, one-pagers, event brochures, paid advertisements, social media creatives and infographics.' },
+        { label: 'Collaboration', value: 'Worked closely with marketing, content and design teams to translate campaign objectives and content requirements into effective visual assets.' },
+        {
+          label: 'Approach',
+          value:
+            'Focused on simplifying information-heavy content through clear visual hierarchies, consistent brand language and engaging layouts. Adapted creative concepts across different marketing formats while keeping communication clear, cohesive and campaign-focused.',
+        },
       ],
     },
     work: {

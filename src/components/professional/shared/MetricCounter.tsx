@@ -12,13 +12,16 @@ const parse = (value: string) => {
   return m ? { to: Number(m[1]), decimals: m[1].split('.')[1]?.length ?? 0, suffix: m[2] } : null
 }
 
-function Figure({ metric, index }: { metric: Metric; index: number }) {
+/** Hairline layout per count: four → 2×2 then a row of four; three → stacked on phones, a row of three from tablet up. */
+const FOUR =
+  'border-cream/12 py-5 split:py-[calc(26*var(--px))] max-xl:[&:nth-child(n+3)]:border-t odd:pr-4 even:border-l even:pl-4 split:odd:pr-[calc(24*var(--px))] split:even:pl-[calc(28*var(--px))] xl:border-l xl:px-[calc(28*var(--px))] xl:first:border-l-0 xl:first:pl-0'
+const THREE =
+  'border-cream/12 py-5 split:py-[calc(26*var(--px))] max-sm:[&:not(:first-child)]:border-t sm:border-l sm:px-4 sm:first:border-l-0 sm:first:pl-0 split:px-[calc(28*var(--px))] split:first:pl-0'
+
+function Figure({ metric, index, three }: { metric: Metric; index: number; three: boolean }) {
   const placeholder = metric.value.includes('XX')
   return (
-    <li
-      data-reveal
-      className="border-cream/12 py-5 split:py-[calc(26*var(--px))] max-xl:[&:nth-child(n+3)]:border-t odd:pr-4 even:border-l even:pl-4 split:odd:pr-[calc(24*var(--px))] split:even:pl-[calc(28*var(--px))] xl:border-l xl:px-[calc(28*var(--px))] xl:first:border-l-0 xl:first:pl-0"
-    >
+    <li data-reveal className={three ? THREE : FOUR}>
       <p className="font-display text-[2.9rem] font-bold leading-none tracking-[-0.035em] text-primary split:text-[calc(64*var(--px))]" data-placeholder={placeholder || undefined}>
         {/* Animated digits are hidden from assistive tech; the final value is always in the sr-only copy. */}
         <span aria-hidden data-count={placeholder ? undefined : index}>
@@ -40,6 +43,7 @@ function Figure({ metric, index }: { metric: Metric; index: number }) {
 export default function MetricCounter({ company }: { company: Company }) {
   const list = useRef<HTMLUListElement>(null)
   const { metrics } = company.impact
+  const three = metrics.length === 3
 
   useLayoutEffect(() => {
     const root = list.current
@@ -73,11 +77,17 @@ export default function MetricCounter({ company }: { company: Company }) {
 
   return (
     <div className={GUTTER}>
-      <ul ref={list} className="grid grid-cols-2 border-b border-cream/12 xl:grid-cols-4" aria-label="Impact metrics">
+      <ul ref={list} className={`grid border-b border-cream/12 ${three ? 'sm:grid-cols-3' : 'grid-cols-2 xl:grid-cols-4'}`} aria-label="Impact metrics">
         {metrics.map((m, i) => (
-          <Figure key={m.label} metric={m} index={i} />
+          <Figure key={m.label} metric={m} index={i} three={three} />
         ))}
       </ul>
+      {company.impact.note && (
+        <p className="mt-3 font-mono text-[0.66rem] uppercase leading-[1.6] tracking-[0.1em] text-cream/45 split:mt-[calc(14*var(--px))] split:text-[calc(11.5*var(--px))]">
+          <span aria-hidden className="text-primary">* </span>
+          {company.impact.note}
+        </p>
+      )}
     </div>
   )
 }
