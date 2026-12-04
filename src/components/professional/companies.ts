@@ -5,8 +5,7 @@ import { TRACKPILOTS_COVER, TRACKPILOTS_SOURCE, TRACKPILOTS_STORY } from './quic
  * Professional Work content — every word, metric and project on the page lives here; the
  * components in `shared/` and the per-company folders only lay it out.
  *
- * Nothing here is invented. Metric values are `XX` placeholders (except the 14 Framer websites
- * the brief confirmed), unknown copy is `TBA`, project lists are empty (→ placeholder cards),
+ * Nothing here is invented. Metric values are verified figures or `XX` placeholders, unknown copy is `TBA`, project lists are empty (→ placeholder cards),
  * and metric labels / role wording are editable template copy to be replaced with verified detail.
  *
  * Adding real work: push `{ title, thumbnail: '/work/<company>/<file>', objective, goal, impact }`
@@ -98,24 +97,27 @@ export const COMPANIES: Company[] = [
     logo: { src: '/logos/rocketium-black.svg', width: 229, height: 57, wordmark: true, tabHeight: 46 },
     impact: {
       heading: 'Impact at a glance.',
-      description: 'A snapshot of the creative output, performance and digital experiences I contributed to at Rocketium.',
+      description: 'A snapshot of the marketing, website and visual communication work I contributed to at Rocketium.',
       metrics: [
-        { value: `${XX}+`, label: 'Assets shipped' },
-        { value: `${XX}%`, label: 'Website bounce rate improvement' },
+        { value: '75+', label: 'Assets shipped' },
+        { value: '14+', label: 'Framer websites shipped' },
+        { value: '50+', label: 'Blog covers designed' },
+        // Placeholder until the verified campaign CTR is supplied — never derived from other analytics.
         { value: `${XX}%`, label: 'Campaign CTR' },
-        { value: '14', label: 'Framer websites shipped' },
       ],
     },
     role: {
       heading: 'My role & contribution',
-      // Template copy — refine later.
       summary:
         'Worked across brand, marketing and product-facing initiatives, creating scalable visual communication and creative systems that supported campaigns, websites and business goals.',
       rows: [
-        { label: 'Role', value: 'Design (Visual, Marketing & Product)' },
-        { label: 'Key contributions', value: 'Campaigns, websites, content systems, social assets' },
-        { label: 'Collaboration', value: 'Marketing, product, sales and leadership teams' },
-        { label: 'Approach', value: 'Design + AI-assisted creative workflows, for faster and scalable production' },
+        { label: 'Role', value: 'Visual Designer – Marketing, Brand & Digital Experiences' },
+        {
+          label: 'Key contributions',
+          value: 'Campaign creatives, website design and development, Framer websites, blog covers, landing pages, marketing collateral, social media assets and visual communication systems.',
+        },
+        { label: 'Collaboration', value: 'Marketing, product, sales and leadership teams.' },
+        { label: 'Approach', value: 'Design-led problem solving combined with AI-assisted creative workflows, rapid prototyping and scalable production systems.' },
       ],
     },
     work: {
