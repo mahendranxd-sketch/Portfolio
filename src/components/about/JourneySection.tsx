@@ -40,8 +40,8 @@ const S = 0.5
 const STRIDE = 16 // px of travel per frame
 
 const Cloud = ({ className }: { className: string }) => (
-  <svg viewBox="0 0 24 8" className={`pointer-events-none absolute w-24 opacity-40 [image-rendering:pixelated] ${className}`} shapeRendering="crispEdges" aria-hidden>
-    <path d="M6 2h5V1h4v1h2v2h3v2h2v2H0V6h2V4h4z" fill="#4a3346" />
+  <svg viewBox="0 0 24 8" className={`pointer-events-none absolute w-24 opacity-[0.16] [image-rendering:pixelated] ${className}`} shapeRendering="crispEdges" aria-hidden>
+    <path d="M6 2h5V1h4v1h2v2h3v2h2v2H0V6h2V4h4z" fill="#c4d0ff" />
   </svg>
 )
 
@@ -168,7 +168,7 @@ export default function JourneySection() {
         <ol className="relative grid grid-cols-1 gap-5 border-l border-cream/15 pl-6 lg:grid-cols-3 lg:gap-6 lg:border-0 lg:pl-0">
           {STOPS.map((s, i) => (
             <li key={s.id} data-reveal data-j="card" data-on={i === STOPS.length - 1 ? '1' : '0'} className="journey-card relative rounded-[14px] border p-6">
-              <span className="absolute -left-[31px] top-8 size-[11px] rounded-full border-2 border-primary bg-night lg:hidden" aria-hidden />
+              <span className="absolute -left-[31px] top-8 size-[11px] rounded-full border-2 border-primary bg-black lg:hidden" aria-hidden />
               <div className="flex items-center gap-4">
                 <span className="grid size-11 shrink-0 place-items-center">
                   <img src={s.logo} alt="" className="max-h-10 max-w-10 object-contain" />

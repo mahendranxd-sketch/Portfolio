@@ -2,7 +2,6 @@ import { useEffect, useRef, type CSSProperties, type PointerEvent } from 'react'
 import { gsap } from 'gsap'
 import { ArrowUpRight } from './icons'
 
-const LABEL = 'Explore my work'
 
 /**
  * Hero CTA. Keeps the site's cream button + hard orange offset shadow, and on hover:
@@ -13,7 +12,18 @@ const LABEL = 'Explore my work'
  * Everything else is CSS transitions (`.xb-*` in index.css) keyed off `data-on` — no animation
  * library, no React re-renders while hovering. Reduced motion: colour change only.
  */
-export default function ExploreButton({ href, className = '' }: { href: string; className?: string }) {
+export default function ExploreButton({
+  href,
+  label: LABEL = 'Explore my work',
+  external = false,
+  className = '',
+}: {
+  href: string
+  label?: string
+  /** Opens in a new tab. */
+  external?: boolean
+  className?: string
+}) {
   const el = useRef<HTMLAnchorElement>(null)
   const magnet = useRef<{ x: (v: number) => void; y: (v: number) => void } | null>(null)
 
@@ -49,6 +59,7 @@ export default function ExploreButton({ href, className = '' }: { href: string; 
     <a
       ref={el}
       href={href}
+      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : null)}
       data-on="0"
       onPointerEnter={(e) => set(true, e)}
       onPointerMove={move}
@@ -60,7 +71,7 @@ export default function ExploreButton({ href, className = '' }: { href: string; 
       <span aria-hidden className="xb-plate absolute inset-0 rounded-[0.9rem]" />
       <span className="xb-face relative inline-flex items-center gap-3 overflow-hidden rounded-[0.9rem] bg-cream px-6 py-3 md:px-7 md:py-[1.05rem]">
         <span aria-hidden className="xb-fill pointer-events-none absolute rounded-full bg-primary" />
-        <span className="sr-only">{LABEL}</span>
+        <span className="sr-only">{LABEL}{external ? ' (opens in a new tab)' : ''}</span>
         <span className="relative flex overflow-hidden" aria-hidden>
           {[...LABEL].map((ch, i) => (
             <span key={i} className="xb-glyph relative inline-block whitespace-pre" style={{ '--i': i } as CSSProperties}>

@@ -328,6 +328,26 @@
 @keyframes about-hint { 0%, 100% { opacity: 0.7; translate: -50% 0; } 50% { opacity: 1; translate: -50% -3px; } }
 .about-hint { animation: about-hint 2.4s ease-in-out infinite; }
 
+/* About footer: game dialog box (pixel-stepped corners, tail pointing at Mahi), idle bob, hop. */
+.connect-dialog {
+  background: rgb(8 8 14 / 0.78);
+  box-shadow: 0 -3px 0 0 #fbefda, 0 3px 0 0 #fbefda, -3px 0 0 0 #fbefda, 3px 0 0 0 #fbefda, 0 0 0 6px rgb(0 0 0 / 0.6), 0 0 48px rgb(196 208 255 / 0.12);
+  backdrop-filter: blur(2px);
+}
+.connect-dialog::after {
+  content: ''; position: absolute; left: 50%; top: 100%; width: 18px; height: 12px; margin: 3px 0 0 -9px;
+  background: #fbefda; clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.connect-caret { display: inline-block; margin-left: 2px; color: #ff692e; }
+.connect-caret-blink { animation: connect-caret 1s steps(1) infinite; }
+@keyframes connect-caret { 50% { opacity: 0; } }
+.connect-mahi > div { animation: connect-bob 2.6s ease-in-out infinite; }
+@keyframes connect-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+.connect-hop > div { animation: connect-hop 0.45s cubic-bezier(0.3, 0.7, 0.4, 1) 1; }
+@keyframes connect-hop { 0% { translate: 0 0; } 45% { translate: 0 -16px; } 100% { translate: 0 0; } }
+.connect-shadow { transition: scale 0.3s; }
+@media (prefers-reduced-motion: reduce) { .connect-mahi > div, .connect-hop > div { animation: none; } }
+
 /* 02 — crafts: an icon floating over a flat isometric plinth that glows. */
 .craft-plinth {
   position: absolute; left: 50%; bottom: 22px; width: 112px; height: 112px; margin-left: -56px;
