@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useRef, useState } from 'react'
 import HeroNav from '../hero/HeroNav'
+import ASCIIText from '../ui/ASCIIText/ASCIIText'
 import { SceneLoader } from '../ui/LatticeLoader'
 import PhotoPreview from './PhotoPreview'
 import type { ScreenRect } from '../../scene/about/AboutScene'
@@ -85,9 +86,32 @@ export default function AboutHero() {
             about-me
           </p>
           <p data-a="kicker" className="mt-7 font-mono text-[0.78rem] uppercase tracking-[0.2em] text-primary">01 — Who I am</p>
-          <h1 id="about-title" className="mt-4 font-display text-[clamp(2.7rem,5.4vw,5.4rem)] font-bold leading-[0.98] tracking-[-0.04em] text-cream">
-            Hey, I’m <span className="whitespace-nowrap">Mahi<span className="text-primary">.</span></span>
+          <h1 id="about-title" className="sr-only">
+            Hey, I’m Mahi.
           </h1>
+          {/* "Hey!" in waving ASCII (React Bits ASCIIText, WebGL2): tilts toward the pointer, scrambles
+              on hover, ripples on click. Its box is wider than the word so tilt/waves never clip; the
+              negative margins pull the word's left edge in line with the copy. */}
+          <div aria-hidden className="about-ascii relative">
+            <ASCIIText
+              text="Hey!"
+              asciiFontSize={8}
+              colors={['#ff6188', '#fc9867', '#ffd866']}
+              textScale={1}
+              blocks={0.9}
+              waves={1}
+              waveSpeed={1}
+              chroma={1}
+              tilt={1}
+              hueShift={1}
+              scramble={0.6}
+              clickRipple
+              idle
+              interactive
+              fontFamily="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+              charset={" .'`^\",:;Il!i~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$"}
+            />
+          </div>
           <p data-a="copy" className="mt-6 max-w-[29rem] text-[1.05rem] leading-[1.65] text-cream/70 split:text-[1.12rem]">
             I’m a curious creator who loves to explore, build and learn — turning ideas into <span className="text-primary">real experiences</span> through design, technology and AI.
           </p>
