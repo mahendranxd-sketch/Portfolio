@@ -71,11 +71,14 @@ function ReelCard({
   project,
   copy,
   onOpen,
+  onHover,
   cardRef,
 }: {
   project: ExperimentalProject
   copy: boolean
   onOpen: () => void
+  /** The wall slows only while the pointer is on a card itself, not anywhere on the stage. */
+  onHover: (on: boolean) => void
   cardRef: (el: HTMLButtonElement | null) => void
 }) {
   const video = useRef<HTMLVideoElement>(null)
@@ -88,8 +91,14 @@ function ReelCard({
       aria-hidden={copy || undefined}
       aria-label={copy ? undefined : `Play ${project.title}`}
       onClick={onOpen}
-      onPointerEnter={() => video.current?.pause()}
-      onPointerLeave={() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches && video.current?.play()}
+      onPointerEnter={(e) => {
+        video.current?.pause()
+        if (e.pointerType === 'mouse') onHover(true)
+      }}
+      onPointerLeave={() => {
+        onHover(false)
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) video.current?.play()
+      }}
       onFocus={() => video.current?.pause()}
       onBlur={() => video.current?.play()}
       className="group cursor-view absolute left-0 top-1/2 will-change-transform"
@@ -114,7 +123,7 @@ const GAP = 30
  * Motion & AI: a dark, warped video wall. Cards drift right → left in an endless loop; each is
  * bent by its screen position — flat and far on the left, stretched and pulled toward the
  * viewer near the right edge (`warp`). Drag or fling it; speed eases back to the cruise. Videos
- * autoplay muted; hovering pauses the wall and that video and shows its name; clicking plays it
+ * autoplay muted; hovering a card slows the wall and pauses that video and shows its name; clicking plays it
  * full size with sound. Reduced motion: no cruise, still draggable.
  */
 export default function MotionReel({ collection }: { collection: Collection }) {
@@ -202,8 +211,6 @@ export default function MotionReel({ collection }: { collection: Collection }) {
         onPointerMove={onMove}
         onPointerUp={onUp}
         onPointerCancel={onUp}
-        onPointerEnter={(e) => e.pointerType === 'mouse' && (hover.current = true)}
-        onPointerLeave={() => (hover.current = false)}
       >
         {list.map(({ p, copy }, i) => (
           <ReelCard
@@ -214,6 +221,7 @@ export default function MotionReel({ collection }: { collection: Collection }) {
               cards.current[i] = el
             }}
             onOpen={() => moved.current <= 6 && setOpen(p)}
+            onHover={(on) => (hover.current = on)}
           />
         ))}
       </div>
