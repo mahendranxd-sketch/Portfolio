@@ -2,7 +2,11 @@
  * What the desk printer prints — taken line for line from Mahendran's résumé
  * (public/resume/Mahendran_S_Resume.pdf, supplied by him). Nothing invented.
  */
-export const RESUME_PDF: string | null = '/resume/Mahendran_S_Resume.pdf'
+export const RESUME_PDF = '/resume/Mahendran_S_Resume.pdf'
+/** Page 1 of the PDF rendered to an image (macOS PDFKit, 1240 px wide) — what the printer prints. */
+export const RESUME_PAGE = '/resume/resume-page.webp'
+/** Smaller copy for the paper on the 3D desk printer. */
+export const RESUME_PAGE_SMALL = '/resume/resume-page-600.webp'
 
 export const RESUME = {
   name: 'MAHENDRAN S',

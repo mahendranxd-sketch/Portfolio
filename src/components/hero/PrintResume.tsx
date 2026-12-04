@@ -2,9 +2,25 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { feedPaper, printerStore, resetPaper } from '../../scene/printer/printerStore'
 import { journey } from '../../scene/journey/journeyState'
+import { RESUME_PAGE } from './resume'
 
 const loadReceipt = () => import('./ResumeReceipt')
 const ResumeReceipt = lazy(loadReceipt)
+
+/** The printed page must be decoded before it starts feeding (warmed on hover / focus). */
+let pageReady: Promise<void> | null = null
+const warmPage = () => {
+  if (!pageReady) {
+    const img = new Image()
+    img.src = RESUME_PAGE
+    pageReady = img.decode().catch(() => {})
+  }
+  return pageReady
+}
+const warm = () => {
+  void loadReceipt()
+  void warmPage()
+}
 
 const PrinterIcon = ({ className = '' }: { className?: string }) => (
   <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.4" className={className} aria-hidden>
@@ -45,7 +61,7 @@ export default function PrintResume() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (!reduce) feedPaper(0.9)
     // Let the paper start out of the desk printer, then open the big one.
-    Promise.all([loadReceipt(), new Promise((r) => setTimeout(r, reduce ? 0 : 520))]).then(() => setOpen(true))
+    Promise.all([loadReceipt(), warmPage(), new Promise((r) => setTimeout(r, reduce ? 0 : 520))]).then(() => setOpen(true))
   }, [])
 
   // Cursor gravity
@@ -130,8 +146,8 @@ export default function PrintResume() {
         ref={ref}
         type="button"
         onClick={(e) => start(e.currentTarget)}
-        onPointerEnter={() => void loadReceipt()}
-        onFocus={() => void loadReceipt()}
+        onPointerEnter={warm}
+        onFocus={warm}
         aria-haspopup="dialog"
         aria-label="Print my résumé"
         data-snapped="0"
