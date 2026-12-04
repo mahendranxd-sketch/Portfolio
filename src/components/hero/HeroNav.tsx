@@ -1,11 +1,11 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { ArrowUpRight, CloseIcon, MenuIcon } from './icons'
 
-/** The two work pages, and About Me (the homepage section below the journey). */
+/** The two work pages, and About Me. */
 export const NAV_LINKS = [
   { label: 'Professional Work', href: '/work/professional' },
   { label: 'Independent Work', href: '/work/independent' },
-  { label: 'About Me', href: '/#about' },
+  { label: 'About Me', href: '/about' },
 ] as const
 
 export function AvailabilityBadge({ className = '' }: { className?: string }) {

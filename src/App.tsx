@@ -1,13 +1,13 @@
 import { lazy, Suspense } from 'react'
 import LatticeLoader from './components/ui/LatticeLoader'
 import Hero from './components/hero/Hero'
-import AboutSlot from './components/about/AboutSlot'
 import PathCard from './components/selection/PathCard'
 import { WORK_PATHS } from './components/selection/paths'
 
 // Separate chunks: the homepage never loads either work page, the dreamworld or the sprite tooling.
 const ProfessionalWorkPage = lazy(() => import('./components/professional/ProfessionalWorkPage'))
 const ExperimentalWorkPage = lazy(() => import('./components/experimental/ExperimentalWorkPage'))
+const AboutPage = lazy(() => import('./components/about/AboutPage'))
 const CharacterPreviewPage = lazy(() => import('./components/experimental/characters/CharacterPreviewPage'))
 
 /** Minimal pathname routing (no router dependency yet). */
@@ -36,6 +36,12 @@ export default function App() {
         <ExperimentalWorkPage />
       </Suspense>
     )
+  if (pathname === '/about')
+    return (
+      <Suspense fallback={<PageFallback label="Loading About Me" />}>
+        <AboutPage />
+      </Suspense>
+    )
   if (pathname === '/dev/characters')
     return (
       <Suspense fallback={<PageFallback />}>
@@ -46,7 +52,7 @@ export default function App() {
   return (
     <main>
       <Hero />
-      {/* The pinned hero ends on the two path cards; About Me follows.
+      {/* The pinned hero ends on the two path cards — the end of the homepage.
           Reduced motion has no scroll journey, so (only then) the paths are offered right below. */}
       <section id="work" aria-label="Choose a path" className="hidden bg-night px-5 md:px-[6vw] motion-reduce:block">
         <div id="choose" className="py-20">
@@ -58,7 +64,6 @@ export default function App() {
           </div>
         </div>
       </section>
-      <AboutSlot />
     </main>
   )
 }
