@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type MouseEvent } from 'react'
 import { gsap } from 'gsap'
+import { latticeHTML } from './LatticeLoader'
 
 const KEY = 'path-switch'
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -10,7 +11,7 @@ function curtain(label: string) {
   el.setAttribute('aria-hidden', 'true')
   el.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#050505;display:grid;place-items:center;pointer-events:none'
   el.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;gap:14px">
-    <span style="font:600 12px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:rgb(251 239 218/.55)">Switching path</span>
+    <span style="display:inline-flex;align-items:center;gap:10px;font:600 12px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:rgb(251 239 218/.55)">${latticeHTML}Switching path</span>
     <span data-label style="font:700 clamp(28px,4vw,52px)/1 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.03em;color:#fbefda">${label}<span style="color:#ff692e">.</span></span>
     <span data-bar style="display:block;height:4px;width:72px;background:#ff692e;transform-origin:left"></span>
   </div>`

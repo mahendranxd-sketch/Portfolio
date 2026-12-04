@@ -25,6 +25,7 @@ import EscapeDriver from './journey/EscapeDriver'
 import SelectionStage from './selection/SelectionStage'
 import { CRT, CRT_TOP, KEYBOARD } from './layout'
 import { sceneControls } from './sceneControls'
+import OnFirstFrame from './OnFirstFrame'
 import { journey } from './journey/journeyState'
 
 // Dev-only handle for automated scroll/jitter checks.
@@ -34,7 +35,7 @@ if (import.meta.env.DEV) Object.assign(window, { __mahiverse: { sceneControls, j
  * Hero workstation (Hero Blueprint v1.0 · B. Scene Breakdown & Layers 01–06).
  * Layer 07 (UI) is plain HTML rendered above this canvas.
  */
-export default function HeroScene() {
+export default function HeroScene({ onReady }: { onReady?: () => void } = {}) {
   const reducedMotion = usePrefersReducedMotion()
   const breakpoint = useBreakpoint()
   const wrapper = useRef<HTMLDivElement>(null)
@@ -73,6 +74,7 @@ export default function HeroScene() {
           gl.shadowMap.needsUpdate = true
         }}
       >
+        <OnFirstFrame onReady={onReady} />
         {animate && inView && <AmbientTicker fps={30} />}
         <color attach="background" args={['#2a1a22']} />
         {/* Driver before rig: the camera must read this frame's journey offsets. */}

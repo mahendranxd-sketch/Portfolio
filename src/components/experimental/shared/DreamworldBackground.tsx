@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useBreakpoint } from '../../../hooks/useBreakpoint'
 import { usePrefersReducedMotion } from '../../../hooks/usePrefersReducedMotion'
 import { parallaxInput } from '../environment/ParallaxLayer'
+import { SceneLoader } from '../../ui/LatticeLoader'
 import type { Ground } from './DreamworldScene'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -35,6 +36,7 @@ export default function DreamworldBackground({ anchor, className = '' }: { ancho
   const [inView, setInView] = useState(true)
   const [visible, setVisible] = useState(() => document.visibilityState === 'visible')
   const [ground, setGround] = useState<Ground | null>(null)
+  const [ready, setReady] = useState(false)
   const reduced = usePrefersReducedMotion()
   const mobile = useBreakpoint() === 'mobile'
   const quality = mobile || (navigator.hardwareConcurrency ?? 8) <= 4 ? 'low' : 'full'
@@ -94,9 +96,10 @@ export default function DreamworldBackground({ anchor, className = '' }: { ancho
       <div className="absolute inset-0 bg-[linear-gradient(180deg,#171015_0%,#2a1934_16%,#55396d_36%,#9b6496_54%,#d98f9e_64%,#f0ad8f_70%,#b97ea0_78%,#4a2c52_90%,#171015_100%)]" />
       <SceneBoundary>
         <Suspense fallback={null}>
-          <DreamworldScene settings={{ animate, quality }} ground={ground} active={inView && visible} />
+          <DreamworldScene settings={{ animate, quality }} ground={ground} active={inView && visible} onReady={() => setReady(true)} />
         </Suspense>
       </SceneBoundary>
+      <SceneLoader ready={ready} label="Loading dreamworld" className="inset-x-0 bottom-[22%]" />
       {/* Legibility behind the heading (a top scrim on narrow screens, where copy spans the width). */}
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(23_16_21/.7)_0%,rgb(23_16_21/.45)_32%,rgb(23_16_21/0)_46%)] lg:bg-[radial-gradient(46%_40%_at_22%_34%,rgb(23_16_21/.55)_0%,rgb(23_16_21/0)_100%)]" />
     </div>

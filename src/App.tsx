@@ -1,10 +1,11 @@
 import { lazy, Suspense } from 'react'
+import LatticeLoader from './components/ui/LatticeLoader'
 import Hero from './components/hero/Hero'
 import PathCard from './components/selection/PathCard'
 import { WORK_PATHS } from './components/selection/paths'
-import ProfessionalWorkPage from './components/professional/ProfessionalWorkPage'
 
-// Separate chunks: the homepage never loads the dreamworld or the character sprites' tooling.
+// Separate chunks: the homepage never loads either work page, the dreamworld or the sprite tooling.
+const ProfessionalWorkPage = lazy(() => import('./components/professional/ProfessionalWorkPage'))
 const ExperimentalWorkPage = lazy(() => import('./components/experimental/ExperimentalWorkPage'))
 const CharacterPreviewPage = lazy(() => import('./components/experimental/characters/CharacterPreviewPage'))
 
@@ -14,14 +15,23 @@ function currentPath() {
   return { pathname, path: WORK_PATHS.find((p) => p.href === pathname) }
 }
 
-const PageFallback = () => <div className="min-h-svh bg-[#171015]" />
+const PageFallback = ({ label = 'Loading' }: { label?: string }) => (
+  <div className="grid min-h-svh place-items-center bg-[#171015]">
+    <LatticeLoader label={label} />
+  </div>
+)
 
 export default function App() {
   const { pathname, path } = currentPath()
-  if (path?.id === 'professional') return <ProfessionalWorkPage />
+  if (path?.id === 'professional')
+    return (
+      <Suspense fallback={<PageFallback label="Loading Professional Work" />}>
+        <ProfessionalWorkPage />
+      </Suspense>
+    )
   if (path?.id === 'independent')
     return (
-      <Suspense fallback={<PageFallback />}>
+      <Suspense fallback={<PageFallback label="Loading Independent Work" />}>
         <ExperimentalWorkPage />
       </Suspense>
     )

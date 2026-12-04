@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { Canvas, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import AmbientTicker from '../../../scene/AmbientTicker'
+import OnFirstFrame from '../../../scene/OnFirstFrame'
 import { Arch, BlossomTree, Observatory, Skyline, Tower } from '../environment/DreamBuilding'
 import { DREAM, DreamContext, type DreamSettings } from '../environment/dreamContext'
 import FloatingBridge from '../environment/FloatingBridge'
@@ -142,7 +143,7 @@ function World({ ground, quality }: { ground: Ground | null; quality: DreamSetti
 }
 
 /** The dreamworld canvas. Demand-rendered: ~30 fps only while `animate`, otherwise one frame per change. */
-export default function DreamworldScene({ settings, ground, active }: { settings: DreamSettings; ground: Ground | null; active: boolean }) {
+export default function DreamworldScene({ settings, ground, active, onReady }: { settings: DreamSettings; ground: Ground | null; active: boolean; onReady?: () => void }) {
   return (
     <Canvas
       frameloop={active ? 'demand' : 'never'}
@@ -158,6 +159,7 @@ export default function DreamworldScene({ settings, ground, active }: { settings
       <DreamContext.Provider value={settings}>
         <World ground={ground} quality={settings.quality} />
         {settings.animate && <AmbientTicker fps={30} />}
+        <OnFirstFrame onReady={onReady} />
       </DreamContext.Provider>
     </Canvas>
   )

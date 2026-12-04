@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from 'motion/react'
 import HoverCorners from '../../ui/HoverCorners'
@@ -21,9 +21,10 @@ export function Float({ mx, my, depth, bob, delay, className = '', children }: {
   const y = useTransform(my, (v) => v * depth * 0.6)
   return (
     <motion.div style={reduce ? undefined : { x, y }} className={className}>
-      <motion.div animate={reduce ? undefined : { y: [0, -bob, 0] }} transition={{ duration: 6.5 + delay, repeat: Infinity, ease: 'easeInOut', delay }}>
+      {/* The idle bob is a CSS animation (.float-bob): compositor-only, no per-frame JS. */}
+      <div className="float-bob" style={{ '--bob': `${-bob}px`, animationDuration: `${6.5 + delay}s`, animationDelay: `${delay}s` } as CSSProperties}>
         {children}
-      </motion.div>
+      </div>
     </motion.div>
   )
 }

@@ -255,3 +255,53 @@
 .pro-space :is(h2, h3, h4, .text-cream) { color: #fff; }
 .pro-space :is(.text-cream\/90, .text-cream\/85, .text-cream\/80, .text-cream\/78, .text-cream\/75) { color: rgb(255 255 255 / .7); }
 .pro-space :is(.border-cream\/10, .border-cream\/12, .border-cream\/15) { border-color: rgb(255 255 255 / .12); }
+
+/* Lattice loader: 3×3 cells; the outer ring brightens clockwise (orbit), the core breathes. */
+.lattice { --cell: 5px; display: inline-grid; grid-template-columns: repeat(3, var(--cell)); gap: 3px; }
+.lattice i { width: var(--cell); height: var(--cell); border-radius: 999px; background: currentColor; opacity: 0.22; animation: lattice-orbit 1.2s ease-in-out infinite; }
+.lattice i:nth-child(1) { animation-delay: 0s; }
+.lattice i:nth-child(2) { animation-delay: 0.15s; }
+.lattice i:nth-child(3) { animation-delay: 0.3s; }
+.lattice i:nth-child(6) { animation-delay: 0.45s; }
+.lattice i:nth-child(9) { animation-delay: 0.6s; }
+.lattice i:nth-child(8) { animation-delay: 0.75s; }
+.lattice i:nth-child(7) { animation-delay: 0.9s; }
+.lattice i:nth-child(4) { animation-delay: 1.05s; }
+.lattice i:nth-child(5) { animation: lattice-core 1.2s ease-in-out infinite; }
+@keyframes lattice-orbit { 0%, 100% { opacity: 0.22; } 14% { opacity: 1; } 45% { opacity: 0.35; } }
+@keyframes lattice-core { 0%, 100% { opacity: 0.12; } 50% { opacity: 0.4; } }
+@media (prefers-reduced-motion: reduce) {
+  .lattice i { animation: none; }
+  .lattice i:nth-child(3n + 1) { opacity: 1; }
+}
+
+/* Hero "Explore my work" button (ExploreButton.tsx): state lives in data-on, motion in CSS. */
+.xb { --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+.xb-plate { background: var(--color-primary); translate: 5px 5px; transition: translate 0.35s var(--ease), background-color 0.35s var(--ease); }
+.xb-face { transition: translate 0.3s var(--ease); }
+.xb-fill { width: 560px; height: 560px; left: calc(var(--fx, 50%) - 280px); top: calc(var(--fy, 50%) - 280px); scale: 0; transition: scale 0.6s var(--ease); }
+.xb-glyph > span { transition: translate 0.5s var(--ease); transition-delay: calc(var(--i) * 18ms); }
+.xb-glyph > span:last-child { translate: 0 110%; }
+.xb-arrow-out, .xb-arrow-in { transition: translate 0.45s var(--ease); }
+.xb-arrow-in { translate: -24px 24px; }
+.xb[data-on='1'] .xb-plate { translate: 4px 4px; background: #1b100c; }
+.xb[data-on='1'] .xb-face { translate: 1px 1px; }
+.xb:active .xb-face { translate: 4px 4px; }
+.xb[data-on='1'] .xb-fill { scale: 1; }
+.xb[data-on='1'] .xb-glyph > span:first-child { translate: 0 -110%; }
+.xb[data-on='1'] .xb-glyph > span:last-child { translate: 0 0; }
+.xb[data-on='1'] .xb-arrow-out { translate: 24px -24px; }
+.xb[data-on='1'] .xb-arrow-in { translate: 0 0; transition-delay: 0.12s; }
+@media (prefers-reduced-motion: reduce) {
+  .xb-fill { transition: none; }
+  .xb-glyph > span, .xb-arrow-out, .xb-arrow-in { transition: none; }
+  .xb[data-on='1'] .xb-glyph > span:first-child { translate: 0 0; }
+  .xb[data-on='1'] .xb-glyph > span:last-child { translate: 0 110%; }
+  .xb[data-on='1'] .xb-arrow-out { translate: 0 0; }
+  .xb[data-on='1'] .xb-arrow-in { translate: -24px 24px; }
+}
+
+/* Floating galleries: each piece's idle bob (Float in professional/shared/floating.tsx). */
+@keyframes float-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 var(--bob, -8px); } }
+.float-bob { animation: float-bob 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .float-bob { animation: none; } }

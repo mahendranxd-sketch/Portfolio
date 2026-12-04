@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import { Suspense, useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import LatticeLoader from '../ui/LatticeLoader'
 import HeroNav from '../hero/HeroNav'
 import Stars from '../ui/Stars'
 import PathSwitchCard, { usePathArrival } from '../ui/PathSwitch'
@@ -40,6 +41,22 @@ export default function ProfessionalWorkPage() {
     const onHash = () => setActive(fromHash())
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  // Company sections are separate chunks: once the page is idle, warm the other two so switching is instant.
+  useEffect(() => {
+    const warm = () => {
+      import('./rocketium/RocketiumSection')
+      import('./kissflow/KissflowSection')
+      import('./quickapp/QuickAppSection')
+    }
+    // Safari has no requestIdleCallback; fall back to a short timeout there.
+    if (!('requestIdleCallback' in window)) {
+      const t = setTimeout(warm, 2500)
+      return () => clearTimeout(t)
+    }
+    const id = requestIdleCallback(warm, { timeout: 4000 })
+    return () => cancelIdleCallback(id)
   }, [])
 
   // The selector sticks to the top while the company content scrolls under it.
@@ -127,7 +144,9 @@ export default function ProfessionalWorkPage() {
             <span className="space-ruler absolute inset-y-0 right-6 hidden md:block lg:right-8" />
           </span>
         <div ref={panel} className="px-2.5 pt-1 split:pt-[calc(8*var(--px))] split:px-[calc(35*var(--px))]">
-          <Section key={company.id} company={company} />
+          <Suspense fallback={<div className="grid min-h-[60vh] place-items-center"><LatticeLoader label={`Loading ${company.name}`} /></div>}>
+            <Section key={company.id} company={company} />
+          </Suspense>
         </div>
 
         <footer className="mt-10 pb-2 flex flex-wrap items-center justify-between gap-4 px-4 font-mono text-[0.85rem] text-cream/70 split:px-[calc(53*var(--px))]">
