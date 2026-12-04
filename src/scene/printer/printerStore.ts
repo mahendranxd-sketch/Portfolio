@@ -13,6 +13,9 @@ export const printerStore = {
   fallback: null as HTMLElement | null,
   /** Whether the button may be shown (false once the scroll journey moves the camera). */
   visible: true,
+  /** Cursor gravity 0 → 1 (1 = snapped onto the printer) and which side it's on (-1 … 1). */
+  attract: 0,
+  lean: 0,
   tween: null as gsap.core.Tween | null,
 }
 

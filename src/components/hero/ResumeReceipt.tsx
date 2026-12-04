@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import gsap from 'gsap'
 import { RESUME, RESUME_PDF } from './resume'
 
-const PRINT_SECONDS = 3.2
+const PRINT_SECONDS = 4.2
 
 /** Deterministic barcode bars from a string. */
 function bars(seed: string) {
@@ -18,6 +18,7 @@ function bars(seed: string) {
 const BARS = bars('MAHENDRAN-S-RESUME')
 
 const Dash = () => <div className="my-3 border-t border-dashed border-[#2a2224]/35" aria-hidden />
+const Head = ({ children }: { children: string }) => <p className="mb-1 text-[0.66rem] font-bold tracking-[0.2em] text-[#1a1416]">{children}</p>
 const Row = ({ left, right, strong = false }: { left: string; right: string; strong?: boolean }) => (
   <div className={`flex items-baseline gap-2 ${strong ? 'font-bold text-[#1a1416]' : ''}`}>
     <span className="shrink-0">{left}</span>
@@ -52,7 +53,7 @@ export default function ResumeReceipt({ from, onClose }: { from: () => DOMRect |
     p.style.zoom = '1'
     const natural = p.getBoundingClientRect().height
     const avail = window.innerHeight - body.current!.offsetHeight - controls.current!.offsetHeight - 56
-    const scale = Math.max(0.66, Math.min(1, avail / natural))
+    const scale = Math.max(0.8, Math.min(1, avail / natural))
     p.style.zoom = String(scale)
     const h = natural * scale
     feed.current.h = h
@@ -103,6 +104,12 @@ export default function ResumeReceipt({ from, onClose }: { from: () => DOMRect |
       onComplete: () => {
         f.p = 1
         settle()
+        // Long receipt: it's now scrollable — hold on the end that just printed, then glide to the top.
+        const w = win.current!
+        if (w.style.overflowY === 'auto') {
+          w.scrollTop = w.scrollHeight
+          gsap.to(w, { scrollTop: 0, duration: 1.1, ease: 'power2.inOut', delay: 0.4 })
+        }
         setState('done')
       },
     })
@@ -192,23 +199,40 @@ export default function ResumeReceipt({ from, onClose }: { from: () => DOMRect |
             <h2 id="resume-title" className="mt-2 text-center text-[1.35rem] font-bold tracking-[0.06em] text-[#1a1416]">
               {RESUME.name}
             </h2>
-            <p className="text-center text-[0.72rem]">{RESUME.role}</p>
+            <p className="text-center text-[0.72rem]">
+              {RESUME.role} · {RESUME.location}
+            </p>
             <Dash />
             <Row left="Résumé #0001" right={today} />
             <Dash />
-            <p className="mb-1 text-[0.66rem] font-bold tracking-[0.2em] text-[#1a1416]">EXPERIENCE</p>
+            <Head>EXPERIENCE</Head>
             {RESUME.experience.map((e) => (
-              <Row key={e.company} left={e.company} right={e.role} />
+              <div key={e.company} className="mb-1.5">
+                <Row left={e.company} right={e.dates} strong />
+                <p className="text-[0.7rem] text-[#3a3033]/80">{e.role}</p>
+              </div>
             ))}
             <Dash />
-            <p className="mb-1 text-[0.66rem] font-bold tracking-[0.2em] text-[#1a1416]">CRAFTS</p>
-            {RESUME.crafts.map((c) => (
+            <Head>HIGHLIGHTS</Head>
+            {RESUME.highlights.map((n) => (
+              <Row key={n.label} left={n.label} right={n.value} />
+            ))}
+            <Dash />
+            <Head>SKILLS</Head>
+            {RESUME.skills.map((c) => (
               <Row key={c} left={`1 x ${c}`} right="✓" />
             ))}
+            <p className="mt-1.5 text-[0.68rem] leading-[1.5] text-[#3a3033]/80">{RESUME.tools}</p>
             <Dash />
-            <p className="mb-1 text-[0.66rem] font-bold tracking-[0.2em] text-[#1a1416]">AT ROCKETIUM</p>
-            {RESUME.numbers.map((n) => (
-              <Row key={n.label} left={n.label} right={n.value} />
+            <Head>EDUCATION</Head>
+            <Row left={RESUME.education.degree} right={RESUME.education.dates} />
+            <p className="text-[0.7rem] text-[#3a3033]/80">{RESUME.education.school}</p>
+            <Dash />
+            <Head>CERTIFICATIONS</Head>
+            {RESUME.certifications.map((c) => (
+              <p key={c} className="text-[0.7rem]">
+                + {c}
+              </p>
             ))}
             <Dash />
             <Row left="TOTAL" right="1 curious creator" strong />
@@ -221,11 +245,14 @@ export default function ResumeReceipt({ from, onClose }: { from: () => DOMRect |
             <p className="mt-1 text-center text-[0.62rem] tracking-[0.32em]" aria-hidden>
               0001 2026 MAHI
             </p>
+            <a href={`mailto:${RESUME.email}`} className="mt-3 block text-center text-[0.72rem] text-[#1a1416] underline decoration-[#ff692e] decoration-2 underline-offset-[3px] hover:text-[#ff692e]">
+              {RESUME.email}
+            </a>
             <a
               href={RESUME.linkedin.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 block text-center text-[0.72rem] text-[#1a1416] underline decoration-[#ff692e] decoration-2 underline-offset-[3px] hover:text-[#ff692e]"
+              className="mt-1.5 block text-center text-[0.72rem] text-[#1a1416] underline decoration-[#ff692e] decoration-2 underline-offset-[3px] hover:text-[#ff692e]"
             >
               {RESUME.linkedin.label}
               <span className="sr-only"> (opens in a new tab)</span>
@@ -263,7 +290,7 @@ export default function ResumeReceipt({ from, onClose }: { from: () => DOMRect |
           {RESUME_PDF && (
             <a
               href={RESUME_PDF}
-              download
+              download="Mahendran_S_Resume.pdf"
               className="rounded-full border border-primary/70 bg-primary px-4 py-1.5 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-ink transition-colors hover:bg-cream"
             >
               Download PDF

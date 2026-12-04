@@ -397,3 +397,27 @@
 @keyframes receipt-buzz { 0%, 100% { translate: 0 0; } 25% { translate: 0.6px 0; } 75% { translate: -0.6px 0.4px; } }
 .receipt-buzz { animation: receipt-buzz 0.09s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .receipt-led, .receipt-buzz { animation: none; } }
+
+/* Homepage desk printer: gravity frame (site viewfinder corners) + label. */
+.magnet-frame .frame-corner { opacity: 1; translate: 0 0; }
+.print-label {
+  display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap;
+  padding: 0.38rem 0.45rem 0.38rem 0.7rem; border-radius: 0.6rem;
+  border: 1px solid rgb(251 239 218 / 0.22); background: rgb(24 15 19 / 0.8); backdrop-filter: blur(6px);
+  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.64rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(251 239 218 / 0.9);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
+  transition: border-color 0.25s, background-color 0.25s, color 0.25s, translate 0.3s cubic-bezier(.2,.8,.2,1), box-shadow 0.25s;
+}
+.print-label-led { width: 6px; height: 6px; border-radius: 999px; background: #e0382a; box-shadow: 0 0 6px #e0382a; }
+.print-label-text { display: grid; overflow: hidden; }
+.print-label-text > span { grid-area: 1 / 1; transition: translate 0.35s cubic-bezier(.2,.8,.2,1), opacity 0.25s; }
+.print-label-armed { translate: 0 110%; opacity: 0; color: #fff; }
+.print-label-key { padding: 0.12rem 0.32rem; border-radius: 0.3rem; border: 1px solid rgb(251 239 218 / 0.3); border-bottom-width: 2px; font: inherit; font-size: 0.56rem; letter-spacing: 0.1em; color: rgb(251 239 218 / 0.75); }
+@keyframes print-label-hint { 0%, 100% { translate: -50% 0; } 50% { translate: -50% -3px; } }
+.print-label-hint { animation: print-label-hint 2.4s ease-in-out infinite; }
+:is([data-snapped='1'], :focus-visible) > .print-label { animation: none; translate: -50% -4px; border-color: rgb(255 105 46 / 0.8); background: rgb(255 105 46 / 0.92); color: #1a1014; box-shadow: 0 10px 26px rgb(255 105 46 / 0.35); }
+:is([data-snapped='1'], :focus-visible) > .print-label .print-label-idle { translate: 0 -110%; opacity: 0; }
+:is([data-snapped='1'], :focus-visible) > .print-label .print-label-armed { translate: 0 0; opacity: 1; color: #1a1014; }
+:is([data-snapped='1'], :focus-visible) > .print-label .print-label-led { background: #1a1014; box-shadow: none; animation: receipt-led 0.6s steps(1) infinite; }
+:is([data-snapped='1'], :focus-visible) > .print-label .print-label-key { border-color: rgb(26 16 20 / 0.45); color: #1a1014; }
+@media (prefers-reduced-motion: reduce) { .print-label-hint { animation: none; } .print-label, .print-label-text > span { transition: none; } }
