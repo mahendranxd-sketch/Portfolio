@@ -31,7 +31,7 @@ const TONE = {
     chip: 'border-primary text-primary',
     meta: 'text-cream/55',
     body: 'text-cream/75',
-    labels: 'text-primary',
+    labels: 'border-primary/45 bg-primary/15 text-primary',
     rule: 'border-cream/12',
     action: 'text-cream group-hover:text-primary',
     corners: 'text-cream/25 group-hover:text-primary',
@@ -42,12 +42,23 @@ const TONE = {
     chip: 'border-accent text-accent',
     meta: 'text-ink/55',
     body: 'text-ink/75',
-    labels: 'text-[#c8501c]',
+    labels: 'border-[#c8501c]/40 bg-[#c8501c]/10 text-[#c8501c]',
     rule: 'border-ink/12',
     action: 'text-ink group-hover:text-[#c8501c]',
     corners: 'text-ink/30 group-hover:text-primary',
   },
 }
+
+/** The path's tags as highlighted chips (tinted fill + hairline in the card's accent). */
+const Labels = ({ labels, chip, className = '' }: { labels: readonly string[]; chip: string; className?: string }) => (
+  <ul className={`flex min-w-0 flex-wrap gap-1.5 ${className}`} aria-label="Includes">
+    {labels.map((l) => (
+      <li key={l} className={`whitespace-nowrap rounded-[3px] border px-2 py-[0.2em] font-mono leading-[1.35] ${chip}`}>
+        {l}
+      </li>
+    ))}
+  </ul>
+)
 
 interface Props {
   path: WorkPath
@@ -78,8 +89,8 @@ export default function PathCard({ path, index, size = 'stage', className = '' }
           </p>
           <h3 className="font-display text-[1.2rem] font-semibold leading-[1.1] tracking-[-0.02em]">{path.title}</h3>
           <p className={`text-[0.8rem] leading-[1.38] ${t.body}`}>{path.description}</p>
-          <p className={`mt-auto flex items-end justify-between gap-2 pt-1 font-mono text-[0.66rem] leading-[1.45] ${t.labels}`}>
-            <span className="min-w-0">{path.labels.join(' · ')}</span>
+          <p className="mt-auto flex items-end justify-between gap-2 pt-1.5">
+            <Labels labels={path.labels} chip={`text-[0.6rem] ${t.labels}`} />
             <PixelArrow className={`shrink-0 transition-transform duration-200 group-hover:translate-x-[3px] ${t.action}`} />
           </p>
         </div>
@@ -102,7 +113,7 @@ export default function PathCard({ path, index, size = 'stage', className = '' }
 
       <h3 className="mt-5 font-display text-[2.2rem] font-semibold leading-[1.05] tracking-[-0.025em]">{path.title}</h3>
       <p className={`mt-3 text-[1rem] leading-[1.5] ${t.body}`}>{path.description}</p>
-      <p className={`mt-auto pt-3 font-mono text-[0.78rem] ${t.labels}`}>{path.labels.join('  ·  ')}</p>
+      <Labels labels={path.labels} className="mt-auto pt-3" chip={`text-[0.8rem] font-semibold ${t.labels}`} />
 
       <div className={`mt-3.5 flex items-center justify-between border-t-2 pt-3.5 font-mono text-[0.8rem] font-semibold uppercase tracking-[0.12em] transition-colors duration-200 ${t.rule} ${t.action}`}>
         {action}

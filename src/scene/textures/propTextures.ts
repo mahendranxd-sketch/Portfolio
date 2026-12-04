@@ -57,7 +57,14 @@ export function createChalkboardTexture(lines: [string, string, string] = ['Now'
       ctx.fillRect(rand() * w, rand() * h, 3, 3)
     }
     ctx.fillStyle = '#f2e6d0'
-    ctx.font = `500 40px ${MONO}`
+    // 40px unless the words (and the arrow after the last one) would run off the board's edge.
+    let size = 40
+    const fits = () => {
+      ctx.font = `500 ${size}px ${MONO}`
+      const widest = Math.max(ctx.measureText(lines[0]).width, ctx.measureText(lines[1]).width, ctx.measureText(lines[2]).width + 16 + 40)
+      return 40 + widest <= w - 18
+    }
+    while (!fits() && size > 26) size -= 1
     ctx.fillText(lines[0], 40, 88)
     ctx.fillText(lines[1], 40, 142)
     ctx.fillText(lines[2], 40, 196)

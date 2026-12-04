@@ -1,5 +1,6 @@
 import { AvailabilityBadge } from './HeroNav'
-import { ArrowUpRight, ChevronRight, MouseIcon } from './icons'
+import ExploreButton from './ExploreButton'
+import { ChevronRight, MouseIcon } from './icons'
 
 export default function HeroContent() {
   return (
@@ -22,13 +23,7 @@ export default function HeroContent() {
         </span>
       </h1>
 
-      <a
-        href="#work"
-        className="group mt-5 inline-flex items-center gap-3 rounded-[0.9rem] bg-cream px-6 py-3 font-display text-[1.05rem] font-semibold text-ink shadow-[5px_5px_0_0_var(--color-primary)] transition-[transform,box-shadow] duration-200 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0_0_var(--color-primary)] md:mt-8 md:px-7 md:py-[1.05rem] md:text-[1.25rem] xl:mt-[5vh]"
-      >
-        Explore my work
-        <ArrowUpRight className="text-primary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" width={22} height={22} strokeWidth={2} aria-hidden />
-      </a>
+      <ExploreButton href="#work" className="mt-5 md:mt-8 xl:mt-[5vh]" />
     </div>
   )
 }
