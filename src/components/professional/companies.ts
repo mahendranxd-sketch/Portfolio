@@ -125,7 +125,6 @@ export const COMPANIES: Company[] = [
         { id: 'blog-covers', label: 'Blog Covers', kind: 'image', projects: [] },
         { id: 'paid-ads', label: 'Paid Ads', kind: 'ad', projects: [] },
         { id: 'linkedin-posts', label: 'LinkedIn Posts', kind: 'post', projects: [] },
-        { id: 'in-house-assets', label: 'In-house Assets', kind: 'brochure', projects: [] },
       ],
     },
   },

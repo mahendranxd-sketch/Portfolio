@@ -1,0 +1,7 @@
+import type { KfDoc } from '../kissflow/kissflowContent'
+
+/** Rocketium LinkedIn carousel posts — from ~/Downloads/Linkedin post RKTM, titles from slide 1. */
+export const ROCKETIUM_LINKEDIN: KfDoc[] = [
+  { id: 'cannes-what-happens', title: 'What Happens After the Campaign Wins?', kind: 'LinkedIn carousel', pages: [{ src: '/work/professional/rocketium/linkedin/cannes-1/page-01.webp', w: 1080, h: 1080 }, { src: '/work/professional/rocketium/linkedin/cannes-1/page-02.webp', w: 1080, h: 1080 }, { src: '/work/professional/rocketium/linkedin/cannes-1/page-03.webp', w: 1080, h: 1080 }, { src: '/work/professional/rocketium/linkedin/cannes-1/page-04.webp', w: 1080, h: 1080 }, { src: '/work/professional/rocketium/linkedin/cannes-1/page-05.webp', w: 1080, h: 1080 }] },
+  { id: 'cannes-rocketium-meets', title: 'Rocketium Meets Cannes', kind: 'LinkedIn carousel', pages: [{ src: '/work/professional/rocketium/linkedin/cannes-2/page-01.webp', w: 1080, h: 1080 }, { src: '/work/professional/rocketium/linkedin/cannes-2/page-02.webp', w: 1080, h: 1080 }, { src: '/work/professional/rocketium/linkedin/cannes-2/page-03.webp', w: 1080, h: 1080 }, { src: '/work/professional/rocketium/linkedin/cannes-2/page-04.webp', w: 1080, h: 1080 }, { src: '/work/professional/rocketium/linkedin/cannes-2/page-05.webp', w: 1080, h: 1080 }, { src: '/work/professional/rocketium/linkedin/cannes-2/page-06.webp', w: 1080, h: 1080 }, { src: '/work/professional/rocketium/linkedin/cannes-2/page-07.webp', w: 1080, h: 1080 }] },
+]

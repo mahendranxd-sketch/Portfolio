@@ -36,7 +36,7 @@ function useInView<T extends HTMLElement>(threshold = 0.35) {
 
 /** A document card: on hover the first pages scroll up through the frame like reading it; click
  *  opens every page in the reader. */
-function DocCard({ doc }: { doc: KfDoc }) {
+function DocCard({ doc, square = false }: { doc: KfDoc; square?: boolean }) {
   const [open, setOpen] = useState(false)
   const frame = useRef<HTMLSpanElement>(null)
   const strip = useRef<HTMLSpanElement>(null)
@@ -65,7 +65,7 @@ function DocCard({ doc }: { doc: KfDoc }) {
       >
         <span
           ref={frame}
-          className="relative block aspect-[4/5] overflow-hidden rounded-[6px] border border-cream/12 bg-white transition-[border-color,translate] duration-300 group-hover:-translate-y-[2px] group-hover:border-cream/30 motion-reduce:group-hover:translate-y-0"
+          className={`relative block ${square ? 'aspect-square' : 'aspect-[4/5]'} overflow-hidden rounded-[6px] border border-cream/12 bg-white transition-[border-color,translate] duration-300 group-hover:-translate-y-[2px] group-hover:border-cream/30 motion-reduce:group-hover:translate-y-0`}
         >
           <span ref={strip} className="absolute inset-x-0 top-0 block transition-transform ease-in-out will-change-transform">
             {preview.map((p) => (
@@ -87,11 +87,12 @@ function DocCard({ doc }: { doc: KfDoc }) {
   )
 }
 
-function DocGrid({ docs }: { docs: KfDoc[] }) {
+/** Document cards in a grid; shared with Rocketium's LinkedIn carousels (`square`). */
+export function DocGrid({ docs, square = false }: { docs: KfDoc[]; square?: boolean }) {
   return (
     <div className={`mt-7 grid gap-x-6 gap-y-9 split:mt-[calc(32*var(--px))] ${docs.length >= 3 ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2 lg:max-w-[52rem]'} ${docs.length === 1 ? 'max-w-[26rem]' : ''}`}>
       {docs.map((d) => (
-        <DocCard key={d.id} doc={d} />
+        <DocCard key={d.id} doc={d} square={square} />
       ))}
     </div>
   )
