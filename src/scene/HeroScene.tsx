@@ -18,7 +18,8 @@ import CRTMonitor from './props/CRTMonitor'
 import Keyboard from './props/Keyboard'
 import Books, { BOOK_STACK_HEIGHT } from './props/Books'
 import Robot from './props/Robot'
-import { GameConsole, Mouse, Mug } from './props/DeskAccessories'
+import { Mouse, Mug } from './props/DeskAccessories'
+import ReceiptPrinter from './printer/ReceiptPrinter'
 import SleepingCat from './characters/SleepingCat'
 import MahiCharacter from './characters/MahiCharacter'
 import EscapeDriver from './journey/EscapeDriver'
@@ -97,7 +98,8 @@ export default function HeroScene({ onReady }: { onReady?: () => void } = {}) {
         <Keyboard position={KEYBOARD.position} rotation={[0, KEYBOARD.yaw, 0]} scale={KEYBOARD.scale} />
         <Mouse position={[8.2, 0, 3.4]} rotation={[0, 0.2, 0]} scale={1.1} />
         <Mug position={[10.2, 0, 2.0]} rotation={[0, Math.PI - 0.4, 0]} scale={1.02} />
-        <GameConsole position={[-3.6, 0, 2.8]} rotation={[0, 0.14, 0]} />
+        {/* The résumé printer (HTML button + dialog: components/hero/PrintResume) */}
+        <ReceiptPrinter position={[-3.5, 0, 2.6]} rotation={[0, 0.22, 0]} scale={1.2} />
 
         {/* Layer 05 */}
         <CRTMonitor position={CRT.position} rotation={[0, CRT.yaw, 0]} scale={CRT.scale} animate={animate} />

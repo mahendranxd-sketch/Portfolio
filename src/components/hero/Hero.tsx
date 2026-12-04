@@ -4,6 +4,7 @@ import { useEscapeScroll } from '../../hooks/useEscapeScroll'
 import HeroNav from './HeroNav'
 import HeroContent, { ScrollCue } from './HeroContent'
 import MusicToggle from './MusicToggle'
+import PrintResume from './PrintResume'
 import AnchoredPathCards from '../selection/AnchoredPathCards'
 import StackedPathCards from '../selection/StackedPathCards'
 
@@ -34,6 +35,8 @@ export default function Hero() {
         </Suspense>
         {/* Until the workstation's first frame: the lattice loader, centred in the scene (right of the copy on split layouts). */}
         <SceneLoader ready={ready} label="Loading workstation" className="inset-0 split:left-[48%]" />
+        {/* Kept over the desk printer by the scene (hidden until the scene is ready / once the journey starts). */}
+        {ready && <PrintResume />}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-night to-transparent split:hidden" aria-hidden />
       </div>
 
