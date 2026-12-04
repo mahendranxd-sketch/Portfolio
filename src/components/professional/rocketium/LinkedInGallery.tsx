@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react'
 import { AnimatePresence, useMotionValue, useSpring } from 'motion/react'
 import Stars from '../../ui/Stars'
-import { CarouselCard, CarouselViewer, Float, Overlay, type Slide } from './RocketiumAds'
+import { CarouselCard, CarouselViewer, Float, Overlay, type Slide } from '../shared/floating'
 import { ROCKETIUM_LINKEDIN } from './linkedinPosts'
 
 const POSTS = ROCKETIUM_LINKEDIN.map((d) => ({
