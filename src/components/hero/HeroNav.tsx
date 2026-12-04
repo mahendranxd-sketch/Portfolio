@@ -52,8 +52,8 @@ export default function HeroNav({ active, page }: NavProps = {}) {
   }, [open])
 
   return (
-    <header className="relative z-20 flex items-center justify-between px-5 pt-5 md:px-[5.5vw] md:pt-[2.3rem]">
-      <a href={page ? page.home : '#top'} className="whitespace-nowrap rounded-sm font-mono text-[1.15rem] font-bold tracking-[0.02em] text-cream md:text-[1.6rem]" aria-label="MAHIVERSEE — home">
+    <header className="relative z-20 flex items-center justify-between gap-3 px-5 pt-5 md:px-[5.5vw] md:pt-[2.3rem]">
+      <a href={page ? page.home : '#top'} className="whitespace-nowrap rounded-sm font-mono text-[1rem] font-bold tracking-[0.02em] text-cream min-[360px]:text-[1.15rem] md:text-[1.6rem]" aria-label="MAHIVERSEE — home">
         MAHIVERSEE
         <span className="ml-[2px] inline-block h-[0.14em] w-[0.7em] translate-y-[0.1em] bg-primary align-baseline" aria-hidden />
       </a>
@@ -80,7 +80,7 @@ export default function HeroNav({ active, page }: NavProps = {}) {
           href="https://www.linkedin.com/in/mahendranuxd/"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-cream px-4 py-2.5 text-[0.95rem] font-medium text-ink shadow-[0_6px_24px_-8px_rgb(0_0_0/.6)] transition-transform hover:-translate-y-0.5 md:px-5 md:py-[0.65rem] md:text-[1.05rem]"
+          className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-cream px-3 py-2.5 text-[0.95rem] min-[360px]:px-4 font-medium text-ink shadow-[0_6px_24px_-8px_rgb(0_0_0/.6)] transition-transform hover:-translate-y-0.5 md:px-5 md:py-[0.65rem] md:text-[1.05rem]"
         >
           Let’s talk <ArrowUpRight width={17} height={17} />
           <span className="sr-only"> on LinkedIn (opens in a new tab)</span>

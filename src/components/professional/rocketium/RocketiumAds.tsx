@@ -4,6 +4,7 @@ import HoverCorners from '../../ui/HoverCorners'
 import Stars from '../../ui/Stars'
 import { CarouselCard, CarouselViewer, Caption, EASE, Float, Overlay, SPRING } from '../shared/floating'
 import { CA_SLIDES, NIVEA_LEADERBOARDS, NIVEA_RATIO, PR_COUNT, PR_HERO, PR_ROWS, Q4_AD, type AdSize } from './paidAds'
+import PointerHint from '../../ui/PointerHint'
 
 type Open = null | 'ca' | 'q4' | 'nivea' | 'pr'
 
@@ -292,7 +293,9 @@ export default function RocketiumAds() {
           <NiveaCard hidden={open === 'nivea'} onOpen={() => setOpen('nivea')} />
         </Float>
       </div>
-      <p className="absolute bottom-3 left-5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-white/40">4 campaigns · hover to preview · click to open</p>
+      <p className="absolute bottom-3 left-5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-white/40">
+        <PointerHint text="4 campaigns · hover to preview · click to open" />
+      </p>
 
       <AnimatePresence>
         {open === 'ca' && (

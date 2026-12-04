@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from 'motion/react'
 import HoverCorners from '../../ui/HoverCorners'
 import Stars from '../../ui/Stars'
+import PointerHint from '../../ui/PointerHint'
 
 /**
  * The floating gallery kit (Rocketium paid ads & LinkedIn, Kissflow documents): a starry stage whose
@@ -34,7 +35,11 @@ export function Caption({ title, kicker, hint }: { title: string; kicker: string
     <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
       <p className="font-display text-[1.02rem] font-bold leading-tight text-white">{title}</p>
       <p className="font-mono text-[0.6rem] uppercase tracking-[0.13em] text-primary">{kicker}</p>
-      {hint && <p className="w-full font-mono text-[0.58rem] uppercase tracking-[0.12em] text-white/35">{hint}</p>}
+      {hint && (
+        <p className="w-full font-mono text-[0.58rem] uppercase tracking-[0.12em] text-white/35">
+          <PointerHint text={hint} />
+        </p>
+      )}
     </div>
   )
 }
@@ -343,7 +348,9 @@ export function FloatingStage({ hint, children }: { hint: string; children: (mx:
     >
       <Stars count={50} />
       <div className="relative grid grid-cols-1 gap-x-14 gap-y-14 px-6 pb-20 pt-10 sm:grid-cols-2 lg:grid-cols-12 lg:px-14 lg:pt-14">{children(sx, sy)}</div>
-      <p className="absolute bottom-3 left-5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-white/40">{hint}</p>
+      <p className="absolute bottom-3 left-5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-white/40">
+        <PointerHint text={hint} />
+      </p>
     </div>
   )
 }

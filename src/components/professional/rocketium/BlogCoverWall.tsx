@@ -5,6 +5,7 @@ import CaseStudyReader from '../../experimental/shared/CaseStudyReader'
 import HoverCorners from '../../ui/HoverCorners'
 import Stars from '../../ui/Stars'
 import { ROCKETIUM_BLOG_COVERS, type BlogCover } from './blogCovers'
+import PointerHint from '../../ui/PointerHint'
 
 gsap.registerPlugin(Observer)
 
@@ -159,7 +160,7 @@ export default function BlogCoverWall() {
         />
       ))}
       <p className="absolute bottom-3 left-5 z-20 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-white/40">
-        {ROCKETIUM_BLOG_COVERS.length} blog covers · drag a row · hover to slow · click to open
+        <PointerHint text={`${ROCKETIUM_BLOG_COVERS.length} blog covers · drag a row · hover to slow · click to open`} />
       </p>
       {open && (
         <CaseStudyReader

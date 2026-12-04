@@ -167,7 +167,7 @@ export default function FeaturedCarousel({ projects, className = '' }: { project
           href={active.href}
           onClick={onInPageLink}
           {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-          className="flex items-center gap-2 rounded-[3px] font-display text-[0.95rem] font-semibold after:absolute after:inset-0 after:rounded-[10px] after:content-['']"
+          className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-[3px] font-display text-[0.95rem] font-semibold after:absolute after:inset-0 after:rounded-[10px] after:content-['']"
         >
           View project
           <span className="text-primary transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden>
@@ -178,10 +178,12 @@ export default function FeaturedCarousel({ projects, className = '' }: { project
 
         {n > 1 && (
           <div className="relative z-10 flex items-center gap-1.5">
-            <button type="button" onClick={prev} aria-label="Previous project" className="grid size-8 place-items-center rounded-[4px] border border-ink/25 text-ink btn-sweep hover:border-ink hover:text-cream [--sweep:#2a1b22]">
+            <button type="button" onClick={prev} aria-label="Previous project" className="grid size-7 place-items-center rounded-[4px] min-[400px]:size-8 border border-ink/25 text-ink btn-sweep hover:border-ink hover:text-cream [--sweep:#2a1b22]">
               <Chevron flip />
             </button>
-            <div className="flex items-center gap-1 px-1">
+            {/* Dots (24px tall hit area). Narrow phones keep only the active one — its progress bar drives
+                autoplay, so it must stay rendered; prev / next and the "01 / 05" counter cover the rest. */}
+            <div className="flex items-center px-0.5">
               {items.map((p, i) => (
                 <button
                   key={p.id}
@@ -189,20 +191,24 @@ export default function FeaturedCarousel({ projects, className = '' }: { project
                   onClick={() => go(i, i > index ? 1 : -1)}
                   aria-label={`Show project ${i + 1}: ${p.title}`}
                   aria-current={i === index || undefined}
-                  className={`relative h-2 overflow-hidden rounded-full transition-[width] duration-300 motion-reduce:transition-none ${i === index ? 'w-7 bg-ink/15' : 'w-2 bg-ink/25 hover:bg-ink/45'}`}
+                  className={`group/dot h-6 place-items-center px-[2px] ${i === index ? 'grid' : 'hidden min-[400px]:grid'}`}
                 >
-                  {i === index && (
-                    <span
-                      key={`${index}-${autoplay}`}
-                      className="absolute inset-0 origin-left bg-primary"
-                      style={autoplay ? { animation: `carousel-progress ${SLIDE_MS}ms linear forwards`, animationPlayState: running ? 'running' : 'paused' } : undefined}
-                      onAnimationEnd={next}
-                    />
-                  )}
+                  <span
+                    className={`relative block h-2 overflow-hidden rounded-full transition-[width] duration-300 motion-reduce:transition-none ${i === index ? 'w-7 bg-ink/15' : 'w-2 bg-ink/25 group-hover/dot:bg-ink/45'}`}
+                  >
+                    {i === index && (
+                      <span
+                        key={`${index}-${autoplay}`}
+                        className="absolute inset-0 origin-left bg-primary"
+                        style={autoplay ? { animation: `carousel-progress ${SLIDE_MS}ms linear forwards`, animationPlayState: running ? 'running' : 'paused' } : undefined}
+                        onAnimationEnd={next}
+                      />
+                    )}
+                  </span>
                 </button>
               ))}
             </div>
-            <button type="button" onClick={next} aria-label="Next project" className="grid size-8 place-items-center rounded-[4px] border border-ink/25 text-ink btn-sweep hover:border-ink hover:text-cream [--sweep:#2a1b22]">
+            <button type="button" onClick={next} aria-label="Next project" className="grid size-7 place-items-center rounded-[4px] min-[400px]:size-8 border border-ink/25 text-ink btn-sweep hover:border-ink hover:text-cream [--sweep:#2a1b22]">
               <Chevron />
             </button>
             {autoplay && (
@@ -210,7 +216,7 @@ export default function FeaturedCarousel({ projects, className = '' }: { project
                 type="button"
                 onClick={() => setUserPaused((p) => !p)}
                 aria-label={userPaused ? 'Play featured projects' : 'Pause featured projects'}
-                className="ml-0.5 grid size-8 place-items-center rounded-[4px] border border-ink/25 font-mono text-[0.7rem] font-bold text-ink btn-sweep hover:border-ink hover:text-cream [--sweep:#2a1b22]"
+                className="ml-0.5 grid size-7 place-items-center min-[400px]:size-8 rounded-[4px] border border-ink/25 font-mono text-[0.7rem] font-bold text-ink btn-sweep hover:border-ink hover:text-cream [--sweep:#2a1b22]"
               >
                 {userPaused ? '▶' : '❚❚'}
               </button>

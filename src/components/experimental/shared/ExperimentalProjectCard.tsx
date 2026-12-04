@@ -42,7 +42,7 @@ export default function ExperimentalProjectCard({ project, category, index }: { 
   const live = project.livePreview
   const compact = project.size === 'compact' || project.size === 'half'
   const textLink =
-    'bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 font-mono text-[0.72rem] uppercase tracking-[0.1em] text-cream/65 transition-[background-size,color] duration-300 hover:bg-[length:100%_1px] hover:text-cream motion-reduce:transition-none'
+    'hit-area bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 font-mono text-[0.72rem] uppercase tracking-[0.1em] text-cream/65 transition-[background-size,color] duration-300 hover:bg-[length:100%_1px] hover:text-cream motion-reduce:transition-none'
 
   const cover = project.cover ? (
     isVideo(project.cover) ? (

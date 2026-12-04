@@ -88,14 +88,14 @@ export default function PathSwitchCard({ href, kicker, title, label, preview, cl
           <span key={c} className={`tab-corner tab-corner-${c}`} />
         ))}
       </span>
-      <span className="relative h-12 w-[4.6rem] shrink-0 overflow-hidden rounded-[3px] border border-white/15 bg-black">
+      <span className="relative h-11 w-[3.8rem] shrink-0 sm:h-12 sm:w-[4.6rem] overflow-hidden rounded-[3px] border border-white/15 bg-black">
         <img src={preview} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.08] motion-reduce:transition-none" />
       </span>
       <span className="min-w-0">
-        <span className="block font-mono text-[0.6rem] uppercase tracking-[0.16em] text-primary">{kicker}</span>
-        <span className="mt-1 flex items-center gap-1.5 whitespace-nowrap font-display text-[0.98rem] font-bold leading-tight text-cream">
+        <span className="block font-mono text-[0.66rem] uppercase tracking-[0.16em] text-primary">{kicker}</span>
+        <span className="mt-1 block font-display text-[0.98rem] font-bold leading-tight text-cream sm:whitespace-nowrap">
           {title}
-          <span className="btn-arrow inline-block transition-transform duration-300 group-hover:translate-x-1" aria-hidden>
+          <span className="btn-arrow ml-1.5 inline-block transition-transform duration-300 group-hover:translate-x-1" aria-hidden>
             →
           </span>
         </span>

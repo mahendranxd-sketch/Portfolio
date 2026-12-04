@@ -140,10 +140,10 @@ export default function ProfessionalWorkPage() {
         </div>
 
         <footer className="mt-10 pb-2 flex flex-wrap items-center justify-between gap-4 px-4 font-mono text-[0.85rem] text-cream/70 split:px-[calc(53*var(--px))]">
-          <a href="/#choose" className="rounded-sm transition-colors hover:text-primary">
+          <a href="/#choose" className="hit-area rounded-sm transition-colors hover:text-primary">
             ← Back to workstation
           </a>
-          <a href="/work/independent" className="rounded-sm transition-colors hover:text-primary">
+          <a href="/work/independent" className="hit-area rounded-sm transition-colors hover:text-primary">
             Independent &amp; Experiments →
           </a>
         </footer>

@@ -3,6 +3,7 @@ import { AnimatePresence, useMotionValue, useSpring } from 'motion/react'
 import Stars from '../../ui/Stars'
 import { CarouselCard, CarouselViewer, Float, Overlay, type Slide } from '../shared/floating'
 import { ROCKETIUM_LINKEDIN } from './linkedinPosts'
+import PointerHint from '../../ui/PointerHint'
 
 const POSTS = ROCKETIUM_LINKEDIN.map((d) => ({
   id: d.id,
@@ -65,7 +66,9 @@ export default function LinkedInGallery() {
           </Float>
         ))}
       </div>
-      <p className="absolute bottom-3 left-5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-white/40">{POSTS.length} carousels · hover to play · click to open</p>
+      <p className="absolute bottom-3 left-5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-white/40">
+        <PointerHint text={`${POSTS.length} carousels · hover to play · click to open`} />
+      </p>
 
       <AnimatePresence>
         {post && (

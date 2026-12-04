@@ -5,6 +5,7 @@ import HoverCorners from '../../ui/HoverCorners'
 import Stars from '../../ui/Stars'
 import DocGallery from './DocGallery'
 import { KF_ADS, KF_BROCHURES, KF_CASE_STUDIES, KF_EBOOKS, KF_INFOGRAPHICS, KF_ONE_PAGERS, KF_SOCIAL, type KfAd, type KfDoc, type KfImage, type KfSocial } from './kissflowContent'
+import PointerHint from '../../ui/PointerHint'
 
 const BROCHURES_AND_ONE_PAGERS = [...KF_BROCHURES, ...KF_ONE_PAGERS]
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -137,7 +138,7 @@ function Infographics() {
         <TickerRow items={KF_INFOGRAPHICS.slice(half)} dir={-1} onOpen={setOpen} />
       </div>
       <p className="relative mt-4 px-5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-white/40">
-        {String(KF_INFOGRAPHICS.length).padStart(2, '0')} infographics · drag · hover to slow · click to open
+        <PointerHint text={`${String(KF_INFOGRAPHICS.length).padStart(2, '0')} infographics · drag · hover to slow · click to open`} />
       </p>
       {open && (
         <CaseStudyReader project={asReaderProject(open.src, open.title, 'Infographic', [{ src: open.src, w: open.w, h: open.h }])} onClose={() => setOpen(null)} />
@@ -425,13 +426,17 @@ function SocialCarousel() {
             </span>
             <span className="pointer-events-none absolute inset-x-0 bottom-0 rounded-b-[8px] bg-gradient-to-t from-black/85 to-transparent px-3 pb-3 pt-8 text-left opacity-0 transition-opacity duration-300 group-hover:opacity-100">
               <span className="block font-display text-[0.95rem] font-bold text-white">{p.title}</span>
-              {p.video && <span className="mt-0.5 block font-mono text-[0.58rem] uppercase tracking-[0.12em] text-white/60">Video · click to play</span>}
+              {p.video && <span className="mt-0.5 block font-mono text-[0.58rem] uppercase tracking-[0.12em] text-white/60">
+                  <PointerHint text="Video · click to play" />
+                </span>}
             </span>
             <HoverCorners tone="white" />
           </button>
         ))}
       </div>
-      <p className="absolute bottom-3 left-5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-white/40">Drag · hover to slow · click to open</p>
+      <p className="absolute bottom-3 left-5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-white/40">
+        <PointerHint text="Drag · hover to slow · click to open" />
+      </p>
       {open &&
         (open.video ? (
           <VideoOverlay item={open} onClose={() => setOpen(null)} />

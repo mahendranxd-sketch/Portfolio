@@ -3,6 +3,7 @@ import HoverCorners from '../../ui/HoverCorners'
 import Stars from '../../ui/Stars'
 import type { Collection, ExperimentalProject } from '../data/collections'
 import CaseStudyReader from './CaseStudyReader'
+import PointerHint from '../../ui/PointerHint'
 
 /** Cruise speed (deg/s), friction on flung speed, and how many cards make up the ring. */
 const CRUISE = 7
@@ -129,9 +130,11 @@ export default function OrbitCarousel({ collection }: { collection: Collection }
       <Stars />
       <div className="relative flex items-start justify-between gap-4 px-5 pt-5 sm:px-7 sm:pt-6">
         <p className="font-mono text-[0.66rem] uppercase tracking-[0.14em] text-white/45">
-          {String(projects.length).padStart(2, '0')} landing pages · drag to spin
+          <PointerHint text={`${String(projects.length).padStart(2, '0')} landing pages · drag to spin`} />
         </p>
-        <p className="hidden font-mono text-[0.66rem] uppercase tracking-[0.14em] text-white/35 sm:block">Click to open</p>
+        <p className="hidden font-mono text-[0.66rem] uppercase tracking-[0.14em] text-white/35 sm:block">
+          <PointerHint text="Click to open" />
+        </p>
       </div>
       <div
         ref={stage}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import HoverCorners from '../../ui/HoverCorners'
 import type { Collection, ExperimentalProject } from '../data/collections'
+import PointerHint from '../../ui/PointerHint'
 
 /** Reel card height (px); width follows each video's own ratio, so nothing is cropped. */
 const CARD_H = 'clamp(9rem, 14vw, 13rem)'
@@ -109,7 +110,9 @@ function ReelCard({
       </span>
       <span className="pointer-events-none absolute inset-x-0 bottom-0 rounded-b-[8px] bg-gradient-to-t from-black/85 to-transparent px-3 pb-3 pt-10 text-left opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
         <span className="block font-display text-[0.95rem] font-bold leading-tight text-white">{project.title}</span>
-        <span className="mt-1 block font-mono text-[0.6rem] uppercase tracking-[0.12em] text-white/60">Click to play with sound</span>
+        <span className="mt-1 block font-mono text-[0.6rem] uppercase tracking-[0.12em] text-white/60">
+          <PointerHint text="Click to play with sound" />
+        </span>
       </span>
       <HoverCorners tone="white" />
     </button>
@@ -227,7 +230,9 @@ export default function MotionReel({ collection }: { collection: Collection }) {
       </div>
       {/* The far (left) end dissolves into the dark. */}
       <span className="pointer-events-none absolute inset-y-0 left-0 z-[2000] w-[18%] bg-gradient-to-r from-black to-transparent" aria-hidden />
-      <p className="absolute bottom-3 left-5 z-[2000] font-mono text-[0.62rem] uppercase tracking-[0.14em] text-white/40">Drag to scrub · hover to slow · click to play</p>
+      <p className="pointer-events-none absolute inset-x-0 bottom-0 z-[3000] bg-gradient-to-t from-black/85 via-black/50 to-transparent px-5 pb-3 pt-8 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-white/50">
+        <PointerHint text="Drag to scrub · hover to slow · click to play" />
+      </p>
       {open && <VideoOverlay project={open} onClose={() => setOpen(null)} />}
     </div>
   )

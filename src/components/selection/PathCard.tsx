@@ -90,7 +90,7 @@ export default function PathCard({ path, index, size = 'stage', className = '' }
           <h3 className="font-display text-[1.2rem] font-semibold leading-[1.1] tracking-[-0.02em]">{path.title}</h3>
           <p className={`text-[0.8rem] leading-[1.38] ${t.body}`}>{path.description}</p>
           <div className="mt-auto flex items-end justify-between gap-2 pt-1.5">
-            <Labels labels={path.labels} chip={`text-[0.6rem] ${t.labels}`} />
+            <Labels labels={path.labels} chip={`text-[0.66rem] ${t.labels}`} />
             <PixelArrow className={`shrink-0 transition-transform duration-200 group-hover:translate-x-[3px] ${t.action}`} />
           </div>
         </div>

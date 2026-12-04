@@ -28,7 +28,7 @@ export default function Hero() {
       className="relative isolate flex min-h-svh flex-col overflow-hidden bg-night split:block split:h-svh split:min-h-[600px]"
     >
       {/* Layers 01–06: 3D workstation */}
-      <div className="relative order-last min-h-[300px] w-full flex-1 split:absolute split:inset-0">
+      <div className="relative order-last min-h-[min(300px,38svh)] w-full flex-1 split:absolute split:inset-0">
         <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_70%_40%,#6b4a6e_0%,#2a1a22_60%,#1c1418_100%)]" aria-hidden />
         <Suspense fallback={null}>
           <HeroScene onReady={() => setReady(true)} />

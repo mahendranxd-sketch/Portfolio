@@ -55,10 +55,10 @@ export default function ExperimentalWorkPage() {
         </section>
 
         <footer className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-cream/10 pt-6 font-mono text-[0.85rem] text-cream/70">
-          <a href="/#choose" className="rounded-sm transition-colors hover:text-white">
+          <a href="/#choose" className="hit-area rounded-sm transition-colors hover:text-white">
             ← Back to workstation
           </a>
-          <a href="/work/professional" className="rounded-sm transition-colors hover:text-white">
+          <a href="/work/professional" className="hit-area rounded-sm transition-colors hover:text-white">
             Professional Work →
           </a>
         </footer>

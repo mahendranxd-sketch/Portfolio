@@ -114,7 +114,7 @@ export default function ConnectFooter() {
             <span className="text-cream/45">mahi@os:~$</span> ./connect --linkedin
           </p>
           {/* Full line reserves the width; the typed part sits on top of it. */}
-          <p className="mt-2 grid font-mono text-[1.05rem] font-semibold text-cream sm:text-[1.35rem]">
+          <p className="mt-2 grid font-mono text-[clamp(0.82rem,4.1vw,1.05rem)] font-semibold text-cream sm:text-[1.35rem]">
             <span className="invisible col-start-1 row-start-1 whitespace-nowrap">{LINE}▌</span>
             <span className="col-start-1 row-start-1 whitespace-nowrap">
               {LINE.slice(0, Math.min(typed, ACCENT))}
@@ -148,9 +148,9 @@ export default function ConnectFooter() {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 px-5 py-5 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-white/45 md:px-[5.5vw]">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/10 px-5 py-5 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-white/45 md:px-[5.5vw]">
         <span>© {new Date().getFullYear()} Mahendran S</span>
-        <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }} className="rounded-sm transition-colors hover:text-primary">
+        <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }} className="hit-area rounded-sm transition-colors hover:text-primary">
           Back to top ↑
         </a>
       </div>
