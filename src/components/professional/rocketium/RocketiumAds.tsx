@@ -5,14 +5,14 @@ import HoverCorners from '../../ui/HoverCorners'
 import Stars from '../../ui/Stars'
 import { CA_SLIDES, NIVEA_LEADERBOARDS, NIVEA_RATIO, PR_COUNT, PR_HERO, PR_ROWS, Q4_AD, type AdSize } from './paidAds'
 
-const SPRING = { type: 'spring', stiffness: 220, damping: 30, mass: 0.9 } as const
+export const SPRING = { type: 'spring', stiffness: 220, damping: 30, mass: 0.9 } as const
 const EASE = [0.22, 1, 0.36, 1] as const
 type Open = null | 'ca' | 'q4' | 'nivea' | 'pr'
 
 /* ───────────────────────── shared bits ───────────────────────── */
 
 /** Drifts with the pointer (depth = px at the stage edge, sign = direction) and bobs gently on its own. */
-function Float({ mx, my, depth, bob, delay, className = '', children }: { mx: MotionValue<number>; my: MotionValue<number>; depth: number; bob: number; delay: number; className?: string; children: ReactNode }) {
+export function Float({ mx, my, depth, bob, delay, className = '', children }: { mx: MotionValue<number>; my: MotionValue<number>; depth: number; bob: number; delay: number; className?: string; children: ReactNode }) {
   const reduce = useReducedMotion()
   const x = useTransform(mx, (v) => v * depth)
   const y = useTransform(my, (v) => v * depth * 0.6)
@@ -25,7 +25,7 @@ function Float({ mx, my, depth, bob, delay, className = '', children }: { mx: Mo
   )
 }
 
-function Caption({ title, kicker, hint }: { title: string; kicker: string; hint?: string }) {
+export function Caption({ title, kicker, hint }: { title: string; kicker: string; hint?: string }) {
   return (
     <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
       <p className="font-display text-[1.02rem] font-bold leading-tight text-white">{title}</p>
@@ -36,7 +36,7 @@ function Caption({ title, kicker, hint }: { title: string; kicker: string; hint?
 }
 
 /** Full-screen viewer, portalled to <body> so shared-layout elements can fly between it and the stage. */
-function Overlay({ kicker, title, onClose, children }: { kicker: string; title: string; onClose: () => void; children: ReactNode }) {
+export function Overlay({ kicker, title, onClose, children }: { kicker: string; title: string; onClose: () => void; children: ReactNode }) {
   const close = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     const root = document.documentElement
@@ -85,10 +85,12 @@ const slideVariants = {
   exit: (d: number) => ({ x: `${d * -32}%`, opacity: 0.35 }),
 }
 
-function Progress({ index, light }: { index: number; light?: boolean }) {
+export type Slide = { src: string; small: string }
+
+function Progress({ index, count, light }: { index: number; count: number; light?: boolean }) {
   return (
     <div className="flex gap-1" aria-hidden>
-      {CA_SLIDES.map((_, i) => (
+      {Array.from({ length: count }, (_, i) => (
         <span key={i} className={`h-[2px] flex-1 overflow-hidden rounded-full ${light ? 'bg-white/15' : 'bg-black/10'}`}>
           <motion.span className={`block h-full ${light ? 'bg-white' : 'bg-black'}`} initial={false} animate={{ scaleX: i <= index ? 1 : 0 }} style={{ originX: 0 }} transition={{ duration: 0.4, ease: EASE }} />
         </span>
@@ -97,14 +99,17 @@ function Progress({ index, light }: { index: number; light?: boolean }) {
   )
 }
 
-function CarouselCard({ index, setIndex, hidden, onOpen }: { index: number; setIndex: (f: (i: number) => number) => void; hidden: boolean; onOpen: () => void }) {
+type CarouselProps = { slides: Slide[]; layoutKey: string; index: number; setIndex: (f: (i: number) => number) => void }
+
+/** A carousel post as a floating deck: hover plays the slides, click flies it into CarouselViewer. */
+export function CarouselCard({ slides, layoutKey, index, setIndex, hidden, onOpen, title, kicker, label }: CarouselProps & { hidden: boolean; onOpen: () => void; title: string; kicker: string; label: string }) {
   const [hover, setHover] = useState(false)
   const reduce = useReducedMotion()
   useEffect(() => {
     if (!hover || reduce || hidden) return
-    const t = window.setInterval(() => setIndex((i) => (i + 1) % CA_SLIDES.length), 1400)
+    const t = window.setInterval(() => setIndex((i) => (i + 1) % slides.length), 1400)
     return () => window.clearInterval(t)
-  }, [hover, reduce, hidden, setIndex])
+  }, [hover, reduce, hidden, setIndex, slides.length])
   return (
     <button
       type="button"
@@ -113,7 +118,7 @@ function CarouselCard({ index, setIndex, hidden, onOpen }: { index: number; setI
       onPointerLeave={() => setHover(false)}
       onFocus={() => setHover(true)}
       onBlur={() => setHover(false)}
-      aria-label="Open the Creative Automation carousel ad (8 slides)"
+      aria-label={label}
       className="group cursor-view relative block w-full text-left"
     >
       <div className="relative aspect-square">
@@ -127,15 +132,15 @@ function CarouselCard({ index, setIndex, hidden, onOpen }: { index: number; setI
             animate={{ rotate: (hover ? 3.4 : 1.8) * k, x: (hover ? 16 : 7) * k, y: (hover ? -5 : -2) * k }}
             transition={SPRING}
           >
-            <img src={CA_SLIDES[(index + k) % CA_SLIDES.length].small} alt="" draggable={false} className="h-full w-full object-cover opacity-30" />
+            <img src={slides[(index + k) % slides.length].small} alt="" draggable={false} className="h-full w-full object-cover opacity-30" />
           </motion.span>
         ))}
         {!hidden && (
-          <motion.div layoutId="ca-frame" transition={SPRING} className="absolute inset-0 overflow-hidden bg-white shadow-[0_30px_60px_-20px_rgb(0_0_0/.8)]" style={{ borderRadius: 6 }}>
+          <motion.div layoutId={`${layoutKey}-frame`} transition={SPRING} className="absolute inset-0 overflow-hidden bg-white shadow-[0_30px_60px_-20px_rgb(0_0_0/.8)]" style={{ borderRadius: 6 }}>
             <AnimatePresence initial={false} custom={1}>
               <motion.img
                 key={index}
-                src={CA_SLIDES[index].src}
+                src={slides[index].src}
                 alt=""
                 draggable={false}
                 custom={1}
@@ -152,15 +157,15 @@ function CarouselCard({ index, setIndex, hidden, onOpen }: { index: number; setI
         <HoverCorners tone="white" />
       </div>
       <div className="mt-3">
-        <Progress index={index} light />
+        <Progress index={index} count={slides.length} light />
       </div>
-      <Caption title="Creative Automation" kicker={`Carousel ad · ${CA_SLIDES.length} slides`} hint="Hover to play the slides · click to open" />
+      <Caption title={title} kicker={kicker} hint="Hover to play the slides · click to open" />
     </button>
   )
 }
 
-function CarouselViewer({ index, setIndex }: { index: number; setIndex: (f: (i: number) => number) => void }) {
-  const n = CA_SLIDES.length
+export function CarouselViewer({ slides, layoutKey, index, setIndex }: CarouselProps) {
+  const n = slides.length
   const [dir, setDir] = useState(1)
   const go = (d: number) => {
     setDir(d)
@@ -185,11 +190,11 @@ function CarouselViewer({ index, setIndex }: { index: number; setIndex: (f: (i: 
         <button type="button" onClick={() => go(-1)} aria-label="Previous slide" className={`${arrow} hidden sm:grid`}>
           ←
         </button>
-        <motion.div layoutId="ca-frame" transition={SPRING} className="relative overflow-hidden bg-white" style={{ borderRadius: 8, width: 'min(64dvh, 86vw)', aspectRatio: '1' }}>
+        <motion.div layoutId={`${layoutKey}-frame`} transition={SPRING} className="relative overflow-hidden bg-white" style={{ borderRadius: 8, width: 'min(64dvh, 86vw)', aspectRatio: '1' }}>
           <AnimatePresence initial={false} custom={dir}>
             <motion.img
               key={index}
-              src={CA_SLIDES[index].src}
+              src={slides[index].src}
               alt={`Slide ${index + 1} of ${n}`}
               draggable={false}
               custom={dir}
@@ -214,10 +219,10 @@ function CarouselViewer({ index, setIndex }: { index: number; setIndex: (f: (i: 
         </button>
       </div>
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0, transition: { delay: 0.2, duration: 0.4 } }} exit={{ opacity: 0, transition: { duration: 0.15 } }} className="flex items-center gap-2">
-        {CA_SLIDES.map((s, i) => (
+        {slides.map((s, i) => (
           <button key={s.src} type="button" onClick={() => jump(i)} aria-label={`Slide ${i + 1}`} aria-current={i === index} className="relative size-11 rounded-[4px] sm:size-14">
             <img src={s.small} alt="" draggable={false} className={`h-full w-full rounded-[4px] object-cover transition-opacity duration-300 ${i === index ? 'opacity-100' : 'opacity-40 hover:opacity-80'}`} />
-            {i === index && <motion.span layoutId="ca-thumb-ring" transition={SPRING} className="absolute -inset-[3px] rounded-[6px] border-2 border-primary" />}
+            {i === index && <motion.span layoutId={`${layoutKey}-thumb-ring`} transition={SPRING} className="absolute -inset-[3px] rounded-[6px] border-2 border-primary" />}
           </button>
         ))}
       </motion.div>
@@ -491,7 +496,17 @@ export default function RocketiumAds() {
       <Stars count={60} />
       <div className="relative grid grid-cols-1 gap-x-12 gap-y-14 px-6 pb-16 pt-10 sm:grid-cols-2 lg:grid-cols-12 lg:px-14 lg:pt-14">
         <Float mx={sx} my={sy} depth={-14} bob={8} delay={0} className="lg:col-span-5">
-          <CarouselCard index={slide} setIndex={setSlide} hidden={open === 'ca'} onOpen={() => setOpen('ca')} />
+          <CarouselCard
+            slides={CA_SLIDES}
+            layoutKey="ca"
+            index={slide}
+            setIndex={setSlide}
+            hidden={open === 'ca'}
+            onOpen={() => setOpen('ca')}
+            title="Creative Automation"
+            kicker={`Carousel ad · ${CA_SLIDES.length} slides`}
+            label={`Open the Creative Automation carousel ad (${CA_SLIDES.length} slides)`}
+          />
         </Float>
         <Float mx={sx} my={sy} depth={10} bob={10} delay={1.2} className="lg:col-span-4 lg:mt-24">
           <Q4Card hidden={open === 'q4'} onOpen={() => setOpen('q4')} />
@@ -508,7 +523,7 @@ export default function RocketiumAds() {
       <AnimatePresence>
         {open === 'ca' && (
           <Overlay key="ca" kicker={`Carousel ad · ${CA_SLIDES.length} slides`} title="Creative Automation" onClose={close}>
-            <CarouselViewer index={slide} setIndex={setSlide} />
+            <CarouselViewer slides={CA_SLIDES} layoutKey="ca" index={slide} setIndex={setSlide} />
           </Overlay>
         )}
         {open === 'q4' && (
