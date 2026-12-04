@@ -198,6 +198,28 @@
 
 .frame-corner-white { border-color: #fff; }
 
+/* …drawn by components/ui/ViewCursor.tsx when a mouse is present, so it can invert (difference
+   blend) against what's under it. The CSS cursor above stays as the fallback. */
+html.view-cursor-on :is(.cursor-view, .cursor-view *) { cursor: none; }
+.view-cursor {
+  position: fixed;
+  left: -16px;
+  top: -16px;
+  z-index: 2147483000;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  will-change: transform;
+}
+.view-cursor svg {
+  display: block;
+  opacity: 0;
+  scale: 0.55;
+  rotate: -45deg;
+  transition: opacity 0.18s ease, scale 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), rotate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.view-cursor[data-on='1'] svg { opacity: 1; scale: 1; rotate: 0deg; }
+@media (prefers-reduced-motion: reduce) { .view-cursor svg { scale: 1; rotate: 0deg; transition: opacity 0.1s; } }
+
 /* Company selector (glass tabs): viewfinder L-brackets that are always on. Inactive tabs hold them
    faint and slightly inset; hover/focus settles them on the corners; the active tab's are orange. */
 .tab-corner {
