@@ -1,5 +1,6 @@
 import CompanySection from '../shared/CompanySection'
 import WorkShowcase from '../shared/WorkShowcase'
+import BlogCoverWall from './BlogCoverWall'
 import { rocketiumDesk, rocketiumScene } from './rocketiumArt'
 import type { Company } from '../companies'
 
@@ -7,7 +8,7 @@ import type { Company } from '../companies'
 export default function RocketiumSection({ company }: { company: Company }) {
   return (
     <CompanySection company={company} scene={rocketiumScene} vignette={rocketiumDesk}>
-      <WorkShowcase company={company} />
+      <WorkShowcase company={company} bodies={{ 'blog-covers': () => <BlogCoverWall /> }} />
     </CompanySection>
   )
 }
