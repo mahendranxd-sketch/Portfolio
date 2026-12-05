@@ -64,7 +64,7 @@ export default function ReceiptPrinter(props: GroupProps) {
       brand: createBrandTexture(),
     }
   }, [])
-  const scratch = useMemo(() => ({ box: new THREE.Box3(), v: new THREE.Vector3(), last: '' }), [])
+  const scratch = useMemo(() => ({ box: new THREE.Box3(), v: new THREE.Vector3(), last: '', framedOut: false }), [])
 
   useFrame(({ camera, size, invalidate }) => {
     // Cursor gravity: the printer perks up and turns toward the pointer as it's drawn in.
@@ -91,7 +91,9 @@ export default function ReceiptPrinter(props: GroupProps) {
     // HTML button over the printer's screen-space bounds.
     const el = printerStore.anchor
     if (!el || !group.current) return
-    const show = printerStore.visible && journey.progress < 0.02 && journey.select < 0.01
+    // Clickable for as long as the printer is in frame — through the start of the scroll journey too —
+    // until the path cards take over (select).
+    const show = printerStore.visible && journey.select < 0.01
     let key = 'hidden'
     let rect: number[] = []
     let offscreen = false
@@ -112,15 +114,18 @@ export default function ReceiptPrinter(props: GroupProps) {
         y1 = Math.max(y1, y)
       }
       rect = [x0, y0, x1 - x0, y1 - y0].map(Math.round)
-      // Mostly out of frame (phone framing crops the left of the desk): use the fallback chip.
+      // Out of frame (phone framing crops the left of the desk, or the journey's camera has moved on).
       const cx = (x0 + x1) / 2
-      offscreen = cx < 24 || cx > size.width - 24 || y1 > size.height
-      key = offscreen ? 'offscreen' : rect.join(',')
+      offscreen = cx < 24 || cx > size.width - 24 || y1 > size.height || y0 < 0
+      // Phones frame the printer out from the start: the corner chip stands in for it through the
+      // journey. If it only leaves the frame mid-journey (desktop camera move), nothing is shown.
+      if (journey.progress < 0.02) scratch.framedOut = offscreen
+      key = offscreen ? (scratch.framedOut ? 'chip' : 'gone') : rect.join(',')
     }
     if (key === scratch.last) return
     scratch.last = key
     const fb = printerStore.fallback
-    if (fb) fb.style.visibility = show && offscreen ? 'visible' : 'hidden'
+    if (fb) fb.style.visibility = key === 'chip' ? 'visible' : 'hidden'
     if (!show || offscreen) {
       el.style.visibility = 'hidden'
       return
