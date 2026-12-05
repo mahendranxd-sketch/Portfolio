@@ -88,7 +88,7 @@ export interface Company {
   caseStudy?: CaseStudy
 }
 
-const XX = 'XX'
+// Placeholder for unverified figures: const XX = 'XX' (unused while the CTR stat is hidden)
 
 export const COMPANIES: Company[] = [
   {
@@ -103,8 +103,8 @@ export const COMPANIES: Company[] = [
         { value: '75+', label: 'Assets shipped' },
         { value: '14+', label: 'Framer websites shipped' },
         { value: '50+', label: 'Blog covers designed' },
-        // Placeholder until the verified campaign CTR is supplied — never derived from other analytics.
-        { value: `${XX}%`, label: 'Campaign CTR' },
+        // Campaign CTR hidden until the verified figure is supplied (was an `XX%` placeholder) — never derived
+        // from other analytics. Restore: { value: `${XX}%`, label: 'Campaign CTR' }
       ],
     },
     role: {
